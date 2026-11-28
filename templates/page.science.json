@@ -404,7 +404,7 @@
         "button_label": "Shop now",
         "button_link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
         "reveal": true,
-        "fallback_background": "#152340",
+        "fallback_background": "#FE696E",
         "overlay_enable": true,
         "overlay_color": "#000000",
         "overlay_opacity": 20,
