@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Flow Formula — Science page
+   sections/ff-science-split.liquid · ff-science-ingredients.liquid
+   (quality, standards and results sections have their own files)
+
+   Layout follows milamend.com/pages/science; type, colour and radius are
+   Flow Formula's. Every look setting arrives as a CSS variable on its
+   section, so the fallbacks below are only used if a value is missing.
+   Breakpoints: >=1280 desktop · 1024–1279 small laptop · 768–1023 tablet ·
+   <=767 mobile
+   ========================================================================== */
+
+/* Text case, chosen per heading in the section settings */
+.ff .ff-case--lowercase {
+  text-transform: lowercase;
+}
+.ff .ff-case--uppercase {
+  text-transform: uppercase;
+}
+.ff .ff-case--capitalize {
+  text-transform: capitalize;
+}
+.ff .ff-case--sentence {
+  text-transform: lowercase;
+}
+.ff .ff-case--sentence::first-letter {
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Split (sections/ff-science-split.liquid)
+   Desktop: heading and text centred beside the image. Mobile: heading,
+   image, then text.
+   ========================================================================== */
+.ff .science-split {
+  background: var(--sp-bg, #fef6f2);
+}
+.ff .science-split__container {
+  max-width: var(--sp-container, 1440px);
+  margin: 0 auto;
+  padding: var(--sp-pt, 112px) 80px var(--sp-pb, 112px);
+}
+.ff .science-split__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr;
+  grid-template-areas:
+    ".     media"
+    "title media"
+    "text  media"
+    ".     media";
+  column-gap: var(--sp-gap, 48px);
+  align-items: center;
+}
+.ff .science-split--image-left .science-split__grid {
+  grid-template-areas:
+    "media ."
+    "media title"
+    "media text"
+    "media .";
+}
+.ff .science-split__title {
+  grid-area: title;
+  justify-self: center;
+  max-width: var(--sp-h-w, 610px);
+  color: var(--sp-heading-c, #152340);
+  font-family: var(--sp-heading-font, var(--font-title));
+  font-size: var(--sp-h-fs, 60px);
+  font-weight: var(--sci-h-wt, 400);
+  line-height: 1.1;
+  letter-spacing: var(--sp-h-ls, var(--tight));
+  text-align: center;
+  text-wrap: balance;
+}
+.ff .science-split__text {
+  grid-area: text;
+  justify-self: center;
+  max-width: var(--sp-text-w, 580px);
+  margin-top: 24px;
+  color: var(--sp-text-c, #3b3b3b);
+  font-size: var(--sp-text-fs, 20px);
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: pretty;
+}
+.ff .science-split__text > * + * {
+  margin-top: 0.75em;
+}
+.ff .science-split__text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ff .science-split--align-left :is(.science-split__title, .science-split__text) {
+  justify-self: start;
+  text-align: left;
+}
+.ff .science-split__media {
+  grid-area: media;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--sp-ratio, 16 / 17);
+  border-radius: var(--sp-radius, 34px);
+  background: #f4ece8;
+}
+.ff .science-split__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ff .science-split__placeholder {
+  fill: color-mix(in srgb, #152340 25%, transparent);
+}
+
+/* ==========================================================================
+   Ingredients (sections/ff-science-ingredients.liquid)
+   A dark rounded panel holding a white card: heading, a box of bracketed
+   lists beside an image.
+   ========================================================================== */
+.ff .science-ingredients {
+  padding: var(--si-mt, 0) 0 var(--si-mb, 0);
+  background: var(--si-page-bg, #fef6f2);
+}
+.ff .science-ingredients:not(.science-ingredients--full) {
+  padding-inline: 24px;
+}
+.ff .science-ingredients__panel {
+  padding: var(--si-py, 80px) 0;
+  border-radius: var(--si-radius, 34px);
+  background: var(--si-panel-bg, #152340);
+}
+.ff .science-ingredients__container {
+  max-width: var(--si-container, 1440px);
+  margin: 0 auto;
+  padding: 0 80px;
+}
+.ff .science-ingredients__card {
+  padding: 40px 48px 48px;
+  border-radius: var(--si-radius, 34px);
+  background: var(--si-card-bg, #fff);
+}
+.ff .science-ingredients__title {
+  margin-bottom: 40px;
+  color: var(--si-heading-c, #152340);
+  font-family: var(--si-heading-font, var(--font-title));
+  font-size: var(--si-h-fs, 50px);
+  font-weight: var(--sci-h-wt, 400);
+  line-height: 1.1;
+  letter-spacing: var(--si-h-ls, var(--tight));
+  text-align: center;
+  text-wrap: balance;
+}
+.ff .science-ingredients__intro {
+  color: color-mix(in srgb, var(--si-text-c, #3b3b3b) 85%, transparent);
+  font-size: var(--si-text-fs, 18px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.ff .science-ingredients__intro > * + * {
+  margin-top: 0.75em;
+}
+.ff .science-ingredients__intro--mobile {
+  display: none;
+}
+.ff .science-ingredients__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.ff .science-ingredients__box {
+  padding: 24px;
+  border: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 12%, transparent);
+  border-radius: var(--si-inner-radius, 24px);
+  background: var(--si-card-bg, #fff);
+}
+.ff .science-ingredients__box > * {
+  max-width: 540px;
+}
+.ff .science-ingredients__group {
+  margin-top: 28px;
+}
+.ff .science-ingredients__group:first-child {
+  margin-top: 0;
+}
+/* Title with a little rounded corner that starts the bracket line */
+.ff .science-ingredients__group-title {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  color: var(--si-text-c, #3b3b3b);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.06em;
+}
+.ff .science-ingredients__corner {
+  display: block;
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  margin-bottom: -1px;
+  border-top: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 25%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 25%, transparent);
+  border-top-left-radius: 12px;
+}
+.ff .science-ingredients__list {
+  margin: 0;
+  padding: 10px 0 16px;
+  list-style: none;
+  border-left: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 25%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 25%, transparent);
+  border-bottom-left-radius: 16px;
+}
+.ff .science-ingredients__item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-left: 20px;
+  padding: 7px 0 7px 4px;
+  border-top: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 25%, transparent);
+  color: color-mix(in srgb, var(--si-text-c, #3b3b3b) 90%, transparent);
+  font-size: var(--si-item-fs, 16px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+/* Small rounded dash as the marker */
+.ff .science-ingredients__item::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 3px;
+  height: 6px;
+  margin-top: calc(0.7em - 3px);
+  border-radius: 99px;
+  background: var(--si-text-c, #3b3b3b);
+}
+.ff .science-ingredients__media {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+  border-radius: var(--si-inner-radius, 24px);
+  background: #f4ece8;
+}
+.ff .science-ingredients__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ff .science-ingredients__placeholder {
+  fill: color-mix(in srgb, #152340 25%, transparent);
+}
+
+/* ---------- Small laptop ---------- */
+@media (max-width: 1279px) {
+  .ff .science-split__container {
+    padding-inline: 40px;
+  }
+  .ff .science-split__title {
+    font-size: calc(var(--sp-h-fs, 60px) * 0.88);
+  }
+  .ff .science-ingredients__container {
+    padding-inline: 40px;
+  }
+  .ff .science-ingredients__card {
+    padding: 32px 40px 40px;
+  }
+  .ff .science-ingredients__title {
+    font-size: calc(var(--si-h-fs, 50px) * 0.88);
+  }
+}
+
+/* ---------- Tablet and mobile: single column ---------- */
+@media (max-width: 1023px) {
+  .ff .science-split__grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: "title" "media" "text";
+    row-gap: 32px;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+  .ff .science-split--image-left .science-split__grid {
+    grid-template-areas: "title" "media" "text";
+  }
+  .ff .science-split__title {
+    font-size: max(var(--sp-h-fs-m, 40px), calc(var(--sp-h-fs, 60px) * 0.8));
+  }
+  .ff .science-split__text {
+    margin-top: 0;
+  }
+
+  .ff .science-ingredients__container {
+    max-width: 720px;
+    padding-inline: 8px;
+  }
+  .ff .science-ingredients__card {
+    padding: 56px 8px 24px;
+  }
+  .ff .science-ingredients__title {
+    margin-bottom: 24px;
+    font-size: max(var(--si-h-fs-m, 36px), calc(var(--si-h-fs, 50px) * 0.8));
+  }
+  .ff .science-ingredients__intro--mobile {
+    display: block;
+    margin-bottom: 32px;
+    padding: 0 12px;
+    font-size: var(--si-text-fs-m, 17px);
+    text-align: center;
+  }
+  .ff .science-ingredients__intro--desktop {
+    display: none;
+  }
+  .ff .science-ingredients__intro--desktop + .science-ingredients__group {
+    margin-top: 0;
+  }
+  .ff .science-ingredients__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  /* Image first, with the list box tucked up over its bottom edge */
+  .ff .science-ingredients__media {
+    order: -1;
+    min-height: 0;
+    aspect-ratio: 1.4;
+  }
+  .ff .science-ingredients__box {
+    position: relative;
+    z-index: 1;
+    margin-top: -48px;
+    padding: 16px 12px 12px;
+  }
+  .ff .science-ingredients__box > * {
+    max-width: none;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 767px) {
+  .ff .science-split__container {
+    padding: var(--sp-pt-m, 48px) 16px var(--sp-pb-m, 64px);
+  }
+  .ff .science-split__media {
+    border-radius: var(--sp-radius-m, 24px);
+  }
+  .ff .science-split__title {
+    font-size: var(--sp-h-fs-m, 40px);
+  }
+  .ff .science-split__text {
+    font-size: var(--sp-text-fs-m, 17px);
+  }
+
+  .ff .science-ingredients {
+    padding: var(--si-mt-m, 0) 0 var(--si-mb-m, 0);
+  }
+  .ff .science-ingredients:not(.science-ingredients--full) {
+    padding-inline: 8px;
+  }
+  .ff .science-ingredients__panel {
+    padding: var(--si-py-m, 64px) 0;
+    border-radius: var(--si-radius-m, 24px);
+  }
+  .ff .science-ingredients__card {
+    border-radius: var(--si-radius-m, 24px);
+  }
+  .ff .science-ingredients__title {
+    font-size: var(--si-h-fs-m, 36px);
+  }
+  .ff .science-ingredients__media,
+  .ff .science-ingredients__box {
+    border-radius: var(--si-inner-radius-m, 16px);
+  }
+  .ff .science-ingredients__group-title {
+    font-size: 14px;
+  }
+  .ff .science-ingredients__item {
+    margin-left: 16px;
+    font-size: var(--si-item-fs-m, 14px);
+  }
+}

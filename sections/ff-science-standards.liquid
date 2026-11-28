@@ -1,0 +1,272 @@
+{%- render 'ff-assets' -%}
+{{ 'ff-science-standards.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ff-science-standards.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  # Every look setting becomes a CSS variable on the section
+  assign s = section.settings
+  if s.heading_font == 'sans'
+    assign heading_stack = 'var(--font-sans)'
+    assign heading_weight = '600'
+  else
+    assign heading_stack = 'var(--font-title)'
+    assign heading_weight = '400'
+  endif
+
+  capture ss_style
+    echo '--ss-grad-top: ' | append: s.gradient_top | append: ';'
+    echo '--ss-grad-bottom: ' | append: s.gradient_bottom | append: ';'
+    echo '--ss-panel-bg: ' | append: s.panel_background | append: ';'
+    echo '--ss-heading-c: ' | append: s.heading_color | append: ';'
+    echo '--ss-desc-c: ' | append: s.description_color | append: ';'
+    echo '--ss-card-c: ' | append: s.card_text_color | append: ';'
+    echo '--ss-heading-font: ' | append: heading_stack | append: ';'
+    echo '--ss-h-wt: ' | append: heading_weight | append: ';'
+    echo '--ss-h-fs: ' | append: s.heading_size | append: 'px;'
+    echo '--ss-h-fs-m: ' | append: s.heading_size_mobile | append: 'px;'
+    echo '--ss-h-ls: ' | append: s.heading_letter_spacing | append: 'px;'
+    echo '--ss-h-w: ' | append: s.heading_width | append: 'px;'
+    echo '--ss-ct-fs: ' | append: s.card_title_size | append: 'px;'
+    echo '--ss-ct-fs-m: ' | append: s.card_title_size_mobile | append: 'px;'
+    echo '--ss-container: ' | append: s.container_width | append: 'px;'
+    echo '--ss-radius: ' | append: s.panel_radius | append: 'px;'
+    echo '--ss-radius-m: ' | append: s.panel_radius_mobile | append: 'px;'
+    echo '--ss-card-radius: ' | append: s.card_radius | append: 'px;'
+    echo '--ss-card-radius-m: ' | append: s.card_radius_mobile | append: 'px;'
+    echo '--ss-pt: ' | append: s.padding_top | append: 'px;'
+    echo '--ss-pb: ' | append: s.padding_bottom | append: 'px;'
+    echo '--ss-pt-m: ' | append: s.padding_top_mobile | append: 'px;'
+    echo '--ss-pb-m: ' | append: s.padding_bottom_mobile | append: 'px;'
+    echo '--ss-mt: ' | append: s.margin_top | append: 'px;'
+    echo '--ss-mb: ' | append: s.margin_bottom | append: 'px;'
+  endcapture
+
+  assign classes = 'science-standards'
+  if s.full_width
+    assign classes = classes | append: ' science-standards--full'
+  endif
+  if s.reveal
+    assign classes = classes | append: ' science-standards--reveal'
+  endif
+
+  assign words = s.heading | split: ' '
+-%}
+
+<section
+  class="{{ classes }}"
+  {% if s.anchor_id != blank %}id="{{ s.anchor_id | handleize }}"{% endif %}
+  style="{{ ss_style | strip_newlines }}"
+  {% if s.heading != blank %}aria-labelledby="science-standards-title-{{ section.id }}"{% endif %}
+  data-ff-science-standards
+>
+  <div class="science-standards__container">
+    <div class="science-standards__panel">
+      <div class="science-standards__head" style="--n: {{ words.size | at_least: 1 }};">
+        {%- if s.heading != blank -%}
+          {%- comment -%} Each word is wrapped so it can blur in on its own; screen readers get the plain heading {%- endcomment -%}
+          <h2 class="science-standards__title ff-case--{{ s.heading_case | default: 'none' }}" id="science-standards-title-{{ section.id }}" aria-label="{{ s.heading | escape }}">
+            {%- for word in words -%}
+              <span class="science-standards__word" style="--i: {{ forloop.index0 }};" aria-hidden="true">{{ word | escape }}</span>
+              {%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}
+            {%- endfor -%}
+          </h2>
+        {%- endif -%}
+        {%- if s.description != blank -%}
+          <div class="science-standards__desc">{{ s.description }}</div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.blocks.size > 0 -%}
+        <div class="science-standards__grid">
+          {%- for block in section.blocks -%}
+            <div
+              class="science-standards__card"
+              style="--idx: {{ forloop.index0 }};{% if block.settings.back_color != blank %} --ss-back-bg: {{ block.settings.back_color }};{% endif %}"
+              data-ss-card
+              {{ block.shopify_attributes }}
+            >
+              <div class="science-standards__inner">
+                <div class="science-standards__front" data-ss-front>
+                  {%- if block.settings.image != blank -%}
+                    {%- render 'dizzy-image',
+                      image: block.settings.image,
+                      decorative: true,
+                      class: 'science-standards__img',
+                      sizes: '(min-width: 1024px) 33vw, 375px',
+                      widths: '400,600,800,1200'
+                    -%}
+                  {%- else -%}
+                    {{ 'lifestyle-1' | placeholder_svg_tag: 'science-standards__img science-standards__img--placeholder' }}
+                  {%- endif -%}
+                  <div class="science-standards__blur" aria-hidden="true"></div>
+                  <div class="science-standards__shade" aria-hidden="true"></div>
+                  <div class="science-standards__front-text">
+                    {%- if block.settings.title != blank -%}
+                      <h3 class="science-standards__card-title ff-case--{{ s.card_title_case | default: 'none' }}">{{ block.settings.title | escape }}</h3>
+                    {%- endif -%}
+                    {%- if block.settings.subtitle != blank -%}
+                      <p class="science-standards__subtitle">{{ block.settings.subtitle | escape }}</p>
+                    {%- endif -%}
+                  </div>
+                  <button
+                    type="button"
+                    class="science-standards__btn science-standards__open"
+                    aria-expanded="false"
+                    aria-label="{{ 'Show more about ' | append: block.settings.title | escape }}"
+                    data-ss-open
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                      <path d="M18 12L6 12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M12 6L12 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="science-standards__back" data-ss-back aria-hidden="true" inert>
+                  {%- if block.settings.title != blank -%}
+                    <h3 class="science-standards__back-title ff-case--{{ s.card_title_case | default: 'none' }}">{{ block.settings.title | escape }}</h3>
+                  {%- endif -%}
+                  {%- if block.settings.back_text != blank -%}
+                    <div class="science-standards__back-text">{{ block.settings.back_text }}</div>
+                  {%- endif -%}
+                  <button
+                    type="button"
+                    class="science-standards__btn science-standards__close"
+                    aria-label="Close"
+                    data-ss-close
+                  >
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+                      <path d="M18 6L6 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                      <path d="M6 6L18 18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FF science standards",
+  "class": "ff",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Committed to the highest standards" },
+    { "type": "richtext", "id": "description", "label": "Description", "info": "Optional short text under the heading." },
+    { "type": "checkbox", "id": "reveal", "label": "Reveal the heading word by word", "info": "Plays once as the heading scrolls into view.", "default": true },
+
+    { "type": "header", "content": "Typography" },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "title", "label": "Brand title font" },
+        { "value": "sans", "label": "Montserrat" }
+      ],
+      "default": "title"
+    },
+    { "type": "range", "id": "heading_size", "label": "Heading size on desktop", "min": 24, "max": 100, "step": 1, "unit": "px", "default": 50 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size on mobile", "min": 20, "max": 60, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "heading_letter_spacing", "label": "Heading letter spacing", "min": -3, "max": 3, "step": 0.1, "unit": "px", "default": -1.3 },
+    { "type": "range", "id": "heading_width", "label": "Heading maximum width", "min": 200, "max": 1200, "step": 10, "unit": "px", "default": 760 },
+    {
+      "type": "select",
+      "id": "heading_case",
+      "label": "Heading text case",
+      "info": "First word capital only also lowercases names, e.g. Flow Formula.",
+      "options": [
+        { "value": "none", "label": "As typed" },
+        { "value": "lowercase", "label": "lowercase" },
+        { "value": "uppercase", "label": "UPPERCASE" },
+        { "value": "capitalize", "label": "Capitalise Each Word" },
+        { "value": "sentence", "label": "First word capital only" }
+      ],
+      "default": "none"
+    },
+    { "type": "range", "id": "card_title_size", "label": "Card title size on desktop", "min": 20, "max": 56, "step": 1, "unit": "px", "default": 34 },
+    { "type": "range", "id": "card_title_size_mobile", "label": "Card title size on mobile", "min": 18, "max": 44, "step": 1, "unit": "px", "default": 28 },
+    {
+      "type": "select",
+      "id": "card_title_case",
+      "label": "Card title text case",
+      "options": [
+        { "value": "none", "label": "As typed" },
+        { "value": "lowercase", "label": "lowercase" },
+        { "value": "uppercase", "label": "UPPERCASE" },
+        { "value": "capitalize", "label": "Capitalise Each Word" },
+        { "value": "sentence", "label": "First word capital only" }
+      ],
+      "default": "none"
+    },
+
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "gradient_top", "label": "Background top", "info": "Shows around the dark panel. Match the section above.", "default": "#FEF6F2" },
+    { "type": "color", "id": "gradient_bottom", "label": "Background bottom", "info": "Match the section below.", "default": "#FEF6F2" },
+    { "type": "color", "id": "panel_background", "label": "Panel", "default": "#152340" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#FEF6F2" },
+    { "type": "color", "id": "description_color", "label": "Description", "info": "Shown at 80% strength.", "default": "#FEF6F2" },
+    { "type": "color", "id": "card_text_color", "label": "Card text", "default": "#FFFFFF" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "full_width", "label": "Full width", "info": "Off boxes the panel to the maximum width.", "default": true },
+    { "type": "range", "id": "container_width", "label": "Maximum width", "info": "When full width is off.", "min": 960, "max": 1800, "step": 10, "unit": "px", "default": 1440 },
+    { "type": "range", "id": "panel_radius", "label": "Panel corner radius on desktop", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 34 },
+    { "type": "range", "id": "panel_radius_mobile", "label": "Panel corner radius on mobile", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "card_radius", "label": "Card corner radius on desktop", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "card_radius_mobile", "label": "Card corner radius on mobile", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding_top", "label": "Panel top space on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_bottom", "label": "Panel bottom space on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Panel top space on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 64 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Panel bottom space on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 48 },
+    { "type": "range", "id": "margin_top", "label": "Top space", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "margin_bottom", "label": "Bottom space", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 0 },
+
+    { "type": "header", "content": "Section" },
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #standards." }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Portrait, around 2:3." },
+        { "type": "text", "id": "title", "label": "Title", "default": "Ingredients & sourcing" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "Chosen for a reason, dosed to make a difference" },
+        { "type": "richtext", "id": "back_text", "label": "Back text", "info": "Shown when the card flips. A bulleted list gets the bracket style.", "default": "<ul><li>18 clinically-dosed ingredients in bioavailable forms</li><li>Every dose declared on the label, with no proprietary blends</li><li>No artificial fillers</li><li>Suitable for vegans</li></ul>" },
+        { "type": "color", "id": "back_color", "label": "Back colour", "default": "#1A2B58" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "FF science standards",
+      "blocks": [
+        { "type": "card" },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Independent testing",
+            "subtitle": "Third-party lab tested for purity and consistency",
+            "back_text": "<p>Every formula is checked by an independent lab.</p><ul><li>Independent lab testing</li><li>Checked for purity and consistency</li><li>Doses verified against the label</li></ul>"
+          }
+        },
+        {
+          "type": "card",
+          "settings": {
+            "title": "Formulated in the UK",
+            "subtitle": "Made for women, shaped by real lives",
+            "back_text": "<ul><li>Formulated in the UK</li><li>Developed with nutrition experts</li><li>Built around the feedback of the women who use it</li></ul>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,223 @@
+{%- render 'ff-assets' -%}
+{{ 'ff-science.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  # Every look setting becomes a CSS variable on the section
+  assign s = section.settings
+  if s.heading_font == 'sans'
+    assign heading_stack = 'var(--font-sans)'
+    assign heading_weight = '600'
+  else
+    assign heading_stack = 'var(--font-title)'
+    assign heading_weight = '400'
+  endif
+
+  capture ing_style
+    echo '--si-page-bg: ' | append: s.page_background | append: ';'
+    echo '--si-panel-bg: ' | append: s.panel_background | append: ';'
+    echo '--si-card-bg: ' | append: s.card_background | append: ';'
+    echo '--si-heading-font: ' | append: heading_stack | append: ';'
+    echo '--sci-h-wt: ' | append: heading_weight | append: ';'
+    echo '--si-heading-c: ' | append: s.heading_color | append: ';'
+    echo '--si-text-c: ' | append: s.text_color | append: ';'
+    echo '--si-container: ' | append: s.container_width | append: 'px;'
+    echo '--si-radius: ' | append: s.radius | append: 'px;'
+    echo '--si-radius-m: ' | append: s.radius_mobile | append: 'px;'
+    echo '--si-inner-radius: ' | append: s.inner_radius | append: 'px;'
+    echo '--si-inner-radius-m: ' | append: s.inner_radius_mobile | append: 'px;'
+    echo '--si-py: ' | append: s.padding | append: 'px;'
+    echo '--si-py-m: ' | append: s.padding_mobile | append: 'px;'
+    echo '--si-mt: ' | append: s.margin_top | append: 'px;'
+    echo '--si-mb: ' | append: s.margin_bottom | append: 'px;'
+    echo '--si-mt-m: ' | append: s.margin_top_mobile | append: 'px;'
+    echo '--si-mb-m: ' | append: s.margin_bottom_mobile | append: 'px;'
+    echo '--si-h-fs: ' | append: s.heading_size | append: 'px;'
+    echo '--si-h-fs-m: ' | append: s.heading_size_mobile | append: 'px;'
+    echo '--si-h-ls: ' | append: s.heading_letter_spacing | append: 'px;'
+    echo '--si-text-fs: ' | append: s.text_size | append: 'px;'
+    echo '--si-text-fs-m: ' | append: s.text_size_mobile | append: 'px;'
+    echo '--si-item-fs: ' | append: s.item_size | append: 'px;'
+    echo '--si-item-fs-m: ' | append: s.item_size_mobile | append: 'px;'
+  endcapture
+
+  assign classes = 'science-ingredients'
+  if s.full_width
+    assign classes = classes | append: ' science-ingredients--full'
+  endif
+-%}
+
+<section
+  class="{{ classes }}"
+  {% if s.anchor_id != blank %}id="{{ s.anchor_id | handleize }}"{% endif %}
+  style="{{ ing_style | strip_newlines }}"
+  {% if s.heading != blank %}aria-labelledby="science-ingredients-title-{{ section.id }}"{% endif %}
+>
+  <div class="science-ingredients__panel">
+    <div class="science-ingredients__container">
+      <div class="science-ingredients__card">
+        {%- if s.heading != blank -%}
+          <h2 class="science-ingredients__title ff-case--{{ s.heading_case | default: 'none' }}" id="science-ingredients-title-{{ section.id }}">
+            {{- s.heading | escape | newline_to_br -}}
+          </h2>
+        {%- endif -%}
+
+        {%- comment -%} On mobile the intro sits above the image; on desktop it opens the list box {%- endcomment -%}
+        {%- if s.text != blank -%}
+          <div class="science-ingredients__intro science-ingredients__intro--mobile">{{ s.text }}</div>
+        {%- endif -%}
+
+        <div class="science-ingredients__grid">
+          <div class="science-ingredients__box">
+            {%- if s.text != blank -%}
+              <div class="science-ingredients__intro science-ingredients__intro--desktop">{{ s.text }}</div>
+            {%- endif -%}
+
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign items = block.settings.items | newline_to_br | split: '<br />'
+              -%}
+              <div class="science-ingredients__group" {{ block.shopify_attributes }}>
+                {%- if block.settings.title != blank -%}
+                  <h3 class="science-ingredients__group-title ff-case--{{ s.list_title_case | default: 'none' }}">
+                    <span class="science-ingredients__corner" aria-hidden="true"></span>
+                    <span>{{ block.settings.title | escape }}</span>
+                  </h3>
+                {%- endif -%}
+                <ul class="science-ingredients__list" role="list">
+                  {%- for item in items -%}
+                    {%- assign line = item | strip -%}
+                    {%- if line != blank -%}
+                      <li class="science-ingredients__item">{{ line | escape }}</li>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <div class="science-ingredients__media">
+            {%- if s.image != blank -%}
+              {%- render 'dizzy-image',
+                image: s.image,
+                class: 'science-ingredients__img',
+                sizes: '(min-width: 1024px) 40vw, 90vw',
+                widths: '480,750,1000,1400'
+              -%}
+            {%- else -%}
+              {{ 'product-1' | placeholder_svg_tag: 'science-ingredients__img science-ingredients__placeholder' }}
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FF science ingredients",
+  "class": "ff",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "info": "Press enter for a new line.", "default": "Everything you need.\nNothing you don’t." },
+    { "type": "richtext", "id": "text", "label": "Intro", "default": "<p>We’re intentional about every ingredient we include and the form it comes in. Each one is chosen for a reason, dosed to make a difference and declared on the label, and every formula is third-party lab tested.</p>" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "checkbox", "id": "full_width", "label": "Full-width panel", "default": true },
+    { "type": "range", "id": "container_width", "label": "Card maximum width", "min": 960, "max": 1800, "step": 10, "unit": "px", "default": 1440 },
+    { "type": "range", "id": "radius", "label": "Corner radius on desktop", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 34 },
+    { "type": "range", "id": "radius_mobile", "label": "Corner radius on mobile", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "inner_radius", "label": "List box and image radius on desktop", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 24 },
+    { "type": "range", "id": "inner_radius_mobile", "label": "List box and image radius on mobile", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 },
+    { "type": "range", "id": "padding", "label": "Panel space on desktop", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "padding_mobile", "label": "Panel space on mobile", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 64 },
+    { "type": "range", "id": "margin_top", "label": "Top margin on desktop", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "margin_bottom", "label": "Bottom margin on desktop", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 0 },
+    { "type": "range", "id": "margin_top_mobile", "label": "Top margin on mobile", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 0 },
+    { "type": "range", "id": "margin_bottom_mobile", "label": "Bottom margin on mobile", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 0 },
+
+    { "type": "header", "content": "Typography" },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "title", "label": "Brand title font" },
+        { "value": "sans", "label": "Montserrat" }
+      ],
+      "default": "title"
+    },
+    { "type": "range", "id": "heading_size", "label": "Heading size on desktop", "info": "Scaled down on smaller laptops and tablets.", "min": 24, "max": 100, "step": 1, "unit": "px", "default": 50 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size on mobile", "min": 20, "max": 60, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "heading_letter_spacing", "label": "Heading letter spacing", "min": -3, "max": 3, "step": 0.1, "unit": "px", "default": -1.3 },
+    {
+      "type": "select",
+      "id": "heading_case",
+      "label": "Heading text case",
+      "info": "First word capital only also lowercases names, e.g. Flow Formula.",
+      "options": [
+        { "value": "none", "label": "As typed" },
+        { "value": "lowercase", "label": "lowercase" },
+        { "value": "uppercase", "label": "UPPERCASE" },
+        { "value": "capitalize", "label": "Capitalise Each Word" },
+        { "value": "sentence", "label": "First word capital only" }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "select",
+      "id": "list_title_case",
+      "label": "List title text case",
+      "options": [
+        { "value": "none", "label": "As typed" },
+        { "value": "lowercase", "label": "lowercase" },
+        { "value": "uppercase", "label": "UPPERCASE" },
+        { "value": "capitalize", "label": "Capitalise Each Word" },
+        { "value": "sentence", "label": "First word capital only" }
+      ],
+      "default": "none"
+    },
+    { "type": "range", "id": "text_size", "label": "Intro size on desktop", "min": 13, "max": 26, "step": 1, "unit": "px", "default": 18 },
+    { "type": "range", "id": "text_size_mobile", "label": "Intro size on mobile", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 17 },
+    { "type": "range", "id": "item_size", "label": "List size on desktop", "min": 12, "max": 22, "step": 1, "unit": "px", "default": 16 },
+    { "type": "range", "id": "item_size_mobile", "label": "List size on mobile", "min": 12, "max": 20, "step": 1, "unit": "px", "default": 14 },
+
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "page_background", "label": "Page background", "info": "Shows around the panel's rounded corners.", "default": "#FEF6F2" },
+    { "type": "color", "id": "panel_background", "label": "Panel", "default": "#152340" },
+    { "type": "color", "id": "card_background", "label": "Card", "default": "#FFFFFF" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#152340" },
+    { "type": "color", "id": "text_color", "label": "Text and lines", "default": "#3B3B3B" },
+
+    { "type": "header", "content": "Section" },
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #ingredients." }
+  ],
+  "blocks": [
+    {
+      "type": "list",
+      "name": "List",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "WHAT’S IN EVERY SACHET:" },
+        { "type": "textarea", "id": "items", "label": "Items", "info": "One per line.", "default": "18 clinically-dosed ingredients\nBioavailable forms for better absorption\nEvery dose declared on the label\nSuitable for vegans" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FF science ingredients",
+      "blocks": [
+        { "type": "list" },
+        {
+          "type": "list",
+          "settings": {
+            "title": "WHAT WE LEAVE OUT:",
+            "items": "Proprietary blends\nArtificial fillers\nAnimal-derived ingredients"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

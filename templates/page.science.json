@@ -1,0 +1,432 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ff-about-hero",
+      "settings": {
+        "heading": "Formulated with science you can trust",
+        "text": "<p>We back everything we make with evidence, because there’s nothing more personal than your own health. Here’s what goes into every sachet, and how we check it.</p>",
+        "image": "shopify://shop_images/3.jpg",
+        "zoom": true,
+        "zoom_amount": 10,
+        "overlay_enable": true,
+        "overlay_style": "flat",
+        "overlay_color": "#000000",
+        "overlay_opacity": 35,
+        "text_shadow": false,
+        "background_top": "#ffb3ab",
+        "background_bottom": "#fef6f2",
+        "background_scroll": true,
+        "shape": "pill",
+        "radius": 34,
+        "radius_mobile": 24,
+        "height_offset": 140,
+        "min_height": 520,
+        "height_offset_mobile": 130,
+        "min_height_mobile": 460,
+        "container_width": 1600,
+        "side_padding": 24,
+        "side_padding_mobile": 8,
+        "padding_top": 16,
+        "padding_top_mobile": 8,
+        "padding_bottom": 8,
+        "padding_bottom_mobile": 8,
+        "heading_font": "title",
+        "heading_size": 60,
+        "heading_size_mobile": 40,
+        "heading_letter_spacing": -1.3,
+        "heading_width": 820,
+        "heading_case": "none",
+        "text_size": 20,
+        "text_size_mobile": 16,
+        "text_width": 560,
+        "heading_color": "#ffffff",
+        "text_color": "#f4ece8",
+        "anchor_id": ""
+      }
+    },
+    "split": {
+      "type": "ff-science-split",
+      "settings": {
+        "heading": "One blend.\nWhole body support.",
+        "text": "<p>Hormonal health touches <em>everything</em>, from your energy and mood to your skin, hair and monthly cycle. That’s why we brought 18 clinically-dosed ingredients together in one daily sachet, to support them all.</p>",
+        "image_side": "right",
+        "text_align": "center",
+        "image_ratio": "16 / 17",
+        "container_width": 1440,
+        "gap": 48,
+        "radius": 34,
+        "radius_mobile": 24,
+        "padding_top": 112,
+        "padding_bottom": 112,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 64,
+        "heading_font": "title",
+        "heading_size": 60,
+        "heading_size_mobile": 40,
+        "heading_letter_spacing": -1.3,
+        "heading_width": 610,
+        "heading_case": "none",
+        "text_size": 20,
+        "text_size_mobile": 17,
+        "text_width": 580,
+        "background": "#FEF6F2",
+        "heading_color": "#152340",
+        "text_color": "#3B3B3B",
+        "image": "shopify://shop_images/2.jpg"
+      }
+    },
+    "ingredients": {
+      "type": "ff-science-ingredients",
+      "settings": {
+        "heading": "Everything you need.\nNothing you don’t.",
+        "text": "<p>We’re intentional about every ingredient we include and the form it comes in. Each one is chosen for a reason, dosed to make a difference and declared on the label, and every formula is third-party lab tested.</p>",
+        "full_width": true,
+        "container_width": 1440,
+        "radius": 34,
+        "radius_mobile": 24,
+        "inner_radius": 24,
+        "inner_radius_mobile": 16,
+        "padding": 80,
+        "padding_mobile": 64,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_case": "none",
+        "list_title_case": "none",
+        "text_size": 18,
+        "text_size_mobile": 17,
+        "item_size": 16,
+        "item_size_mobile": 14,
+        "page_background": "#FEF6F2",
+        "panel_background": "#152340",
+        "card_background": "#FFFFFF",
+        "heading_color": "#152340",
+        "text_color": "#3B3B3B"
+      },
+      "blocks": {
+        "list_1": {
+          "type": "list",
+          "settings": {
+            "title": "WHAT’S IN EVERY SACHET:",
+            "items": "18 clinically-dosed ingredients\nBioavailable forms for better absorption\nEvery dose declared on the label\nSuitable for vegans"
+          }
+        },
+        "list_2": {
+          "type": "list",
+          "settings": {
+            "title": "WHAT WE LEAVE OUT:",
+            "items": "Proprietary blends\nArtificial fillers\nAnimal-derived ingredients"
+          }
+        }
+      },
+      "block_order": [
+        "list_1",
+        "list_2"
+      ]
+    },
+    "quality": {
+      "type": "ff-science-quality",
+      "settings": {
+        "heading": "Obsessed with quality, always",
+        "roll": true,
+        "show_icon": true,
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_max_width": 420,
+        "heading_case": "none",
+        "pill_size": 21,
+        "pill_size_mobile": 14,
+        "background": "#FEF6F2",
+        "heading_color": "#152340",
+        "pill_background": "#152340",
+        "pill_color": "#FFB3AB",
+        "container_width": 1440,
+        "viewport_height": 380,
+        "viewport_height_mobile": 340,
+        "padding_top": 112,
+        "padding_bottom": 112,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 112
+      },
+      "blocks": {
+        "badge_1": {
+          "type": "pill",
+          "settings": {
+            "text": "18 clinically-dosed ingredients"
+          }
+        },
+        "badge_2": {
+          "type": "pill",
+          "settings": {
+            "text": "Third-party lab tested"
+          }
+        },
+        "badge_3": {
+          "type": "pill",
+          "settings": {
+            "text": "Every dose declared on the label"
+          }
+        },
+        "badge_4": {
+          "type": "pill",
+          "settings": {
+            "text": "No proprietary blends"
+          }
+        },
+        "badge_5": {
+          "type": "pill",
+          "settings": {
+            "text": "Bioavailable forms"
+          }
+        },
+        "badge_6": {
+          "type": "pill",
+          "settings": {
+            "text": "Suitable for vegans"
+          }
+        },
+        "badge_7": {
+          "type": "pill",
+          "settings": {
+            "text": "Formulated in the UK"
+          }
+        }
+      },
+      "block_order": [
+        "badge_1",
+        "badge_2",
+        "badge_3",
+        "badge_4",
+        "badge_5",
+        "badge_6",
+        "badge_7"
+      ]
+    },
+    "standards": {
+      "type": "ff-science-standards",
+      "settings": {
+        "heading": "Committed to the highest standards",
+        "reveal": true,
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_width": 760,
+        "heading_case": "none",
+        "card_title_size": 34,
+        "card_title_size_mobile": 28,
+        "card_title_case": "none",
+        "gradient_top": "#FEF6F2",
+        "gradient_bottom": "#FEF6F2",
+        "panel_background": "#152340",
+        "heading_color": "#FEF6F2",
+        "description_color": "#FEF6F2",
+        "card_text_color": "#FFFFFF",
+        "full_width": true,
+        "container_width": 1440,
+        "panel_radius": 34,
+        "panel_radius_mobile": 24,
+        "card_radius": 24,
+        "card_radius_mobile": 16,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 64,
+        "padding_bottom_mobile": 48,
+        "margin_top": 0,
+        "margin_bottom": 0
+      },
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "title": "Ingredients & sourcing",
+            "subtitle": "Chosen for a reason, dosed to make a difference",
+            "back_text": "<ul><li>18 clinically-dosed ingredients in bioavailable forms</li><li>Every dose declared on the label, with no proprietary blends</li><li>No artificial fillers</li><li>Suitable for vegans</li></ul>",
+            "back_color": "#1A2B58"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "title": "Independent testing",
+            "subtitle": "Third-party lab tested for purity and consistency",
+            "back_text": "<p>Every formula is checked by an independent lab.</p><ul><li>Independent lab testing</li><li>Checked for purity and consistency</li><li>Doses verified against the label</li></ul>",
+            "back_color": "#1A2B58"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "title": "Formulated in the UK",
+            "subtitle": "Made for women, shaped by real lives",
+            "back_text": "<ul><li>Formulated in the UK</li><li>Developed with nutrition experts</li><li>Built around the feedback of the women who use it</li></ul>",
+            "back_color": "#1A2B58"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ]
+    },
+    "video": {
+      "type": "ff-about-video",
+      "settings": {
+        "heading": "Learn more about our formula",
+        "button_label": "Play",
+        "overlay_enable": true,
+        "overlay_color": "#000000",
+        "overlay_opacity": 30,
+        "ratio": "19 / 10",
+        "ratio_mobile": "2 / 3",
+        "container_width": 1600,
+        "side_padding": 80,
+        "side_padding_mobile": 8,
+        "padding_top": 96,
+        "padding_bottom": 104,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56,
+        "radius": 34,
+        "radius_mobile": 24,
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_width": 420,
+        "heading_case": "none",
+        "background": "#FEF6F2",
+        "heading_color": "#FFFFFF",
+        "button_color": "#FFFFFF",
+        "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov"
+      }
+    },
+    "results": {
+      "type": "ff-science-results",
+      "settings": {
+        "heading": "What our customers tell us",
+        "intro": "<p>Share how your results were gathered here: who took part, for how long, and how progress was measured.</p><p>Replace the figures on the right with verified results from your own study or customer survey before publishing.</p>",
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_max_width": 490,
+        "heading_case": "none",
+        "stat_size": 72,
+        "stat_size_mobile": 56,
+        "background": "#FEF6F2",
+        "text_color": "#152340",
+        "card_1_color": "#FFE6E0",
+        "card_2_color": "#FFD6CE",
+        "pill_color": "#152340",
+        "pill_text_color": "#FEF6F2",
+        "chart_color": "#FE686E",
+        "chart_base_color": "#FFE1DA",
+        "container_width": 1440,
+        "padding_top": 112,
+        "padding_bottom": 112,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 96,
+        "card_radius": 20,
+        "card_radius_mobile": 14,
+        "animate": true
+      },
+      "blocks": {
+        "stat_1": {
+          "type": "stat",
+          "settings": {
+            "value": "00%",
+            "label": "Replace with a verified result",
+            "percentage": 75
+          }
+        },
+        "stat_2": {
+          "type": "stat",
+          "settings": {
+            "value": "00%",
+            "label": "Replace with a verified result",
+            "percentage": 0
+          }
+        },
+        "stat_3": {
+          "type": "stat",
+          "settings": {
+            "value": "00%",
+            "label": "Replace with a verified result",
+            "percentage": 0
+          }
+        },
+        "stat_4": {
+          "type": "stat",
+          "settings": {
+            "value": "00%",
+            "label": "Replace with a verified result",
+            "percentage": 60
+          }
+        }
+      },
+      "block_order": [
+        "stat_1",
+        "stat_2",
+        "stat_3",
+        "stat_4"
+      ]
+    },
+    "cta": {
+      "type": "ff-about-cta",
+      "settings": {
+        "heading": "Start feeling like yourself again",
+        "text": "<p>Join the women making everyday wellness simple, one sachet at a time.</p>",
+        "button_label": "Shop now",
+        "reveal": true,
+        "fallback_background": "#152340",
+        "overlay_enable": true,
+        "overlay_color": "#000000",
+        "overlay_opacity": 20,
+        "ratio": "3 / 1",
+        "ratio_mobile": "3 / 5",
+        "min_height": 460,
+        "corners": "top",
+        "radius": 34,
+        "radius_mobile": 24,
+        "full_width": true,
+        "container_width": 1440,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 34,
+        "heading_letter_spacing": -1.3,
+        "heading_width": 560,
+        "heading_case": "none",
+        "text_size": 18,
+        "text_size_mobile": 16,
+        "text_width": 460,
+        "page_background": "#FEF6F2",
+        "heading_color": "#FFFFFF",
+        "text_color": "#F4ECE8",
+        "button_color": "#FFFFFF",
+        "button_link": "shopify://products/flow-formula-daily-womens-wellness-supplement"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "split",
+    "ingredients",
+    "quality",
+    "standards",
+    "video",
+    "results",
+    "cta"
+  ]
+}

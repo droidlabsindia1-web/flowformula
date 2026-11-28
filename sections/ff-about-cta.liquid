@@ -116,7 +116,7 @@
           <h2 class="about-cta__title ff-case--{{ s.heading_case | default: 'none' }}" id="about-cta-title-{{ section.id }}" aria-label="{{ s.heading | escape }}">
             {%- for word in words -%}
               <span class="about-cta__word" style="--i: {{ forloop.index0 }};" aria-hidden="true">{{ word | escape }}</span>
-              {%- unless forloop.last %} {% endunless -%}
+              {%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}
             {%- endfor -%}
           </h2>
         {%- endif -%}

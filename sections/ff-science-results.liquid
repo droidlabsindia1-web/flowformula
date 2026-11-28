@@ -1,0 +1,250 @@
+{%- render 'ff-assets' -%}
+{{ 'ff-science-results.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ff-science-results.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  # Every look setting becomes a CSS variable on the section
+  assign s = section.settings
+  if s.heading_font == 'sans'
+    assign heading_stack = 'var(--font-sans)'
+    assign heading_weight = '600'
+  else
+    assign heading_stack = 'var(--font-title)'
+    assign heading_weight = '400'
+  endif
+
+  capture results_style
+    echo '--sr-heading-font: ' | append: heading_stack | append: ';'
+    echo '--sr-heading-wt: ' | append: heading_weight | append: ';'
+    echo '--sr-bg: ' | append: s.background | append: ';'
+    echo '--sr-text: ' | append: s.text_color | append: ';'
+    echo '--sr-card1: ' | append: s.card_1_color | append: ';'
+    echo '--sr-card2: ' | append: s.card_2_color | append: ';'
+    echo '--sr-pill: ' | append: s.pill_color | append: ';'
+    echo '--sr-pill-text: ' | append: s.pill_text_color | append: ';'
+    echo '--sr-chart: ' | append: s.chart_color | append: ';'
+    echo '--sr-chart-base: ' | append: s.chart_base_color | append: ';'
+    echo '--sr-container: ' | append: s.container_width | append: 'px;'
+    echo '--sr-pt: ' | append: s.padding_top | append: 'px;'
+    echo '--sr-pb: ' | append: s.padding_bottom | append: 'px;'
+    echo '--sr-pt-m: ' | append: s.padding_top_mobile | append: 'px;'
+    echo '--sr-pb-m: ' | append: s.padding_bottom_mobile | append: 'px;'
+    echo '--sr-radius: ' | append: s.card_radius | append: 'px;'
+    echo '--sr-radius-m: ' | append: s.card_radius_mobile | append: 'px;'
+    echo '--sr-h-fs: ' | append: s.heading_size | append: 'px;'
+    echo '--sr-h-fs-m: ' | append: s.heading_size_mobile | append: 'px;'
+    echo '--sr-h-ls: ' | append: s.heading_letter_spacing | append: 'px;'
+    echo '--sr-h-max: ' | append: s.heading_max_width | append: 'px;'
+    echo '--sr-num: ' | append: s.stat_size | append: 'px;'
+    echo '--sr-num-m: ' | append: s.stat_size_mobile | append: 'px;'
+  endcapture
+
+  assign classes = 'science-results'
+  if s.animate
+    assign classes = classes | append: ' science-results--animate'
+  endif
+
+  # Build each stat once, then place it by its position
+  assign c1 = ''
+  assign c2 = ''
+  assign c3 = ''
+  assign c4 = ''
+  for block in section.blocks
+    assign b = block.settings
+    assign n = forloop.index
+    assign angle = b.percentage | times: 3.6
+    assign value_safe = b.value | escape
+    assign label_safe = b.label | escape
+    capture card
+      if n == 3
+        echo '<article class="science-results__card science-results__card--pill" data-sr-card ' | append: block.shopify_attributes | append: '>'
+      else
+        echo '<article class="science-results__card science-results__card--' | append: n | append: '" data-sr-card ' | append: block.shopify_attributes | append: '>'
+        echo '<span class="science-results__capsule" aria-hidden="true"></span>'
+      endif
+      if n == 4
+        echo '<div class="science-results__copy">'
+      endif
+      echo '<p class="science-results__value" data-sr-value>' | append: value_safe | append: '</p>'
+      echo '<p class="science-results__label">' | append: label_safe | append: '</p>'
+      if n == 4
+        echo '</div>'
+      endif
+      if b.percentage > 0 and n == 1 or b.percentage > 0 and n == 4
+        if n == 4
+          echo '<div class="science-results__chart science-results__chart--donut" aria-hidden="true" data-sr-chart data-percent="' | append: b.percentage | append: '" style="--sr-angle: ' | append: angle | append: 'deg;">'
+        else
+          echo '<div class="science-results__chart" aria-hidden="true" data-sr-chart data-percent="' | append: b.percentage | append: '" style="--sr-angle: ' | append: angle | append: 'deg;">'
+        endif
+        echo '<span class="science-results__disc"></span><span class="science-results__fill" data-sr-fill></span><span class="science-results__shade"></span>'
+        if n == 4
+          echo '<span class="science-results__hole"></span>'
+        endif
+        echo '</div>'
+      endif
+      echo '</article>'
+    endcapture
+    case n
+      when 1
+        assign c1 = card
+      when 2
+        assign c2 = card
+      when 3
+        assign c3 = card
+      when 4
+        assign c4 = card
+    endcase
+  endfor
+
+  assign slides = 0
+  if c1 != blank
+    assign slides = slides | plus: 1
+  endif
+  if c2 != blank or c3 != blank
+    assign slides = slides | plus: 1
+  endif
+  if c4 != blank
+    assign slides = slides | plus: 1
+  endif
+-%}
+
+<section
+  class="{{ classes }}"
+  {% if s.anchor_id != blank %}id="{{ s.anchor_id | handleize }}"{% endif %}
+  style="{{ results_style | strip_newlines }}"
+  {% if s.heading != blank %}aria-labelledby="science-results-title-{{ section.id }}"{% endif %}
+  data-ff-science-results
+>
+  <div class="science-results__container">
+    <div class="science-results__intro">
+      {%- if s.heading != blank -%}
+        <h2 class="science-results__title ff-case--{{ s.heading_case | default: 'none' }}" id="science-results-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+      {%- endif -%}
+      {%- if s.intro != blank -%}
+        <div class="science-results__text">{{ s.intro }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- if slides > 0 -%}
+      <div class="science-results__stats" role="group" aria-roledescription="carousel" aria-label="{{ s.heading | default: 'Results' | escape }}">
+        <div class="science-results__track" data-sr-track tabindex="0">
+          {%- if c1 != blank -%}
+            <div class="science-results__slide science-results__slide--one" data-sr-slide>{{ c1 }}</div>
+          {%- endif -%}
+          {%- if c2 != blank or c3 != blank -%}
+            <div class="science-results__slide science-results__slide--two" data-sr-slide>{{ c2 }}{{ c3 }}</div>
+          {%- endif -%}
+          {%- if c4 != blank -%}
+            <div class="science-results__slide science-results__slide--three" data-sr-slide>{{ c4 }}</div>
+          {%- endif -%}
+        </div>
+
+        {%- if slides > 1 -%}
+          <div class="science-results__controls">
+            <button type="button" class="science-results__arrow" data-sr-prev aria-label="Previous result">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M10 3 5 8l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="science-results__dots">
+              {%- for i in (1..slides) -%}
+                <button type="button" class="science-results__dot" data-sr-dot="{{ forloop.index0 }}" aria-label="Go to result {{ i }}"></button>
+              {%- endfor -%}
+            </div>
+            <button type="button" class="science-results__arrow" data-sr-next aria-label="Next result">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m6 3 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FF science results",
+  "class": "ff",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "What our customers tell us" },
+    { "type": "richtext", "id": "intro", "label": "Introduction", "default": "<p>Share how your results were gathered here: who took part, for how long, and how progress was measured.</p><p>Replace the figures on the right with verified results from your own study or customer survey before publishing.</p>" },
+
+    { "type": "header", "content": "Typography" },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "title", "label": "Brand title font" },
+        { "value": "sans", "label": "Montserrat" }
+      ],
+      "default": "title"
+    },
+    { "type": "range", "id": "heading_size", "label": "Heading size on desktop", "info": "Scaled down on smaller laptops and tablets.", "min": 24, "max": 100, "step": 1, "unit": "px", "default": 50 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size on mobile", "min": 20, "max": 60, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "heading_letter_spacing", "label": "Heading letter spacing", "min": -3, "max": 3, "step": 0.1, "unit": "px", "default": -1.3 },
+    { "type": "range", "id": "heading_max_width", "label": "Heading and text maximum width", "min": 300, "max": 800, "step": 10, "unit": "px", "default": 490 },
+    {
+      "type": "select",
+      "id": "heading_case",
+      "label": "Heading text case",
+      "info": "First word capital only also lowercases names, e.g. Flow Formula.",
+      "options": [
+        { "value": "none", "label": "As typed" },
+        { "value": "lowercase", "label": "lowercase" },
+        { "value": "uppercase", "label": "UPPERCASE" },
+        { "value": "capitalize", "label": "Capitalise Each Word" },
+        { "value": "sentence", "label": "First word capital only" }
+      ],
+      "default": "none"
+    },
+    { "type": "range", "id": "stat_size", "label": "Figure size on desktop", "info": "The largest figure. The others scale from it.", "min": 32, "max": 120, "step": 1, "unit": "px", "default": 72 },
+    { "type": "range", "id": "stat_size_mobile", "label": "Figure size on mobile", "min": 28, "max": 96, "step": 1, "unit": "px", "default": 56 },
+
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#FEF6F2" },
+    { "type": "color", "id": "text_color", "label": "Heading and text", "info": "The introduction is shown slightly softer.", "default": "#152340" },
+    { "type": "color", "id": "card_1_color", "label": "Card 1 and card 4", "default": "#FFE6E0" },
+    { "type": "color", "id": "card_2_color", "label": "Card 2", "default": "#FFD6CE" },
+    { "type": "color", "id": "pill_color", "label": "Pill (card 3)", "default": "#152340" },
+    { "type": "color", "id": "pill_text_color", "label": "Pill text", "default": "#FEF6F2" },
+    { "type": "color", "id": "chart_color", "label": "Chart fill", "default": "#FE686E" },
+    { "type": "color", "id": "chart_base_color", "label": "Chart base", "default": "#FFE1DA" },
+
+    { "type": "header", "content": "Layout" },
+    { "type": "range", "id": "container_width", "label": "Maximum content width", "min": 960, "max": 1800, "step": 10, "unit": "px", "default": 1440 },
+    { "type": "range", "id": "padding_top", "label": "Top space on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 112 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom space on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 112 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top space on mobile", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 48 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom space on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 96 },
+    { "type": "range", "id": "card_radius", "label": "Card corner radius on desktop", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 20 },
+    { "type": "range", "id": "card_radius_mobile", "label": "Card corner radius on mobile", "min": 0, "max": 48, "step": 2, "unit": "px", "default": 14 },
+    { "type": "checkbox", "id": "animate", "label": "Animate figures and charts", "info": "Cards fade in and figures count up as they come into view.", "default": true },
+
+    { "type": "header", "content": "Section" },
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #results." }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        { "type": "text", "id": "value", "label": "Figure", "info": "Only publish results you can evidence.", "default": "00%" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Replace with a verified result" },
+        { "type": "range", "id": "percentage", "label": "Chart percentage", "info": "Only used by the first and fourth stats. 0 hides the chart.", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 0 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FF science results",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "00%", "label": "Replace with a verified result", "percentage": 75 } },
+        { "type": "stat", "settings": { "value": "00%", "label": "Replace with a verified result", "percentage": 0 } },
+        { "type": "stat", "settings": { "value": "00%", "label": "Replace with a verified result", "percentage": 0 } },
+        { "type": "stat", "settings": { "value": "00%", "label": "Replace with a verified result", "percentage": 60 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

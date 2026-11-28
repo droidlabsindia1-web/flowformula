@@ -1,0 +1,135 @@
+/* Flow Formula — Science page: quality badges (ff-science-quality)
+   Without JS, or with reduced motion, the badges are a plain centred list.
+   The script adds .is-rolling, which stacks them in the viewport and rolls
+   them like a drum as the section scrolls. */
+
+.ff .ff-case--lowercase {
+  text-transform: lowercase;
+}
+.ff .ff-case--uppercase {
+  text-transform: uppercase;
+}
+.ff .ff-case--capitalize {
+  text-transform: capitalize;
+}
+.ff .ff-case--sentence {
+  text-transform: lowercase;
+}
+.ff .ff-case--sentence::first-letter {
+  text-transform: uppercase;
+}
+
+.ff .science-quality {
+  position: relative;
+  overflow-x: clip;
+  background: var(--sq-bg, #fef6f2);
+}
+.ff .science-quality__container {
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  max-width: var(--sq-container, 1440px);
+  margin: 0 auto;
+  padding: var(--sq-pt-m, 48px) 16px var(--sq-pb-m, 112px);
+}
+
+.ff .science-quality__head {
+  display: block;
+  text-align: center;
+}
+.ff .science-quality__title {
+  max-width: var(--sq-h-max, 420px);
+  margin: 0 auto;
+  color: var(--sq-heading-c, var(--navy));
+  font-family: var(--sq-heading-font, var(--font-title));
+  font-size: var(--sq-h-fs-m, 36px);
+  font-weight: var(--sq-h-wt, 400);
+  line-height: 1.1;
+  letter-spacing: var(--sq-h-ls, var(--tight));
+  text-wrap: balance;
+}
+
+/* Static list (default) */
+.ff .science-quality__viewport {
+  position: relative;
+}
+.ff .science-quality__list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.ff .science-quality__pill {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  height: 68px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: var(--sq-pill-bg, var(--navy));
+  color: var(--sq-pill-c, var(--peach));
+  font-family: var(--font-sans);
+  font-size: var(--sq-pill-fs-m, 14px);
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.ff .science-quality__icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+/* Rolling drum, armed by JS */
+.ff .science-quality.is-rolling .science-quality__viewport {
+  height: var(--sq-vh-m, 340px);
+  overflow-x: clip;
+  overflow-y: visible;
+}
+.ff .science-quality.is-rolling .science-quality__list {
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+.ff .science-quality.is-rolling .science-quality__pill {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  will-change: transform, opacity, filter;
+}
+
+@media (min-width: 1024px) {
+  .ff .science-quality__container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 48px;
+    padding: var(--sq-pt, 112px) clamp(40px, 5.6vw, 80px) var(--sq-pb, 112px);
+  }
+  .ff .science-quality__title {
+    font-size: max(var(--sq-h-fs-m, 36px), calc(var(--sq-h-fs, 50px) * 0.8));
+  }
+  .ff .science-quality__pill {
+    height: 93px;
+    padding: 0 40px;
+    font-size: var(--sq-pill-fs, 21px);
+  }
+  .ff .science-quality.is-rolling .science-quality__viewport {
+    height: var(--sq-vh, 380px);
+  }
+}
+@media (min-width: 1280px) {
+  .ff .science-quality__title {
+    font-size: var(--sq-h-fs, 50px);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .ff .science-quality__title {
+    font-size: max(var(--sq-h-fs-m, 36px), calc(var(--sq-h-fs, 50px) * 0.88));
+  }
+}
