@@ -6,6 +6,7 @@
       text inside a short window. Both drive the artwork (--p, 0 → 1).
       Falls back to showing all the text when motion is reduced.
    3. Values — plays the artwork loops only while the section is on screen
+   The video and call to action sections use ff-about-media.js
 
    Included by each section, so it can load more than once per page: the
    global guard keeps it to a single run, and sections mark themselves once

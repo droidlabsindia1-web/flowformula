@@ -1,7 +1,9 @@
 /* ==========================================================================
    Flow Formula — About page
-   sections/ff-about-hero.liquid · ff-about-story.liquid · ff-about-values.liquid
-   Artwork: snippets/ff-about-art.liquid · Behaviour: assets/ff-about.js
+   sections/ff-about-hero.liquid · ff-about-story.liquid · ff-about-values.liquid ·
+   ff-about-video.liquid · ff-about-cta.liquid
+   Artwork: snippets/ff-about-art.liquid · Behaviour: assets/ff-about.js and
+   assets/ff-about-media.js (video, call to action)
 
    Layout and motion follow milamend.com/pages/about (pill hero with a slow
    zoom, a pinned story card whose text scrolls past, values cards with soft
@@ -718,5 +720,377 @@
   .ff .about-values__card-text {
     margin-top: 20px;
     font-size: var(--av-text-fs-m, 14px);
+  }
+}
+
+/* ==========================================================================
+   Video (sections/ff-about-video.liquid)
+   A rounded frame with a cover image, heading and frosted Play button.
+   Pressing Play fades the cover controls away and plays the video with its
+   own controls; they come back when it ends (ff-about.js).
+   ========================================================================== */
+.ff .about-video {
+  background: var(--av2-bg, #fef6f2);
+}
+.ff .about-video__container {
+  max-width: var(--av2-container, 1600px);
+  margin: 0 auto;
+  padding: var(--av2-pt, 96px) var(--av2-px, 80px) var(--av2-pb, 104px);
+}
+.ff .about-video__frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: var(--av2-ratio, 19 / 10);
+  border-radius: var(--av2-radius, 34px);
+  background: var(--navy, #152340);
+}
+.ff .about-video__media,
+.ff .about-video__poster,
+.ff .about-video__video,
+.ff .about-video__media iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.ff .about-video__poster,
+.ff .about-video__video {
+  object-fit: cover;
+}
+.ff .about-video__placeholder {
+  background: #f4ece8;
+  fill: color-mix(in srgb, #152340 30%, transparent);
+}
+.ff .about-video__poster--mobile,
+.ff .about-video__video--mobile {
+  display: none;
+}
+/* The video sits under the cover until it plays */
+.ff .about-video__video {
+  opacity: 0;
+  background: #000;
+  transition: opacity 0.4s ease;
+}
+.ff .about-video.is-playing .about-video__video {
+  opacity: 1;
+}
+.ff .about-video__overlay {
+  /* Dawn hides empty divs (base.css div:empty), so this must be set */
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--av2-overlay, #000) var(--av2-overlay-a, 30%), transparent);
+}
+.ff .about-video__controls {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+.ff .about-video__overlay,
+.ff .about-video__controls {
+  transition: opacity 0.4s ease, visibility 0s linear 0s;
+}
+.ff .about-video.is-playing .about-video__overlay,
+.ff .about-video.is-playing .about-video__controls {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.4s ease, visibility 0s linear 0.4s;
+}
+.ff .about-video__title {
+  max-width: var(--av2-h-w, 420px);
+  color: var(--av2-heading-c, #fff);
+  font-family: var(--av2-heading-font, var(--font-title));
+  font-size: var(--av2-h-fs, 50px);
+  font-weight: var(--about-h-wt, 400);
+  line-height: 1.1;
+  letter-spacing: var(--av2-h-ls, var(--tight));
+  text-wrap: balance;
+}
+.ff .about-video__hint {
+  margin-top: 16px;
+  color: var(--av2-heading-c, #fff);
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Frosted glass pill, shared by the video and call to action buttons */
+.ff :is(.about-video__btn, .about-cta__btn) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 18px 0 22px;
+  border: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  border-radius: 60px;
+  background: color-mix(in srgb, #fff 10%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+.ff .about-video__btn {
+  margin-top: 32px;
+  color: var(--av2-btn-c, #fff);
+}
+.ff :is(.about-video__icon, .about-cta__arrow) {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  transition: transform 0.25s ease;
+}
+@media (hover: hover) {
+  .ff :is(.about-video__btn, .about-cta__btn):hover {
+    border-color: transparent;
+    background: color-mix(in srgb, #fff 22%, transparent);
+  }
+  .ff .about-video__btn:hover .about-video__icon {
+    transform: scale(1.1);
+  }
+  .ff .about-cta__btn:hover .about-cta__arrow {
+    transform: translateX(3px);
+  }
+}
+.ff :is(.about-video__btn, .about-cta__btn):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Call to action (sections/ff-about-cta.liquid)
+   A wide image banner that closes the page; with top-only corners it runs
+   straight into the footer. The heading can blur in word by word.
+   ========================================================================== */
+.ff .about-cta {
+  padding: var(--ac-mt, 0) 0 var(--ac-mb, 0);
+  background: var(--ac-page-bg, #fef6f2);
+}
+.ff .about-cta:not(.about-cta--full) .about-cta__container {
+  max-width: var(--ac-container, 1440px);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.ff .about-cta__frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: var(--ac-ratio, 3 / 1);
+  min-height: var(--ac-min-h, 460px);
+  background: var(--ac-fallback-bg, #152340);
+}
+.ff .about-cta--corners-top .about-cta__frame {
+  border-radius: var(--ac-radius, 34px) var(--ac-radius, 34px) 0 0;
+}
+.ff .about-cta--corners-all .about-cta__frame {
+  border-radius: var(--ac-radius, 34px);
+}
+.ff .about-cta__img {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ff .about-cta__img--mobile {
+  display: none;
+}
+.ff .about-cta__overlay {
+  /* Dawn hides empty divs (base.css div:empty), so this must be set */
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: color-mix(in srgb, var(--ac-overlay, #000) var(--ac-overlay-a, 20%), transparent);
+}
+.ff .about-cta__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 64px;
+  text-align: center;
+}
+.ff .about-cta__title {
+  max-width: var(--ac-h-w, 560px);
+  color: var(--ac-heading-c, #fff);
+  font-family: var(--ac-heading-font, var(--font-title));
+  font-size: var(--ac-h-fs, 50px);
+  font-weight: var(--about-h-wt, 400);
+  line-height: 1.1;
+  letter-spacing: var(--ac-h-ls, var(--tight));
+  text-wrap: balance;
+}
+.ff .about-cta__word {
+  display: inline-block;
+}
+/* Words are separate boxes, so sentence case capitalises the first one */
+.ff .ff-case--sentence .about-cta__word:first-child::first-letter {
+  text-transform: uppercase;
+}
+.ff .about-cta__text {
+  max-width: var(--ac-text-w, 460px);
+  margin-top: 24px;
+  color: var(--ac-text-c, #f4ece8);
+  font-size: var(--ac-text-fs, 18px);
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+.ff .about-cta__text:first-child {
+  margin-top: 0;
+}
+.ff .about-cta__text > * + * {
+  margin-top: 0.75em;
+}
+.ff .about-cta__text a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ff .about-cta__btn {
+  margin-top: 32px;
+  color: var(--ac-btn-c, #fff);
+}
+.ff .about-cta__title + .about-cta__btn {
+  margin-top: 28px;
+}
+
+/* Word-by-word reveal: ff-about.js arms it, then adds is-revealed once the
+   banner is on screen. Without JS, or with reduced motion, it never hides. */
+@media (prefers-reduced-motion: no-preference) {
+  .ff .about-cta--reveal.is-armed .about-cta__word {
+    opacity: 0;
+    filter: blur(min(calc((var(--i, 0) + 1) * 1.5px), 10px));
+    transform: translateY(6px);
+  }
+  .ff .about-cta--reveal.is-armed :is(.about-cta__text, .about-cta__btn) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  .ff .about-cta--reveal.is-revealed .about-cta__word {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: opacity 0.21s ease-out, filter 0.21s ease-out, transform 0.21s ease-out;
+    transition-delay: calc(var(--i, 0) * 60ms);
+  }
+  .ff .about-cta--reveal.is-revealed :is(.about-cta__text, .about-cta__btn) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+    transition-delay: calc((var(--n, 1) - 1) * 60ms + 290ms);
+  }
+  .ff .about-cta--reveal.is-revealed .about-cta__btn {
+    transition-delay: calc((var(--n, 1) - 1) * 60ms + 410ms);
+  }
+}
+
+/* ---------- Video + call to action: small laptop / tablet ---------- */
+@media (max-width: 1279px) {
+  .ff .about-video__title {
+    font-size: calc(var(--av2-h-fs, 50px) * 0.88);
+  }
+  .ff .about-cta__title {
+    font-size: calc(var(--ac-h-fs, 50px) * 0.88);
+  }
+}
+@media (max-width: 1023px) {
+  .ff .about-video__container {
+    padding-inline: max(var(--av2-px-m, 8px), min(var(--av2-px, 80px), 40px));
+  }
+  .ff .about-video__title {
+    font-size: max(var(--av2-h-fs-m, 36px), calc(var(--av2-h-fs, 50px) * 0.8));
+  }
+  .ff .about-cta__title {
+    font-size: max(var(--ac-h-fs-m, 34px), calc(var(--ac-h-fs, 50px) * 0.8));
+  }
+  .ff .about-cta__content {
+    padding: 56px 40px;
+  }
+}
+
+/* ---------- Video + call to action: mobile ---------- */
+@media (max-width: 767px) {
+  .ff .about-video__container {
+    padding: var(--av2-pt-m, 56px) var(--av2-px-m, 8px) var(--av2-pb-m, 56px);
+  }
+  .ff .about-video__frame {
+    aspect-ratio: var(--av2-ratio-m, 2 / 3);
+    border-radius: var(--av2-radius-m, 24px);
+  }
+  .ff .about-video--poster-m .about-video__poster--desktop,
+  .ff .about-video--video-m .about-video__video--desktop {
+    display: none;
+  }
+  .ff .about-video--poster-m .about-video__poster--mobile,
+  .ff .about-video--video-m .about-video__video--mobile {
+    display: block;
+  }
+  .ff .about-video__title {
+    font-size: var(--av2-h-fs-m, 36px);
+  }
+  .ff :is(.about-video__btn, .about-cta__btn) {
+    height: 48px;
+    padding: 0 14px 0 18px;
+    font-size: 15px;
+  }
+  .ff .about-video__btn {
+    margin-top: 24px;
+  }
+
+  .ff .about-cta {
+    padding: var(--ac-mt-m, 0) 0 var(--ac-mb-m, 0);
+  }
+  .ff .about-cta:not(.about-cta--full) .about-cta__container {
+    padding: 0 8px;
+  }
+  .ff .about-cta__frame {
+    aspect-ratio: var(--ac-ratio-m, 3 / 5);
+    min-height: 0;
+  }
+  .ff .about-cta--corners-top .about-cta__frame {
+    border-radius: var(--ac-radius-m, 24px) var(--ac-radius-m, 24px) 0 0;
+  }
+  .ff .about-cta--corners-all .about-cta__frame {
+    border-radius: var(--ac-radius-m, 24px);
+  }
+  .ff .about-cta--image-m .about-cta__img--desktop {
+    display: none;
+  }
+  .ff .about-cta--image-m .about-cta__img--mobile {
+    display: block;
+  }
+  .ff .about-cta__content {
+    padding: 48px 24px;
+  }
+  .ff .about-cta__title {
+    font-size: var(--ac-h-fs-m, 34px);
+  }
+  .ff .about-cta__text {
+    margin-top: 20px;
+    font-size: var(--ac-text-fs-m, 16px);
+  }
+  .ff .about-cta__btn {
+    margin-top: 24px;
   }
 }

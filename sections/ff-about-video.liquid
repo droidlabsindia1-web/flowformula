@@ -1,0 +1,280 @@
+{%- render 'ff-assets' -%}
+{{ 'ff-about.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ff-about-media.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  # Every look setting becomes a CSS variable on the section
+  assign s = section.settings
+  if s.heading_font == 'sans'
+    assign heading_stack = 'var(--font-sans)'
+    assign heading_weight = '600'
+  else
+    assign heading_stack = 'var(--font-title)'
+    assign heading_weight = '400'
+  endif
+
+  capture video_style
+    echo '--av2-bg: ' | append: s.background | append: ';'
+    echo '--av2-heading-font: ' | append: heading_stack | append: ';'
+    echo '--about-h-wt: ' | append: heading_weight | append: ';'
+    echo '--av2-heading-c: ' | append: s.heading_color | append: ';'
+    echo '--av2-btn-c: ' | append: s.button_color | append: ';'
+    echo '--av2-overlay: ' | append: s.overlay_color | append: ';'
+    echo '--av2-overlay-a: ' | append: s.overlay_opacity | append: '%;'
+    echo '--av2-ratio: ' | append: s.ratio | append: ';'
+    echo '--av2-ratio-m: ' | append: s.ratio_mobile | append: ';'
+    echo '--av2-container: ' | append: s.container_width | append: 'px;'
+    echo '--av2-px: ' | append: s.side_padding | append: 'px;'
+    echo '--av2-px-m: ' | append: s.side_padding_mobile | append: 'px;'
+    echo '--av2-pt: ' | append: s.padding_top | append: 'px;'
+    echo '--av2-pb: ' | append: s.padding_bottom | append: 'px;'
+    echo '--av2-pt-m: ' | append: s.padding_top_mobile | append: 'px;'
+    echo '--av2-pb-m: ' | append: s.padding_bottom_mobile | append: 'px;'
+    echo '--av2-radius: ' | append: s.radius | append: 'px;'
+    echo '--av2-radius-m: ' | append: s.radius_mobile | append: 'px;'
+    echo '--av2-h-fs: ' | append: s.heading_size | append: 'px;'
+    echo '--av2-h-fs-m: ' | append: s.heading_size_mobile | append: 'px;'
+    echo '--av2-h-ls: ' | append: s.heading_letter_spacing | append: 'px;'
+    echo '--av2-h-w: ' | append: s.heading_width | append: 'px;'
+  endcapture
+
+  # Which video plays: an uploaded file, or a YouTube / Vimeo link
+  assign source = 'none'
+  if s.video != blank
+    assign source = 'file'
+  elsif s.video_url != blank
+    assign source = s.video_url.type
+  endif
+
+  assign poster = s.poster
+  if poster == blank and s.video != blank
+    assign poster = s.video.preview_image
+  endif
+  assign poster_mobile = s.poster_mobile
+  if poster_mobile == blank and s.video_mobile != blank
+    assign poster_mobile = s.video_mobile.preview_image
+  endif
+
+  assign classes = 'about-video'
+  if poster_mobile != blank
+    assign classes = classes | append: ' about-video--poster-m'
+  endif
+  if s.video_mobile != blank and source == 'file'
+    assign classes = classes | append: ' about-video--video-m'
+  endif
+
+  assign label = s.button_label | default: 'Play'
+  assign aria = 'Play video'
+  if s.heading != blank
+    assign aria = 'Play video: ' | append: s.heading
+  endif
+-%}
+
+{%- comment -%} Nothing to show on the live site until a video or poster is added {%- endcomment -%}
+{%- if source != 'none' or poster != blank or request.design_mode -%}
+  <section
+    class="{{ classes }}"
+    {% if s.anchor_id != blank %}id="{{ s.anchor_id | handleize }}"{% endif %}
+    style="{{ video_style | strip_newlines }}"
+    {% if s.heading != blank %}aria-labelledby="about-video-title-{{ section.id }}"{% endif %}
+    data-ff-about-video
+    data-source="{{ source }}"
+    {% if source == 'youtube' or source == 'vimeo' %}data-video-id="{{ s.video_url.id }}"{% endif %}
+  >
+    <div class="about-video__container">
+      <div class="about-video__frame" data-video-frame>
+        <div class="about-video__media">
+          {%- if poster != blank -%}
+            {%- render 'dizzy-image',
+              image: poster,
+              decorative: true,
+              class: 'about-video__poster about-video__poster--desktop',
+              sizes: '100vw',
+              widths: '750,1100,1500,2000'
+            -%}
+          {%- elsif source == 'none' -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'about-video__poster about-video__placeholder' }}
+          {%- endif -%}
+          {%- if poster_mobile != blank -%}
+            {%- render 'dizzy-image',
+              image: poster_mobile,
+              decorative: true,
+              class: 'about-video__poster about-video__poster--mobile',
+              sizes: '100vw',
+              widths: '500,750,1000'
+            -%}
+          {%- endif -%}
+
+          {%- if source == 'file' -%}
+            {%- liquid
+              # Largest MP4 up to 1080p, which every browser can play
+              assign src = ''
+              assign best = 0
+              for item in s.video.sources
+                if item.format == 'mp4' and item.height <= 1080 and item.height > best
+                  assign src = item.url
+                  assign best = item.height
+                endif
+              endfor
+              if src == blank
+                assign src = s.video.sources | where: 'format', 'mp4' | map: 'url' | first
+              endif
+            -%}
+            <video
+              class="about-video__video about-video__video--desktop"
+              playsinline
+              preload="none"
+              data-src="{{ src }}"
+              {% if s.video.alt != blank %}aria-label="{{ s.video.alt | escape }}"{% endif %}
+              data-video
+            ></video>
+            {%- if s.video_mobile != blank -%}
+              {%- liquid
+                assign src_m = ''
+                assign best = 0
+                for item in s.video_mobile.sources
+                  if item.format == 'mp4' and item.height <= 1080 and item.height > best
+                    assign src_m = item.url
+                    assign best = item.height
+                  endif
+                endfor
+                if src_m == blank
+                  assign src_m = s.video_mobile.sources | where: 'format', 'mp4' | map: 'url' | first
+                endif
+              -%}
+              <video
+                class="about-video__video about-video__video--mobile"
+                playsinline
+                preload="none"
+                data-src="{{ src_m }}"
+                {% if s.video_mobile.alt != blank %}aria-label="{{ s.video_mobile.alt | escape }}"{% endif %}
+                data-video
+              ></video>
+            {%- endif -%}
+          {%- endif -%}
+        </div>
+
+        {%- if s.overlay_enable -%}
+          <div class="about-video__overlay" aria-hidden="true" data-video-overlay></div>
+        {%- endif -%}
+
+        <div class="about-video__controls" data-video-controls>
+          {%- if s.heading != blank -%}
+            <h2 class="about-video__title ff-case--{{ s.heading_case | default: 'none' }}" id="about-video-title-{{ section.id }}">{{ s.heading | escape }}</h2>
+          {%- endif -%}
+          {%- if source != 'none' -%}
+            <button type="button" class="about-video__btn" aria-label="{{ aria | escape }}" data-video-play>
+              <span>{{ label | escape }}</span>
+              <svg class="about-video__icon" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="M14.27 9.21c.97.57.98 1.28 0 1.91l-7.57 5.3c-.95.52-1.6.21-1.67-.92L5 4.41c-.02-1.04.81-1.34 1.6-.84l7.67 5.64Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          {%- elsif request.design_mode -%}
+            <p class="about-video__hint">Add a video in the section settings to show the play button.</p>
+          {%- endif -%}
+        </div>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FF about video",
+  "class": "ff",
+  "settings": [
+    { "type": "header", "content": "Content" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A message from our founder" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Play" },
+
+    { "type": "header", "content": "Video" },
+    { "type": "video", "id": "video", "label": "Video", "info": "Plays with sound when the button is pressed. Set its alt text in Content > Files." },
+    { "type": "video", "id": "video_mobile", "label": "Video on mobile", "info": "Optional. A portrait cut for phones." },
+    { "type": "video_url", "id": "video_url", "label": "Or a YouTube / Vimeo link", "accept": ["youtube", "vimeo"], "info": "Used when no video is uploaded. Add a cover image too." },
+    { "type": "image_picker", "id": "poster", "label": "Cover image", "info": "Shown before the video plays. Defaults to the video's own preview." },
+    { "type": "image_picker", "id": "poster_mobile", "label": "Cover image on mobile", "info": "Optional." },
+
+    { "type": "header", "content": "Overlay" },
+    { "type": "checkbox", "id": "overlay_enable", "label": "Dim the cover behind the text", "info": "Fades away while the video plays.", "default": true },
+    { "type": "color", "id": "overlay_color", "label": "Overlay colour", "default": "#000000" },
+    { "type": "range", "id": "overlay_opacity", "label": "Overlay strength", "min": 0, "max": 90, "step": 5, "unit": "%", "default": 30 },
+
+    { "type": "header", "content": "Layout" },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Shape on desktop",
+      "options": [
+        { "value": "19 / 10", "label": "Wide (19:10)" },
+        { "value": "16 / 9", "label": "Widescreen (16:9)" },
+        { "value": "21 / 9", "label": "Cinema (21:9)" },
+        { "value": "3 / 2", "label": "Classic (3:2)" }
+      ],
+      "default": "19 / 10"
+    },
+    {
+      "type": "select",
+      "id": "ratio_mobile",
+      "label": "Shape on mobile",
+      "options": [
+        { "value": "2 / 3", "label": "Portrait (2:3)" },
+        { "value": "4 / 5", "label": "Tall (4:5)" },
+        { "value": "9 / 16", "label": "Full portrait (9:16)" },
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "16 / 9", "label": "Widescreen (16:9)" }
+      ],
+      "default": "2 / 3"
+    },
+    { "type": "range", "id": "container_width", "label": "Maximum width", "min": 960, "max": 1800, "step": 10, "unit": "px", "default": 1600 },
+    { "type": "range", "id": "side_padding", "label": "Side space on desktop", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 80 },
+    { "type": "range", "id": "side_padding_mobile", "label": "Side space on mobile", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 8 },
+    { "type": "range", "id": "padding_top", "label": "Top space on desktop", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "Bottom space on desktop", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 104 },
+    { "type": "range", "id": "padding_top_mobile", "label": "Top space on mobile", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 56 },
+    { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom space on mobile", "min": 0, "max": 120, "step": 2, "unit": "px", "default": 56 },
+    { "type": "range", "id": "radius", "label": "Corner radius on desktop", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 34 },
+    { "type": "range", "id": "radius_mobile", "label": "Corner radius on mobile", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 24 },
+
+    { "type": "header", "content": "Typography" },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Heading font",
+      "options": [
+        { "value": "title", "label": "Brand title font" },
+        { "value": "sans", "label": "Montserrat" }
+      ],
+      "default": "title"
+    },
+    { "type": "range", "id": "heading_size", "label": "Heading size on desktop", "min": 24, "max": 100, "step": 1, "unit": "px", "default": 50 },
+    { "type": "range", "id": "heading_size_mobile", "label": "Heading size on mobile", "min": 20, "max": 60, "step": 1, "unit": "px", "default": 36 },
+    { "type": "range", "id": "heading_letter_spacing", "label": "Heading letter spacing", "min": -3, "max": 3, "step": 0.1, "unit": "px", "default": -1.3 },
+    { "type": "range", "id": "heading_width", "label": "Heading maximum width", "min": 160, "max": 1000, "step": 10, "unit": "px", "default": 420 },
+    {
+      "type": "select",
+      "id": "heading_case",
+      "label": "Heading text case",
+      "info": "First word capital only also lowercases names, e.g. Flow Formula.",
+      "options": [
+        { "value": "none", "label": "As typed" },
+        { "value": "lowercase", "label": "lowercase" },
+        { "value": "uppercase", "label": "UPPERCASE" },
+        { "value": "capitalize", "label": "Capitalise Each Word" },
+        { "value": "sentence", "label": "First word capital only" }
+      ],
+      "default": "none"
+    },
+
+    { "type": "header", "content": "Colours" },
+    { "type": "color", "id": "background", "label": "Background", "default": "#FEF6F2" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "default": "#FFFFFF" },
+    { "type": "color", "id": "button_color", "label": "Button", "info": "Text and outline; the button is frosted glass.", "default": "#FFFFFF" },
+
+    { "type": "header", "content": "Section" },
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #our-founder." }
+  ],
+  "presets": [
+    { "name": "FF about video" }
+  ]
+}
+{% endschema %}

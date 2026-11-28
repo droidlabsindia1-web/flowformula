@@ -223,12 +223,84 @@
         "reveal": true,
         "anchor_id": ""
       }
+    },
+    "video": {
+      "type": "ff-about-video",
+      "settings": {
+        "heading": "A message from our founder",
+        "button_label": "Play",
+        "overlay_enable": true,
+        "overlay_color": "#000000",
+        "overlay_opacity": 30,
+        "ratio": "19 / 10",
+        "ratio_mobile": "2 / 3",
+        "container_width": 1600,
+        "side_padding": 80,
+        "side_padding_mobile": 8,
+        "padding_top": 96,
+        "padding_bottom": 104,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56,
+        "radius": 34,
+        "radius_mobile": 24,
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_width": 420,
+        "heading_case": "none",
+        "background": "#FEF6F2",
+        "heading_color": "#FFFFFF",
+        "button_color": "#FFFFFF",
+        "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov"
+      }
+    },
+    "cta": {
+      "type": "ff-about-cta",
+      "settings": {
+        "heading": "Start feeling like yourself again",
+        "text": "<p>Join the women making everyday wellness simple, one sachet at a time.</p>",
+        "button_label": "Shop now",
+        "reveal": true,
+        "fallback_background": "#152340",
+        "overlay_enable": true,
+        "overlay_color": "#000000",
+        "overlay_opacity": 20,
+        "ratio": "3 / 1",
+        "ratio_mobile": "3 / 5",
+        "min_height": 460,
+        "corners": "top",
+        "radius": 34,
+        "radius_mobile": 24,
+        "full_width": true,
+        "container_width": 1440,
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 34,
+        "heading_letter_spacing": -1.3,
+        "heading_width": 560,
+        "heading_case": "none",
+        "text_size": 18,
+        "text_size_mobile": 16,
+        "text_width": 460,
+        "page_background": "#FEF6F2",
+        "heading_color": "#FFFFFF",
+        "text_color": "#F4ECE8",
+        "button_color": "#FFFFFF",
+        "button_link": "shopify://products/flow-formula-daily-womens-wellness-supplement"
+      }
     }
   },
   "order": [
     "hero",
     "story",
     "values",
-    "ff_story_banner_L4Ny8h"
+    "ff_story_banner_L4Ny8h",
+    "video",
+    "cta"
   ]
 }
