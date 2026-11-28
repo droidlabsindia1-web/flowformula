@@ -25,7 +25,7 @@
         "background_top": "#ffb3ab",
         "background_bottom": "#fef6f2",
         "background_scroll": true,
-        "shape": "pill",
+        "shape": "rounded",
         "radius": 34,
         "radius_mobile": 24,
         "height_offset": 140,
