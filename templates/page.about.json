@@ -206,16 +206,16 @@
         "heading_lowercase": true,
         "text_size": 20,
         "text_size_mobile": 16,
-        "heading_color": "#FFFFFF",
-        "text_color": "#F4ECE8",
+        "heading_color": "#ffffff",
+        "text_color": "#f4ece8",
         "button_font": "section",
         "button_size": 17,
         "button_size_mobile": 15,
-        "button_background": "#FFFFFF",
+        "button_background": "#ffffff",
         "button_background_opacity": 15,
         "button_blur": true,
-        "button_text_color": "#FFFFFF",
-        "button_border_color": "#FFFFFF",
+        "button_text_color": "#ffffff",
+        "button_border_color": "#ffffff",
         "button_border_opacity": 30,
         "button_radius": 60,
         "button_lowercase": true,
@@ -229,6 +229,8 @@
       "settings": {
         "heading": "A message from our founder",
         "button_label": "Play",
+        "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+        "video_url": "",
         "overlay_enable": true,
         "overlay_color": "#000000",
         "overlay_opacity": 30,
@@ -249,10 +251,10 @@
         "heading_letter_spacing": -1.3,
         "heading_width": 420,
         "heading_case": "none",
-        "background": "#FEF6F2",
-        "heading_color": "#FFFFFF",
-        "button_color": "#FFFFFF",
-        "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov"
+        "background": "#fef6f2",
+        "heading_color": "#ffffff",
+        "button_color": "#ffffff",
+        "anchor_id": ""
       }
     },
     "cta": {
@@ -261,7 +263,9 @@
         "heading": "Start feeling like yourself again",
         "text": "<p>Join the women making everyday wellness simple, one sachet at a time.</p>",
         "button_label": "Shop now",
+        "button_link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
         "reveal": true,
+        "image": "shopify://shop_images/coral-pink-abstract-banner.png",
         "fallback_background": "#152340",
         "overlay_enable": true,
         "overlay_color": "#000000",
@@ -287,11 +291,11 @@
         "text_size": 18,
         "text_size_mobile": 16,
         "text_width": 460,
-        "page_background": "#FEF6F2",
-        "heading_color": "#FFFFFF",
-        "text_color": "#F4ECE8",
-        "button_color": "#FFFFFF",
-        "button_link": "shopify://products/flow-formula-daily-womens-wellness-supplement"
+        "page_background": "#fef6f2",
+        "heading_color": "#ffffff",
+        "text_color": "#f4ece8",
+        "button_color": "#ffffff",
+        "anchor_id": ""
       }
     }
   },
