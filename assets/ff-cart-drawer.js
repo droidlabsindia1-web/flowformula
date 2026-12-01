@@ -4,8 +4,10 @@
    buy form already calls after adding to the cart:
      getSectionsToRender(), renderContents(parsedState), setActiveElement(el)
 
-   Also opens from the header cart icon ([data-ff-cart]) and removes lines
-   through /cart/change.js. There's no quantity control by design. */
+   Also opens from the header cart icon ([data-ff-cart]), and changes or
+   removes lines through /cart/change.js. The quantity stepper
+   (snippets/ff-qty.liquid) is stepped by ff.js, which fires "change" on its
+   input; that's debounced here so a run of clicks sends one request. */
 
 if (!customElements.get("ff-cart-drawer")) {
   customElements.define(
@@ -17,10 +19,14 @@ if (!customElements.get("ff-cart-drawer")) {
         this.sectionId = this.dataset.sectionId;
         this.activeElement = null;
 
+        this.qtyTimers = {};
+
         this.onClick = this.onClick.bind(this);
         this.onHeaderCartClick = this.onHeaderCartClick.bind(this);
+        this.onQtyChange = this.onQtyChange.bind(this);
 
         this.dialog.addEventListener("click", this.onClick);
+        this.dialog.addEventListener("change", this.onQtyChange);
         this.dialog.addEventListener("close", () => {
           if (this.activeElement && document.contains(this.activeElement)) this.activeElement.focus();
           this.activeElement = null;
@@ -87,7 +93,21 @@ if (!customElements.get("ff-cart-drawer")) {
           return;
         }
         var remove = e.target.closest("[data-ff-cart-remove]");
-        if (remove) this.removeLine(remove.getAttribute("data-ff-cart-remove"), remove);
+        if (remove) this.changeLine(remove.getAttribute("data-ff-cart-remove"), 0, remove);
+      }
+
+      onQtyChange(e) {
+        var input = e.target.closest && e.target.closest("[data-ff-cart-qty]");
+        if (!input) return;
+        var key = input.getAttribute("data-ff-cart-qty");
+        clearTimeout(this.qtyTimers[key]);
+        this.qtyTimers[key] = setTimeout(() => {
+          delete this.qtyTimers[key];
+          var quantity = parseInt(input.value, 10);
+          if (!document.contains(input) || isNaN(quantity) || quantity < 1) return;
+          if (String(quantity) === input.defaultValue) return;
+          this.changeLine(key, quantity, input);
+        }, 400);
       }
 
       /* ---------- Section rendering ---------- */
@@ -128,10 +148,10 @@ if (!customElements.get("ff-cart-drawer")) {
           });
       }
 
-      /* ---------- Remove ---------- */
+      /* ---------- Change quantity / remove ---------- */
 
-      removeLine(key, button) {
-        var item = button.closest("[data-ff-cart-item]");
+      changeLine(key, quantity, source) {
+        var item = source.closest("[data-ff-cart-item]");
         if (item) item.setAttribute("aria-busy", "true");
         this.showError("");
 
@@ -141,7 +161,7 @@ if (!customElements.get("ff-cart-drawer")) {
           headers: { "Content-Type": "application/json", Accept: "application/json", "X-Requested-With": "XMLHttpRequest" },
           body: JSON.stringify({
             id: key,
-            quantity: 0,
+            quantity: quantity,
             sections: [this.sectionId],
             sections_url: window.location.pathname
           })
@@ -149,14 +169,26 @@ if (!customElements.get("ff-cart-drawer")) {
           .then((res) => res.json())
           .then((data) => {
             if (data.status) throw new Error(data.description || data.message);
+            // Keyboard users stepping with − / + keep focus on that button
+            var active = document.activeElement;
+            var step = item && active && item.contains(active) ? active.getAttribute("data-ff-qty-step") : null;
             this.renderSections(data.sections);
+            if (step) {
+              var line = Array.prototype.find.call(this.dialog.querySelectorAll("[data-ff-cart-item]"), (el) => el.dataset.key === key);
+              var again = line && line.querySelector('[data-ff-qty-step="' + step + '"]');
+              if (again && !again.disabled) again.focus({ preventScroll: true });
+            }
             if (typeof publish === "function" && typeof PUB_SUB_EVENTS !== "undefined") {
               publish(PUB_SUB_EVENTS.cartUpdate, { source: "ff-cart-drawer", cartData: data });
             }
           })
           .catch((error) => {
             if (item) item.removeAttribute("aria-busy");
-            this.showError((error && error.message) || (window.cartStrings && window.cartStrings.error) || "Something went wrong. Please try again.");
+            var message = (error && error.message) || (window.cartStrings && window.cartStrings.error) || "Something went wrong. Please try again.";
+            // Put the stepper back to what the cart really holds; the re-render
+            // replaces the error element, so show the message after it
+            var restore = quantity > 0 ? this.refresh() : Promise.resolve();
+            restore.then(() => this.showError(message));
           });
       }
 

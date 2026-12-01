@@ -550,6 +550,7 @@
         </fieldset>
 
         <div class="buy-form__row">
+          {%- render 'ff-qty', title: title, variant: variant, name: 'quantity', class: 'buy-form__qty' -%}
           <button class="btn btn--atc" type="submit"{% unless variant.available %} disabled{% endunless %}>
             {%- if variant.available -%}
               {{ section.settings.atc_label | escape }}

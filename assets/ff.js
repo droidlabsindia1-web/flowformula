@@ -636,7 +636,9 @@
       setBusy(true);
 
       var cart = document.querySelector("ff-cart-drawer") || document.querySelector("cart-drawer") || document.querySelector("cart-notification");
-      var item = { id: Number(form.querySelector('[name="id"]').value), quantity: 1 };
+      var qtyInput = form.querySelector("[data-ff-qty-input]");
+      var quantity = qtyInput ? clampQty(qtyInput) : 1;
+      var item = { id: Number(form.querySelector('[name="id"]').value), quantity: quantity };
       if (planInput && !planInput.disabled) item.selling_plan = Number(planInput.value);
       var body = { items: [item] };
       if (cart && cart.getSectionsToRender) {
@@ -876,6 +878,46 @@
     window.requestAnimationFrame(tick);
   }
 
+  /* Quantity stepper (snippets/ff-qty.liquid). Delegated from the document
+     so steppers in re-rendered markup (the cart drawer) work without
+     re-initialising. Clamps the input to 1..max, keeps the − / + buttons'
+     disabled state in step, and fires a bubbling "change" on the input when
+     the value actually changes. */
+  function clampQty(input) {
+    var max = parseInt(input.max, 10) || 99;
+    var value = parseInt(input.value, 10);
+    if (isNaN(value) || value < 1) value = 1;
+    if (value > max) value = max;
+    if (String(value) !== input.value) input.value = value;
+    var wrap = input.closest("[data-ff-qty]");
+    if (wrap) {
+      var minus = wrap.querySelector('[data-ff-qty-step="-1"]');
+      var plus = wrap.querySelector('[data-ff-qty-step="1"]');
+      if (minus) minus.disabled = value <= 1;
+      if (plus) plus.disabled = value >= max;
+    }
+    return value;
+  }
+
+  function initQtySteppers() {
+    document.addEventListener("click", function (e) {
+      var button = e.target.closest("[data-ff-qty-step]");
+      if (!button) return;
+      var wrap = button.closest("[data-ff-qty]");
+      var input = wrap && wrap.querySelector("[data-ff-qty-input]");
+      if (!input || input.disabled) return;
+      var before = clampQty(input);
+      input.value = before + Number(button.getAttribute("data-ff-qty-step"));
+      if (clampQty(input) !== before) {
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+    // Typed values: clamp before anyone else reads the change
+    document.addEventListener("change", function (e) {
+      if (e.target.matches && e.target.matches("[data-ff-qty-input]")) clampQty(e.target);
+    }, true);
+  }
+
   /* ------------------------------------------------------------------ */
   function init(scope) {
     each(scope, "[data-ff-header]", initNav);
@@ -893,6 +935,7 @@
   window.FlowFormula = { init: init };
 
   watchCart();
+  initQtySteppers();
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () { init(document); });
