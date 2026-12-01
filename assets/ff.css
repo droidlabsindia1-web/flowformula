@@ -3045,6 +3045,7 @@ html:has(.label-modal[open]) {
 }
 
 .ff .pdp-acc__content {
+  padding-left: 16px;
   color: var(--text);
   font-size: 14px;
   font-weight: 500;
@@ -3465,6 +3466,7 @@ html:has(.label-modal[open]) {
     font-size: 12px;
   }
   .ff .pdp-acc__content {
+    padding-left: 12px;
     font-size: 12px;
     line-height: 20px;
   }
