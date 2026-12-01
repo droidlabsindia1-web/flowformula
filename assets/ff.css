@@ -3068,6 +3068,17 @@ html:has(.label-modal[open]) {
 .ff .pdp-acc__content a {
   text-decoration: underline;
 }
+.ff .pdp-acc__content hr {
+  margin: 12px 0;
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.15);
+}
+.ff .pdp-acc__content hr + * {
+  margin-top: 0;
+}
+.ff .pdp-acc__content p:empty {
+  display: none;
+}
 
 /* ---------- Highlights strip ---------- */
 .ff .usp-strip {

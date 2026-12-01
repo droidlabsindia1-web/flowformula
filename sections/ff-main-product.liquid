@@ -602,7 +602,17 @@
                 </button>
               </h2>
               <div class="pdp-acc__a" id="pdp-a-{{ detail_id }}" role="region" aria-labelledby="pdp-q-{{ detail_id }}">
-                <div class="pdp-acc__content">{{ detail.content | metafield_tag }}</div>
+                {%- comment -%}
+                  HTML typed into the rich-text editor (e.g. <hr />) arrives
+                  escaped; unescape it so it renders as markup. A tag typed
+                  on its own line also loses its wrapping paragraph.
+                {%- endcomment -%}
+                {%- capture detail_html -%}{{ detail.content | metafield_tag }}{%- endcapture -%}
+                {%- liquid
+                  assign detail_html = detail_html | replace: '&lt;', '<' | replace: '&gt;', '>'
+                  assign detail_html = detail_html | replace: '<p><hr /></p>', '<hr>' | replace: '<p><hr/></p>', '<hr>' | replace: '<p><hr></p>', '<hr>'
+                -%}
+                <div class="pdp-acc__content">{{ detail_html }}</div>
               </div>
             </div>
           {%- endfor -%}
