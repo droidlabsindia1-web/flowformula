@@ -8,6 +8,7 @@
 <section
   class="compare"
   {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
+  style="--compare-pack-h: {{ section.settings.image_height }}px; --compare-pack-h-mobile: {{ section.settings.image_height_mobile }}px;"
 >
   <div class="compare__box">
     <div class="compare__col compare__col--ours">
@@ -85,6 +86,9 @@
     { "type": "checkbox", "id": "theirs_mask_label", "label": "Cover product label", "info": "Draws a plain block over the pack's label. Use when the image is your own sachet." },
     { "type": "textarea", "id": "theirs_name", "label": "Name", "info": "Line breaks are kept." },
     { "type": "text", "id": "theirs_tag", "label": "Tag" },
+    { "type": "header", "content": "Product images" },
+    { "type": "range", "id": "image_height", "label": "Image height (desktop)", "min": 120, "max": 440, "step": 8, "unit": "px", "default": 320, "info": "Images also shrink to fit the column width." },
+    { "type": "range", "id": "image_height_mobile", "label": "Image height (mobile)", "min": 80, "max": 280, "step": 4, "unit": "px", "default": 200 },
     { "type": "header", "content": "Section" },
     { "type": "text", "id": "anchor_id", "label": "Anchor ID" }
   ],

@@ -503,7 +503,7 @@ html:has(.ff) {
   width: auto;
   height: auto;
   max-width: 100%;
-  max-height: 216px;
+  max-height: var(--compare-pack-h, 216px);
 }
 .ff .compare__pack--blank {
   position: relative;
@@ -1200,71 +1200,103 @@ html:has(.ff) {
    FAQ
    ========================================================================== */
 .ff .faq {
+  margin-top: 60px;
+  background: var(--blush);
+}
+
+.ff .faq__inner {
+  display: grid;
+  grid-template-columns: 350px minmax(0, 1fr);
+  grid-template-areas:
+    "head list"
+    "cta  list";
+  grid-template-rows: auto auto;
+  column-gap: 80px;
   max-width: 1280px;
-  margin: 60px auto 0;
-  padding: 0 40px;
+  margin: 0 auto;
+  padding: 60px 80px;
+}
+
+.ff .faq__head {
+  grid-area: head;
+  align-self: end;
+  text-align: center;
 }
 
 .ff .faq__title {
-  padding: 10px;
   color: var(--coral);
   font-size: 50px;
   line-height: 60px;
-  text-align: center;
   text-transform: none;
 }
 
 .ff .faq__lead {
-  padding: 0 18px;
-  color: var(--text);
-  font-size: 20px;
+  margin-top: 12px;
+  color: var(--navy);
+  font-size: 16px;
   font-weight: 600;
   text-transform: uppercase;
-  line-height: 22.2px;
-  text-align: center;
+  line-height: 22px;
+}
+
+.ff .faq__cta {
+  grid-area: cta;
+  align-self: start;
+  margin-top: 32px;
+}
+.ff .faq__cta-btn {
+  display: block;
+  width: 100%;
+  padding: 14px 24px;
+  line-height: 24px;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 500;
+  white-space: normal;
+}
+.ff .faq__cta-btn strong {
+  font-weight: 700;
 }
 
 .ff .faq__list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 20px 40px;
-  margin-top: 30px;
-}
-.ff .faq__col {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  grid-area: list;
+  align-self: center;
+  border-top: 2px solid var(--peach);
 }
 .ff .faq__item {
-  background: var(--blush);
+  border-bottom: 2px solid var(--peach);
 }
 
 .ff .faq__q {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 16px;
   width: 100%;
-  min-height: 40px;
-  padding: 4px 16px;
-  background: var(--blush);
-  color: var(--grey-faq);
+  padding: 18px 0;
+  background: none;
+  color: var(--navy);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 600;
-  line-height: 24px;
+  line-height: 26px;
   text-align: left;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
 }
-.ff .faq__q svg {
-  flex: 0 0 10px;
-  color: #000;
-  stroke: var(--blush);
-  stroke-width: 1.6px;
+.ff .faq__q:hover {
+  opacity: 0.8;
+}
+.ff .faq__q-text {
+  flex: 1;
+}
+.ff .faq__icon {
+  flex: 0 0 20px;
+  color: var(--coral);
   transition: transform 0.25s ease;
 }
-.ff .faq__item.is-open .faq__q svg {
-  transform: rotate(90deg);
+.ff .faq__item.is-open .faq__icon {
+  transform: rotate(45deg);
 }
 
 .ff .faq__a {
@@ -1279,10 +1311,10 @@ html:has(.ff) {
   overflow: hidden;
 }
 .ff .faq__a > div > * {
-  padding: 0 16px 14px;
+  padding: 0 36px 18px 0;
   color: var(--text);
-  font-size: 14px;
-  line-height: 22px;
+  font-size: 16px;
+  line-height: 1.6;
 }
 .ff .faq__a a {
   text-decoration: underline;
@@ -1642,8 +1674,14 @@ html:has(.ff) {
     display: none;
   }
 
-  .ff .faq__list {
-    grid-template-columns: minmax(0, 1fr);
+  .ff .faq__inner {
+    grid-template-columns: 280px minmax(0, 1fr);
+    column-gap: 48px;
+    padding: 48px 40px;
+  }
+  .ff .faq__title {
+    font-size: 44px;
+    line-height: 52px;
   }
 }
 
@@ -1722,7 +1760,7 @@ html:has(.ff) {
     gap: 10px;
   }
   .ff .compare__pack {
-    max-height: 160px;
+    max-height: var(--compare-pack-h-mobile, 160px);
   }
   .ff .compare__name {
     font-size: 20px;
@@ -1921,39 +1959,53 @@ html:has(.ff) {
     margin-top: 4px;
   }
 
-  /* FAQ */
+  /* FAQ — stacks heading, questions, contact button */
   .ff .faq {
     margin-top: 40px;
-    padding: 0 24px;
-    background: var(--blush);
+  }
+  .ff .faq__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "list"
+      "cta";
+    row-gap: 24px;
+    padding: 32px 16px;
   }
   .ff .faq__title {
     font-size: 36px;
     line-height: 40px;
   }
   .ff .faq__lead {
-    margin-top: 10px;
-    padding: 0;
-    font-size: 14px;
-  }
-  .ff .faq__list {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 14px;
     margin-top: 6px;
-  }
-  .ff .faq__col {
-    gap: 14px;
+    font-size: 12px;
+    line-height: 16px;
   }
   .ff .faq__item--mobile-hidden {
     display: none;
   }
-  .ff .faq__a > div > * {
-    font-size: 12px;
-    line-height: 18px;
-  }
   .ff .faq__q {
-    font-size: 12px;
-    line-height: 18px;
+    padding: 12px 0;
+    font-size: 14px;
+    line-height: 20px;
+  }
+  .ff .faq__icon {
+    flex-basis: 18px;
+    width: 18px;
+    height: 18px;
+  }
+  .ff .faq__a > div > * {
+    padding: 0 28px 12px 0;
+    font-size: 14px;
+  }
+  .ff .faq__cta {
+    margin-top: 0;
+    text-align: center;
+  }
+  .ff .faq__cta-btn {
+    padding: 12px 16px;
+    line-height: 20px;
+    font-size: 13px;
   }
 
   /* Footer */
@@ -2714,6 +2766,67 @@ html:has(.ff) {
   line-height: 24px;
   letter-spacing: 0.32px;
 }
+/* Quantity stepper (snippets/ff-qty.liquid): beside add to basket here, and
+   below the line price in the cart drawer (sized there via the variables) */
+.ff .qty {
+  --qty-h: 50px;
+  --qty-btn: 40px;
+  --qty-input: 40px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  height: var(--qty-h);
+  border: 0.8px solid var(--navy);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--navy);
+  font-size: 18px;
+  font-weight: 700;
+  overflow: hidden;
+}
+.ff .qty__btn {
+  display: grid;
+  flex: 0 0 var(--qty-btn);
+  place-items: center;
+  width: var(--qty-btn);
+  color: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+.ff .qty__btn:hover:not(:disabled) {
+  background: rgba(21, 35, 64, 0.06);
+}
+.ff .qty__btn:disabled {
+  cursor: default;
+  opacity: 0.3;
+}
+.ff .qty__btn:focus-visible,
+.ff .qty__input:focus-visible {
+  outline: 2px solid var(--navy);
+  outline-offset: -3px;
+}
+.ff .qty__input {
+  flex: 0 0 var(--qty-input);
+  width: var(--qty-input);
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+.ff .qty__input::-webkit-inner-spin-button,
+.ff .qty__input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.ff .qty__input:focus:not(:focus-visible) {
+  outline: none;
+}
+
 .ff .btn--atc:disabled {
   cursor: default;
   opacity: 0.6;
@@ -3257,6 +3370,12 @@ html:has(.label-modal[open]) {
   .ff .btn--atc {
     height: 40px;
     padding: 0 16px;
+    font-size: 16px;
+  }
+  .ff .buy-form__qty {
+    --qty-h: 40px;
+    --qty-btn: 34px;
+    --qty-input: 32px;
     font-size: 16px;
   }
   .ff .guarantee__inner {

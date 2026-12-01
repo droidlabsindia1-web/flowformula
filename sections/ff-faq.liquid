@@ -1,58 +1,69 @@
 {%- render 'ff-assets' -%}
 
 {%- liquid
-  assign half = section.blocks.size | plus: 1 | divided_by: 2
   assign mobile_limit = section.settings.mobile_limit | plus: 0
+  assign has_cta = false
+  if section.settings.cta_link != blank and section.settings.cta_text != blank
+    assign has_cta = true
+  endif
 -%}
 
+{%- comment -%}
+  Layout follows the Nature Spell FAQ: a heading panel on the left (title,
+  subtitle, contact button) and a single divider-line accordion on the right.
+  On mobile it stacks heading → questions → contact button.
+{%- endcomment -%}
 <section
   class="faq"
   {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
   aria-labelledby="faq-title-{{ section.id }}"
 >
-  <h2 class="section-title faq__title" id="faq-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
-  {%- if section.settings.lead != blank -%}
-    <p class="faq__lead">{{ section.settings.lead | escape }}</p>
-  {%- endif -%}
-
-  {%- if section.blocks.size > 0 -%}
-    <div class="faq__list" data-accordion>
-      {%- for column in (1..2) -%}
-        {%- if column == 1 -%}
-          {%- assign offset = 0 -%}
-        {%- else -%}
-          {%- assign offset = half -%}
-        {%- endif -%}
-        {%- if section.blocks.size > offset -%}
-          <ul class="faq__col">
-            {%- for block in section.blocks limit: half offset: offset -%}
-              {%- assign position = forloop.index | plus: offset -%}
-              <li
-                class="faq__item{% if mobile_limit > 0 and position > mobile_limit %} faq__item--mobile-hidden{% endif %}"
-                {{ block.shopify_attributes }}
-              >
-                <h3>
-                  <button
-                    class="faq__q"
-                    id="faq-q-{{ block.id }}"
-                    type="button"
-                    aria-expanded="false"
-                    aria-controls="faq-a-{{ block.id }}"
-                  >
-                    {{- block.settings.question | escape -}}
-                    {%- render 'ff-icon', icon: 'chevron', size: 16 -%}
-                  </button>
-                </h3>
-                <div class="faq__a" id="faq-a-{{ block.id }}" role="region" aria-labelledby="faq-q-{{ block.id }}">
-                  <div>{{ block.settings.answer }}</div>
-                </div>
-              </li>
-            {%- endfor -%}
-          </ul>
-        {%- endif -%}
-      {%- endfor -%}
+  <div class="faq__inner">
+    <div class="faq__head">
+      <h2 class="section-title faq__title" id="faq-title-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      {%- if section.settings.lead != blank -%}
+        <p class="faq__lead">{{ section.settings.lead | escape }}</p>
+      {%- endif -%}
     </div>
-  {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="faq__list" data-accordion>
+        {%- for block in section.blocks -%}
+          <li
+            class="faq__item{% if mobile_limit > 0 and forloop.index > mobile_limit %} faq__item--mobile-hidden{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            <h3>
+              <button
+                class="faq__q"
+                id="faq-q-{{ block.id }}"
+                type="button"
+                aria-expanded="false"
+                aria-controls="faq-a-{{ block.id }}"
+              >
+                <span class="faq__q-text">{{- block.settings.question | escape -}}</span>
+                <svg class="faq__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+                  <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </button>
+            </h3>
+            <div class="faq__a" id="faq-a-{{ block.id }}" role="region" aria-labelledby="faq-q-{{ block.id }}">
+              <div>{{ block.settings.answer }}</div>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if has_cta -%}
+      <div class="faq__cta">
+        <a class="btn btn--teal faq__cta-btn" href="{{ section.settings.cta_link }}">
+          {{- section.settings.cta_text | escape -}}
+          {%- if section.settings.cta_strong != blank %} <strong>{{ section.settings.cta_strong | escape }}</strong>{% endif -%}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
 </section>
 
 {% schema %}
@@ -63,7 +74,11 @@
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "lead", "label": "Subtitle", "info": "Shows under the heading. Leave empty to hide." },
     { "type": "number", "id": "mobile_limit", "label": "Questions shown on mobile", "info": "Leave empty to show all." },
-    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #faqs." }
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #faqs." },
+    { "type": "header", "content": "Contact button" },
+    { "type": "text", "id": "cta_text", "label": "Button text", "default": "Don’t see your question?" },
+    { "type": "text", "id": "cta_strong", "label": "Button bold text", "default": "Contact us" },
+    { "type": "url", "id": "cta_link", "label": "Button link", "info": "Leave empty to hide the button." }
   ],
   "blocks": [
     {

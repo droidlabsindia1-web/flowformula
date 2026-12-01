@@ -1,0 +1,63 @@
+{%- comment -%}
+  Quantity stepper (− input +) for the ff-* sections. ff.js steps and clamps
+  the input and fires a bubbling "change" on it; whoever owns the stepper
+  reads the value from there (the buy form on submit, the cart drawer on change).
+
+  Accepts:
+  - title: {String} product title, for the accessible labels
+  - value: {Number} starting quantity (default 1)
+  - variant: {Object} caps the quantity at its stock when Shopify tracks it
+    and doesn't allow overselling (otherwise the cap is 99)
+  - name: {String} input name (optional)
+  - class: {String} extra class (optional)
+  - attrs: {String} extra attributes for the input (optional)
+{%- endcomment -%}
+{%- liquid
+  assign qty_value = value | default: 1
+  assign qty_max = 99
+  if variant.inventory_management == 'shopify' and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0 and variant.inventory_quantity < qty_max
+    assign qty_max = variant.inventory_quantity
+  endif
+  if qty_max < qty_value
+    assign qty_max = qty_value
+  endif
+-%}
+<div class="qty{% if class %} {{ class }}{% endif %}" data-ff-qty>
+  <button
+    class="qty__btn"
+    type="button"
+    data-ff-qty-step="-1"
+    aria-label="{{ 'products.product.quantity.decrease' | t: product: title | escape }}"
+    {% if qty_value <= 1 %}
+      disabled
+    {% endif %}
+  >
+    <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M1 6h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <input
+    class="qty__input"
+    type="number"
+    {% if name %}
+      name="{{ name }}"
+    {% endif %}
+    value="{{ qty_value }}"
+    min="1"
+    max="{{ qty_max }}"
+    step="1"
+    inputmode="numeric"
+    aria-label="{{ 'products.product.quantity.input_label' | t: product: title | escape }}"
+    data-ff-qty-input
+    {{ attrs }}
+  >
+  <button
+    class="qty__btn"
+    type="button"
+    data-ff-qty-step="1"
+    aria-label="{{ 'products.product.quantity.increase' | t: product: title | escape }}"
+    {% if qty_value >= qty_max %}
+      disabled
+    {% endif %}
+  >
+    <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="M1 6h10M6 1v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+</div>

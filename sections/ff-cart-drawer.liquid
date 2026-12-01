@@ -2,8 +2,8 @@
   Flow Formula cart drawer. Slides in from the right after "add to basket"
   on ff-main-product and when the header cart icon is clicked.
 
-  No quantity selector by design: each line shows whether it's a one-time
-  purchase or a subscription (with the plan name) and can only be removed.
+  Each line shows whether it's a one-time purchase or a subscription (with
+  the plan name), and has a quantity stepper below its price and a remove link.
 
   ff-cart-drawer.js re-renders [data-ff-cart-inner] through the Section
   Rendering API using this section's id, so everything that changes with the
@@ -72,15 +72,14 @@
                     {%- unless item.product.has_only_default_variant -%}
                       <p class="cart-item__variant">{{ item.variant.title | escape }}</p>
                     {%- endunless -%}
-                    {%- if item.quantity > 1 -%}
-                      <p class="cart-item__qty">Qty {{ item.quantity }}</p>
-                    {%- endif -%}
                   </div>
                   <div class="cart-item__prices">
                     {%- if compare_line > item.final_line_price -%}
                       <s class="cart-item__compare">{{ compare_line | money }}</s>
                     {%- endif -%}
                     <span class="cart-item__price">{{ item.final_line_price | money }}</span>
+                    {%- capture qty_attrs -%}data-ff-cart-qty="{{ item.key }}"{%- endcapture -%}
+                    {%- render 'ff-qty', title: item.product.title, value: item.quantity, variant: item.variant, class: 'cart-item__qty', attrs: qty_attrs -%}
                   </div>
                 </div>
 
@@ -157,7 +156,7 @@
   "class": "ff",
   "enabled_on": { "groups": ["header"] },
   "settings": [
-    { "type": "paragraph", "content": "Opens after add to basket on the FF product page and when the header cart icon is clicked. Lines can be removed but quantities can't be changed." },
+    { "type": "paragraph", "content": "Opens after add to basket on the FF product page and when the header cart icon is clicked. Each line has a quantity stepper and a remove link." },
     { "type": "text", "id": "heading", "label": "Heading", "default": "Your basket" },
     { "type": "header", "content": "Purchase type" },
     { "type": "text", "id": "once_label", "label": "One-time purchase label", "default": "One-time purchase" },

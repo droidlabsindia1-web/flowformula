@@ -697,7 +697,10 @@
         "heading": "faq’s",
         "lead": "",
         "mobile_limit": 6,
-        "anchor_id": "faqs"
+        "anchor_id": "faqs",
+        "cta_text": "Don’t see your question?",
+        "cta_strong": "Contact us",
+        "cta_link": "shopify://pages/contact"
       }
     }
   },
