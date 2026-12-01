@@ -180,8 +180,7 @@ html:has(.cart-drawer[open]) {
   text-decoration: underline;
   text-underline-offset: 2px;
 }
-.ff .cart-item__variant,
-.ff .cart-item__qty {
+.ff .cart-item__variant {
   margin-top: 2px;
   color: var(--grey-faq);
   font-size: 12px;
@@ -199,6 +198,15 @@ html:has(.cart-drawer[open]) {
   line-height: 20px;
   white-space: nowrap;
 }
+/* Quantity stepper below the price (base styles: .qty in ff.css) */
+.ff .cart-item__prices .cart-item__qty {
+  --qty-h: 30px;
+  --qty-btn: 28px;
+  --qty-input: 28px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+
 .ff .cart-item__compare {
   color: var(--grey);
   font-size: 12px;
