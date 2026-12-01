@@ -1,0 +1,671 @@
+{%- render 'ff-assets' -%}
+{{ 'ff-blog.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  # Every look setting becomes a CSS variable on the section
+  assign s = section.settings
+  if s.heading_font == 'sans'
+    assign heading_stack = 'var(--font-sans)'
+    assign heading_weight = '600'
+  else
+    assign heading_stack = 'var(--font-title)'
+    assign heading_weight = '400'
+  endif
+
+  capture article_style
+    echo '--fb-bg: ' | append: s.background | append: ';'
+    echo '--fb-heading-c: ' | append: s.heading_color | append: ';'
+    echo '--fb-text-c: ' | append: s.text_color | append: ';'
+    echo '--fb-accent: ' | append: s.accent_color | append: ';'
+    echo '--fb-card-bg: ' | append: s.card_background | append: ';'
+    echo '--fb-heading-font: ' | append: heading_stack | append: ';'
+    echo '--fb-h-wt: ' | append: heading_weight | append: ';'
+    echo '--fb-container: ' | append: s.container_width | append: 'px;'
+    echo '--fb-content-w: ' | append: s.content_width | append: 'px;'
+    echo '--fb-pt: ' | append: s.padding_top | append: 'px;'
+    echo '--fb-pb: ' | append: s.padding_bottom | append: 'px;'
+    echo '--fb-pt-m: ' | append: s.padding_top_mobile | append: 'px;'
+    echo '--fb-pb-m: ' | append: s.padding_bottom_mobile | append: 'px;'
+    echo '--fb-h-fs: ' | append: s.heading_size | append: 'px;'
+    echo '--fb-h-fs-m: ' | append: s.heading_size_mobile | append: 'px;'
+    echo '--fb-h-ls: ' | append: s.heading_letter_spacing | append: 'px;'
+    echo '--fb-body-fs: ' | append: s.body_size | append: 'px;'
+    echo '--fb-body-fs-m: ' | append: s.body_size_mobile | append: 'px;'
+    echo '--fb-radius: ' | append: s.image_radius | append: 'px;'
+    echo '--fb-radius-m: ' | append: s.image_radius_mobile | append: 'px;'
+    echo '--fb-hero-ratio: ' | append: s.image_ratio | append: ';'
+    echo '--fb-hero-ratio-m: ' | append: s.image_ratio_mobile | append: ';'
+  endcapture
+
+  assign prefix = s.category_prefix | strip
+
+  assign show_bar = false
+  if s.bar_product != blank and s.show_bar
+    assign show_bar = true
+  endif
+-%}
+
+{%- if show_bar -%}
+  <script src="{{ 'ff-article.js' | asset_url }}" defer="defer"></script>
+{%- endif -%}
+
+<section class="ff-article" style="{{ article_style | strip_newlines }}" data-ff-article>
+  <article class="ff-article__container" itemscope itemtype="https://schema.org/BlogPosting">
+    {%- if s.back_label != blank -%}
+      <a class="ff-article__back" href="{{ blog.url }}">
+        <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>{{ s.back_label | escape }}</span>
+      </a>
+    {%- endif -%}
+
+    <header class="ff-article__head">
+      <h1 class="ff-article__title ff-case--{{ s.heading_case | default: 'none' }}" itemprop="headline">{{ article.title | escape }}</h1>
+      {%- render 'ff-article-meta',
+        article: article,
+        prefix: prefix,
+        show_category: s.show_category,
+        show_time: s.show_read_time,
+        show_author: s.show_author,
+        show_date: s.show_date,
+        class: 'ff-article__meta'
+      -%}
+    </header>
+
+    {%- if s.show_image and article.image != blank -%}
+      <div class="ff-article__hero">
+        {%- render 'dizzy-image',
+          image: article.image,
+          class: 'ff-article__hero-img',
+          sizes: '(min-width: 1440px) 1240px, 100vw',
+          widths: '600,900,1200,1600,2000',
+          loading: 'eager',
+          priority: true
+        -%}
+      </div>
+    {%- endif -%}
+
+    <div class="ff-article__content rte" itemprop="articleBody">
+      {{ article.content }}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign bs = block.settings
+        assign author_name = bs.author_name | default: article.author
+      -%}
+      {%- if author_name != blank -%}
+      <aside class="ff-article__author" {{ block.shopify_attributes }} aria-label="{{ bs.author_heading | default: 'About the author' | escape }}">
+        {%- if bs.author_image != blank -%}
+          <div class="ff-article__author-photo">
+            {%- render 'dizzy-image',
+              image: bs.author_image,
+              class: 'ff-article__author-img',
+              sizes: '104px',
+              widths: '104,208,312'
+            -%}
+          </div>
+        {%- endif -%}
+        <div class="ff-article__author-body">
+          {%- if bs.author_heading != blank -%}
+            <h2 class="ff-article__author-heading">{{ bs.author_heading | escape }}</h2>
+          {%- endif -%}
+          <p class="ff-article__author-name">
+            {{- author_name | escape -}}
+            {%- if bs.author_role != blank -%}, {{ bs.author_role | escape }}{%- endif -%}
+          </p>
+          {%- if bs.author_instagram != blank or bs.author_tiktok != blank or bs.author_linkedin != blank -%}
+            <ul class="ff-article__socials" role="list">
+              {%- if bs.author_instagram != blank -%}
+                <li><a href="{{ bs.author_instagram }}" target="_blank" rel="noopener" aria-label="{{ author_name | escape }} on Instagram">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg>
+                </a></li>
+              {%- endif -%}
+              {%- if bs.author_tiktok != blank -%}
+                <li><a href="{{ bs.author_tiktok }}" target="_blank" rel="noopener" aria-label="{{ author_name | escape }} on TikTok">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M14 3v11.5a3.5 3.5 0 1 1-3-3.46M14 3c.5 2.6 2.4 4.4 5 4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a></li>
+              {%- endif -%}
+              {%- if bs.author_linkedin != blank -%}
+                <li><a href="{{ bs.author_linkedin }}" target="_blank" rel="noopener" aria-label="{{ author_name | escape }} on LinkedIn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 10.5V16M8 8v.01M11.5 16v-3.2c0-1.3.9-2.3 2.1-2.3s2 .9 2 2.3V16M11.5 10.5V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                </a></li>
+              {%- endif -%}
+            </ul>
+          {%- endif -%}
+        </div>
+      </aside>
+    {%- endif -%}
+    {%- endfor -%}
+  </article>
+
+  {%- comment -%} Related posts: ones sharing a tag with this post first, then the newest others {%- endcomment -%}
+  {%- if s.show_related and blog.articles_count > 1 -%}
+    {%- liquid
+      assign limit = s.related_count
+      assign shown = 0
+      assign used = '|' | append: article.handle | append: '|'
+    -%}
+    {%- capture related_items -%}
+      {%- for pass in (1..2) -%}
+        {%- if pass == 1 and article.tags.size == 0 -%}{%- continue -%}{%- endif -%}
+        {%- for item in blog.articles -%}
+          {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+          {%- assign key = '|' | append: item.handle | append: '|' -%}
+          {%- if used contains key -%}{%- continue -%}{%- endif -%}
+          {%- if pass == 1 -%}
+            {%- assign shares = false -%}
+            {%- for t in item.tags -%}
+              {%- if article.tags contains t -%}{%- assign shares = true -%}{%- break -%}{%- endif -%}
+            {%- endfor -%}
+            {%- unless shares -%}{%- continue -%}{%- endunless -%}
+          {%- endif -%}
+          {%- assign used = used | append: item.handle | append: '|' -%}
+          {%- assign shown = shown | plus: 1 -%}
+          <li>
+            <a class="ff-article__related-card" href="{{ item.url }}">
+              <span class="ff-article__related-media">
+                {%- if item.image != blank -%}
+                  {%- render 'dizzy-image',
+                    image: item.image,
+                    decorative: true,
+                    class: 'ff-article__related-img',
+                    sizes: '(min-width: 1024px) 220px, 88px',
+                    widths: '180,280,440'
+                  -%}
+                {%- else -%}
+                  {{ 'image' | placeholder_svg_tag: 'ff-article__related-img ff-blog__placeholder' }}
+                {%- endif -%}
+              </span>
+              <span class="ff-article__related-body">
+                <span class="ff-article__related-title">{{ item.title | escape }}</span>
+                {%- assign excerpt = item.excerpt_or_content | replace: '</', ' </' | strip_html | split: ' ' | join: ' ' | truncatewords: 30 -%}
+                {%- if excerpt != blank -%}
+                  <span class="ff-article__related-excerpt">{{ excerpt }}</span>
+                {%- endif -%}
+                <span class="ff-article__related-more">
+                  {{ s.read_more_label | default: 'Read more' | escape }}
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </span>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+
+    {%- if shown > 0 -%}
+      <div class="ff-article__related">
+        <div class="ff-article__related-inner">
+          {%- if s.related_heading != blank -%}
+            <h2 class="ff-article__related-heading">{{ s.related_heading | escape }}</h2>
+          {%- endif -%}
+          <ul class="ff-article__related-list" role="list">{{ related_items }}</ul>
+          {%- if s.view_all_label != blank -%}
+            <div class="ff-article__view-all">
+              <a class="ff-article__btn" href="{{ blog.url }}">
+                {{ s.view_all_label | escape }}
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+
+  {%- if show_bar -%}
+    {%- assign product = s.bar_product -%}
+    <div class="ff-article__end" data-fa-end aria-hidden="true"></div>
+    <div class="ff-article__bar" data-fa-bar>
+      <a class="ff-article__bar-product" href="{{ product.url }}" tabindex="-1">
+        {%- if product.featured_image != blank -%}
+          {%- render 'dizzy-image',
+            image: product.featured_image,
+            decorative: true,
+            class: 'ff-article__bar-img',
+            sizes: '64px',
+            widths: '64,128,192'
+          -%}
+        {%- endif -%}
+        <span class="ff-article__bar-text">
+          <span class="ff-article__bar-title">{{ product.title | escape }}</span>
+          {%- if s.bar_text != blank -%}
+            <span class="ff-article__bar-note">{{ s.bar_text | escape }}</span>
+          {%- endif -%}
+        </span>
+      </a>
+      <a class="ff-article__bar-btn" href="{{ product.url }}">{{ s.bar_button_label | default: 'Shop now' | escape }}</a>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "FF article",
+  "class": "ff",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Post"
+    },
+    {
+      "type": "text",
+      "id": "back_label",
+      "label": "Back link label",
+      "info": "Leave empty to hide the link.",
+      "default": "Back"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "label": "Show featured image",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape on desktop",
+      "options": [
+        {
+          "value": "23 / 10",
+          "label": "Wide (23:10)"
+        },
+        {
+          "value": "16 / 9",
+          "label": "Widescreen (16:9)"
+        },
+        {
+          "value": "3 / 2",
+          "label": "Landscape (3:2)"
+        }
+      ],
+      "default": "23 / 10"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio_mobile",
+      "label": "Image shape on mobile",
+      "options": [
+        {
+          "value": "23 / 20",
+          "label": "Nearly square (23:20)"
+        },
+        {
+          "value": "4 / 3",
+          "label": "Classic (4:3)"
+        },
+        {
+          "value": "4 / 5",
+          "label": "Portrait (4:5)"
+        }
+      ],
+      "default": "23 / 20"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_read_time",
+      "label": "Show reading time",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_category",
+      "label": "Show category",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "category_prefix",
+      "label": "Category tags start with",
+      "info": "Optional, as on the blog page. Leave empty to use the first tag."
+    },
+    {
+      "type": "header",
+      "content": "Related posts"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_related",
+      "label": "Show related posts",
+      "info": "Posts sharing a tag come first.",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "related_heading",
+      "label": "Heading",
+      "default": "Related articles"
+    },
+    {
+      "type": "range",
+      "id": "related_count",
+      "label": "Number of posts",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "text",
+      "id": "read_more_label",
+      "label": "Read more label",
+      "default": "Read more"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View all button label",
+      "info": "Leave empty to hide the button.",
+      "default": "View all"
+    },
+    {
+      "type": "header",
+      "content": "Product bar"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bar",
+      "label": "Show product bar while reading",
+      "info": "Slides up at the bottom of the screen once the reader scrolls past the top.",
+      "default": true
+    },
+    {
+      "type": "product",
+      "id": "bar_product",
+      "label": "Product"
+    },
+    {
+      "type": "text",
+      "id": "bar_text",
+      "label": "Note under the product name",
+      "default": "18 clinically-dosed ingredients in one daily sachet"
+    },
+    {
+      "type": "text",
+      "id": "bar_button_label",
+      "label": "Button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "header",
+      "content": "Typography"
+    },
+    {
+      "type": "select",
+      "id": "heading_font",
+      "label": "Title font",
+      "options": [
+        {
+          "value": "title",
+          "label": "Brand title font"
+        },
+        {
+          "value": "sans",
+          "label": "Montserrat"
+        }
+      ],
+      "default": "title"
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Title size on desktop",
+      "min": 24,
+      "max": 90,
+      "step": 1,
+      "unit": "px",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Title size on mobile",
+      "min": 20,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "heading_letter_spacing",
+      "label": "Title letter spacing",
+      "min": -3,
+      "max": 3,
+      "step": 0.1,
+      "unit": "px",
+      "default": -1.3
+    },
+    {
+      "type": "select",
+      "id": "heading_case",
+      "label": "Title text case",
+      "info": "First word capital only also lowercases names, e.g. Flow Formula.",
+      "options": [
+        {
+          "value": "none",
+          "label": "As typed"
+        },
+        {
+          "value": "lowercase",
+          "label": "lowercase"
+        },
+        {
+          "value": "uppercase",
+          "label": "UPPERCASE"
+        },
+        {
+          "value": "capitalize",
+          "label": "Capitalise Each Word"
+        },
+        {
+          "value": "sentence",
+          "label": "First word capital only"
+        }
+      ],
+      "default": "none"
+    },
+    {
+      "type": "range",
+      "id": "body_size",
+      "label": "Text size on desktop",
+      "min": 14,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "body_size_mobile",
+      "label": "Text size on mobile",
+      "min": 13,
+      "max": 22,
+      "step": 1,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#FEF6F2"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings",
+      "default": "#152340"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#3B3B3B"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "info": "Links, list markers and dots.",
+      "default": "#FE686E"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Boxes",
+      "info": "Quotes, related posts and the product bar.",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "container_width",
+      "label": "Maximum width",
+      "info": "For the title and image.",
+      "min": 900,
+      "max": 1600,
+      "step": 10,
+      "unit": "px",
+      "default": 1240
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "Text column width",
+      "min": 560,
+      "max": 960,
+      "step": 10,
+      "unit": "px",
+      "default": 740
+    },
+    {
+      "type": "range",
+      "id": "image_radius",
+      "label": "Image corner radius on desktop",
+      "min": 0,
+      "max": 80,
+      "step": 2,
+      "unit": "px",
+      "default": 34
+    },
+    {
+      "type": "range",
+      "id": "image_radius_mobile",
+      "label": "Image corner radius on mobile",
+      "min": 0,
+      "max": 60,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top space on desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom space on desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 112
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Top space on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Bottom space on mobile",
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px",
+      "default": 64
+    }
+  ],
+  "blocks": [
+    {
+      "type": "author",
+      "name": "About the author",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "author_heading",
+          "label": "Heading",
+          "default": "About the author"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Name",
+          "info": "Leave empty to use the post's author."
+        },
+        {
+          "type": "text",
+          "id": "author_role",
+          "label": "Role",
+          "info": "E.g. Founder of Flow Formula."
+        },
+        {
+          "type": "image_picker",
+          "id": "author_image",
+          "label": "Photo"
+        },
+        {
+          "type": "url",
+          "id": "author_instagram",
+          "label": "Instagram link"
+        },
+        {
+          "type": "url",
+          "id": "author_tiktok",
+          "label": "TikTok link"
+        },
+        {
+          "type": "url",
+          "id": "author_linkedin",
+          "label": "LinkedIn link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 1
+}
+{% endschema %}

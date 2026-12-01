@@ -1,1 +1,60 @@
-{"sections":{"main":{"type":"main-article","blocks":{"featured_image":{"type":"featured_image","settings":{"image_height":"adapt"}},"title":{"type":"title","settings":{"blog_show_date":true,"blog_show_author":false}},"share":{"type":"share","settings":{"share_label":"Share"}},"content":{"type":"content","settings":{}}},"block_order":["featured_image","title","share","content"],"settings":{}}},"order":["main"]}
+{
+  "sections": {
+    "main": {
+      "type": "ff-article",
+      "blocks": {
+        "author": {
+          "type": "author",
+          "settings": {
+            "author_heading": "About the author"
+          }
+        }
+      },
+      "block_order": [
+        "author"
+      ],
+      "settings": {
+        "back_label": "Back",
+        "show_image": true,
+        "image_ratio": "23 / 10",
+        "image_ratio_mobile": "23 / 20",
+        "show_author": true,
+        "show_date": true,
+        "show_read_time": true,
+        "show_category": false,
+        "show_related": true,
+        "related_heading": "Related articles",
+        "related_count": 3,
+        "read_more_label": "Read more",
+        "view_all_label": "View all",
+        "show_bar": true,
+        "bar_text": "18 clinically-dosed ingredients in one daily sachet",
+        "bar_button_label": "Shop now",
+        "heading_font": "title",
+        "heading_size": 52,
+        "heading_size_mobile": 34,
+        "heading_letter_spacing": -1.3,
+        "heading_case": "none",
+        "body_size": 18,
+        "body_size_mobile": 16,
+        "background": "#FEF6F2",
+        "heading_color": "#152340",
+        "text_color": "#3B3B3B",
+        "accent_color": "#FE686E",
+        "card_background": "#FFFFFF",
+        "container_width": 1240,
+        "content_width": 740,
+        "image_radius": 34,
+        "image_radius_mobile": 24,
+        "padding_top": 64,
+        "padding_bottom": 112,
+        "padding_top_mobile": 32,
+        "padding_bottom_mobile": 64,
+        "bar_product": "flow-formula-daily-womens-wellness-supplement"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

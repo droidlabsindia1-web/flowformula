@@ -1,0 +1,63 @@
+{%- comment -%}
+  Meta line for Flow Formula blog posts: category · reading time · author · date,
+  separated by small dots. Used by ff-blog (cards) and ff-article (header, related).
+
+  Accepts:
+  - article: {Object} the article
+  - prefix: {String} only tags starting with this count as the category (blank = first tag)
+  - show_category, show_time, show_author, show_date: {Boolean}
+  - class: {String} extra class on the wrapper
+
+  Reading time assumes 200 words a minute, rounded up.
+{%- endcomment -%}
+
+{%- liquid
+  assign parts = ''
+  assign sep = '|~|'
+
+  if show_category and article.tags.size > 0
+    assign category = ''
+    if prefix == blank
+      assign category = article.tags | first
+    else
+      assign prefix_down = prefix | downcase
+      for tag in article.tags
+        assign head = tag | slice: 0, prefix.size | downcase
+        if head == prefix_down
+          assign category = tag | slice: prefix.size, 200 | strip
+          break
+        endif
+      endfor
+    endif
+    if category != blank
+      assign parts = parts | append: sep | append: category
+    endif
+  endif
+
+  if show_time
+    assign words = article.content | strip_html | split: ' ' | size
+    assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1
+    assign time_label = minutes | append: ' min read'
+    assign parts = parts | append: sep | append: time_label
+  endif
+
+  if show_author and article.author != blank
+    assign parts = parts | append: sep | append: article.author
+  endif
+
+  if show_date and article.published_at != blank
+    assign date_label = article.published_at | date: '%-d %B %Y'
+    assign parts = parts | append: sep | append: date_label
+  endif
+
+  assign items = parts | remove_first: sep | split: sep
+-%}
+
+{%- if items.size > 0 -%}
+  <p class="ff-article-meta {{ class }}">
+    {%- for item in items -%}
+      {%- unless forloop.first -%}<span class="ff-article-meta__dot" aria-hidden="true"></span>{%- endunless -%}
+      <span>{{ item | escape }}</span>
+    {%- endfor -%}
+  </p>
+{%- endif -%}
