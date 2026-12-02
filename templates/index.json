@@ -159,6 +159,94 @@
         "anchor_id": ""
       }
     },
+    "ff_split_cta_EQeWhi": {
+      "type": "ff-split-cta",
+      "blocks": {
+        "trust_WYXTUT": {
+          "type": "trust",
+          "settings": {
+            "text": "Third-Party Tested",
+            "icon": "check"
+          }
+        },
+        "trust_qnPPGe": {
+          "type": "trust",
+          "settings": {
+            "text": "Developed with Doctors",
+            "icon": "heart"
+          }
+        },
+        "trust_pCmiNe": {
+          "type": "trust",
+          "settings": {
+            "text": "60-Day Money-Back Guarantee",
+            "icon": "shield"
+          }
+        }
+      },
+      "block_order": [
+        "trust_WYXTUT",
+        "trust_qnPPGe",
+        "trust_pCmiNe"
+      ],
+      "name": "FF split CTA",
+      "settings": {
+        "heading": "Your Body Knows When Something's Off. This Helps Fix It.",
+        "text": "<p>Disclaimer: Most probiotics aren't built for vaginal health — they're gut formulas with a different label. With 50 billion CFUs from 6 diverse strains, this everyday probiotic was made to support wellness and a healthy gut microbiome. Each capsule contains a blend of probiotics, prebiotics, and cranberry.</p>",
+        "button_label": "Try It Risk-Free - 60 Days to Decide",
+        "button_link": "",
+        "image": "shopify://shop_images/gallery-7.png",
+        "image_mobile": "shopify://shop_images/gallery-1.png",
+        "image_alt": "",
+        "image_ratio": "16 / 12.3",
+        "image_position": "right",
+        "mobile_image_first": true,
+        "image_radius": 34,
+        "image_radius_mobile": 24,
+        "container_width": 1350,
+        "image_width": 50,
+        "content_width": 540,
+        "column_gap": 60,
+        "column_gap_mobile": 35,
+        "text_align": "left",
+        "text_align_mobile": "center",
+        "margin_top": 60,
+        "margin_bottom": 0,
+        "margin_top_mobile": 60,
+        "margin_bottom_mobile": 0,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "font": "montserrat",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_line_height": 1.1,
+        "heading_lowercase": true,
+        "text_size": 18,
+        "text_size_mobile": 14,
+        "button_size": 20,
+        "button_size_mobile": 16,
+        "trust_size": 11,
+        "trust_size_mobile": 9,
+        "trust_icon_size": 12,
+        "background": "#ffb3ab",
+        "heading_color": "#ffffff",
+        "text_color": "#ffffff",
+        "trust_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "button_border_color": "#d64ba1",
+        "button_border_width": 3,
+        "button_radius": 12,
+        "button_lowercase": true,
+        "button_shadow": true,
+        "full_width_button": true,
+        "reveal": true,
+        "anchor_id": ""
+      }
+    },
     "ff_science_quality_kMVdfA": {
       "type": "ff-science-quality",
       "blocks": {
@@ -245,94 +333,6 @@
         "padding_bottom": 112,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 112,
-        "anchor_id": ""
-      }
-    },
-    "ff_split_cta_EQeWhi": {
-      "type": "ff-split-cta",
-      "blocks": {
-        "trust_WYXTUT": {
-          "type": "trust",
-          "settings": {
-            "text": "Third-Party Tested",
-            "icon": "check"
-          }
-        },
-        "trust_qnPPGe": {
-          "type": "trust",
-          "settings": {
-            "text": "Developed with Doctors",
-            "icon": "heart"
-          }
-        },
-        "trust_pCmiNe": {
-          "type": "trust",
-          "settings": {
-            "text": "60-Day Money-Back Guarantee",
-            "icon": "shield"
-          }
-        }
-      },
-      "block_order": [
-        "trust_WYXTUT",
-        "trust_qnPPGe",
-        "trust_pCmiNe"
-      ],
-      "name": "FF split CTA",
-      "settings": {
-        "heading": "Your Body Knows When Something's Off. This Helps Fix It.",
-        "text": "<p>Disclaimer: Most probiotics aren't built for vaginal health — they're gut formulas with a different label. With 50 billion CFUs from 6 diverse strains, this everyday probiotic was made to support wellness and a healthy gut microbiome. Each capsule contains a blend of probiotics, prebiotics, and cranberry.</p>",
-        "button_label": "Try It Risk-Free - 60 Days to Decide",
-        "button_link": "",
-        "image": "shopify://shop_images/gallery-7.png",
-        "image_mobile": "shopify://shop_images/gallery-1.png",
-        "image_alt": "",
-        "image_ratio": "16 / 12.3",
-        "image_position": "right",
-        "mobile_image_first": true,
-        "image_radius": 34,
-        "image_radius_mobile": 24,
-        "container_width": 1350,
-        "image_width": 50,
-        "content_width": 540,
-        "column_gap": 60,
-        "column_gap_mobile": 35,
-        "text_align": "left",
-        "text_align_mobile": "center",
-        "margin_top": 60,
-        "margin_bottom": 0,
-        "margin_top_mobile": 60,
-        "margin_bottom_mobile": 0,
-        "padding_top": 60,
-        "padding_bottom": 60,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40,
-        "font": "montserrat",
-        "heading_size": 50,
-        "heading_size_mobile": 36,
-        "heading_letter_spacing": -1.3,
-        "heading_line_height": 1.1,
-        "heading_lowercase": true,
-        "text_size": 18,
-        "text_size_mobile": 14,
-        "button_size": 20,
-        "button_size_mobile": 16,
-        "trust_size": 11,
-        "trust_size_mobile": 9,
-        "trust_icon_size": 12,
-        "background": "#ffb3ab",
-        "heading_color": "#ffffff",
-        "text_color": "#ffffff",
-        "trust_color": "#ffffff",
-        "button_background": "#ffffff",
-        "button_text_color": "#000000",
-        "button_border_color": "#d64ba1",
-        "button_border_width": 3,
-        "button_radius": 12,
-        "button_lowercase": true,
-        "button_shadow": true,
-        "full_width_button": true,
-        "reveal": true,
         "anchor_id": ""
       }
     },
@@ -703,64 +703,6 @@
         "anchor_id": ""
       }
     },
-    "story_banner": {
-      "type": "ff-story-banner",
-      "settings": {
-        "heading": "Our story",
-        "text": "<p>At Flow Formula, we’re challenging the status quo of women’s health because we believe every woman deserves access to exceptional hormone support.</p>",
-        "button_label": "Learn more",
-        "button_link": "shopify://pages/our-story",
-        "image": "shopify://shop_images/coral-pink-abstract-banner.png",
-        "image_mobile": "shopify://shop_images/coral-pink-abstract-banner.png",
-        "image_blur": 8,
-        "parallax": true,
-        "fallback_background": "#ffb3ab",
-        "overlay_style": "flat",
-        "overlay_color": "#000000",
-        "overlay_opacity": 35,
-        "text_shadow": true,
-        "full_width": true,
-        "container_width": 1320,
-        "radius": 34,
-        "radius_mobile": 24,
-        "height": 640,
-        "height_mobile": 560,
-        "content_width": 640,
-        "content_x": "center",
-        "content_y": "center",
-        "content_y_mobile": "center",
-        "content_padding": 80,
-        "content_padding_mobile": 48,
-        "margin_top": 60,
-        "margin_bottom": 0,
-        "margin_top_mobile": 60,
-        "margin_bottom_mobile": 0,
-        "font": "montserrat",
-        "heading_size": 60,
-        "heading_size_mobile": 40,
-        "heading_letter_spacing": -1.3,
-        "heading_line_height": 1.1,
-        "heading_lowercase": true,
-        "text_size": 20,
-        "text_size_mobile": 16,
-        "heading_color": "#ffffff",
-        "text_color": "#f4ece8",
-        "button_font": "section",
-        "button_size": 17,
-        "button_size_mobile": 15,
-        "button_background": "#ffffff",
-        "button_background_opacity": 15,
-        "button_blur": true,
-        "button_text_color": "#ffffff",
-        "button_border_color": "#ffffff",
-        "button_border_opacity": 30,
-        "button_radius": 60,
-        "button_lowercase": true,
-        "show_arrow": true,
-        "reveal": true,
-        "anchor_id": "our-story"
-      }
-    },
     "faq": {
       "type": "ff-faq",
       "blocks": {
@@ -840,6 +782,64 @@
         "cta_strong": "Contact us",
         "cta_link": "shopify://pages/contact"
       }
+    },
+    "story_banner": {
+      "type": "ff-story-banner",
+      "settings": {
+        "heading": "Our story",
+        "text": "<p>At Flow Formula, we’re challenging the status quo of women’s health because we believe every woman deserves access to exceptional hormone support.</p>",
+        "button_label": "Learn more",
+        "button_link": "shopify://pages/our-story",
+        "image": "shopify://shop_images/coral-pink-abstract-banner.png",
+        "image_mobile": "shopify://shop_images/coral-pink-abstract-banner.png",
+        "image_blur": 8,
+        "parallax": true,
+        "fallback_background": "#ffb3ab",
+        "overlay_style": "flat",
+        "overlay_color": "#000000",
+        "overlay_opacity": 35,
+        "text_shadow": true,
+        "full_width": true,
+        "container_width": 1320,
+        "radius": 34,
+        "radius_mobile": 24,
+        "height": 640,
+        "height_mobile": 560,
+        "content_width": 640,
+        "content_x": "center",
+        "content_y": "center",
+        "content_y_mobile": "center",
+        "content_padding": 80,
+        "content_padding_mobile": 48,
+        "margin_top": 60,
+        "margin_bottom": 0,
+        "margin_top_mobile": 60,
+        "margin_bottom_mobile": 0,
+        "font": "montserrat",
+        "heading_size": 60,
+        "heading_size_mobile": 40,
+        "heading_letter_spacing": -1.3,
+        "heading_line_height": 1.1,
+        "heading_lowercase": true,
+        "text_size": 20,
+        "text_size_mobile": 16,
+        "heading_color": "#ffffff",
+        "text_color": "#f4ece8",
+        "button_font": "section",
+        "button_size": 17,
+        "button_size_mobile": 15,
+        "button_background": "#ffffff",
+        "button_background_opacity": 15,
+        "button_blur": true,
+        "button_text_color": "#ffffff",
+        "button_border_color": "#ffffff",
+        "button_border_opacity": 30,
+        "button_radius": 60,
+        "button_lowercase": true,
+        "show_arrow": true,
+        "reveal": true,
+        "anchor_id": "our-story"
+      }
     }
   },
   "order": [
@@ -847,8 +847,8 @@
     "hero",
     "trust_bar",
     "ff_split_cta_EQeWhi",
-    "benefits",
     "ff_science_quality_kMVdfA",
+    "benefits",
     "how_it_works",
     "ugc",
     "comparison",
