@@ -692,6 +692,39 @@
         "anchor_id": ""
       }
     },
+    "ff_about_video_iDgDWY": {
+      "type": "ff-about-video",
+      "name": "FF about video",
+      "settings": {
+        "heading": "A message from our founder",
+        "button_label": "Play",
+        "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+        "overlay_enable": true,
+        "overlay_color": "#000000",
+        "overlay_opacity": 30,
+        "ratio": "19 / 10",
+        "ratio_mobile": "2 / 3",
+        "container_width": 1600,
+        "side_padding": 80,
+        "side_padding_mobile": 8,
+        "padding_top": 96,
+        "padding_bottom": 104,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56,
+        "radius": 34,
+        "radius_mobile": 24,
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_width": 420,
+        "heading_case": "none",
+        "background": "#FEF6F2",
+        "heading_color": "#FFFFFF",
+        "button_color": "#FFFFFF",
+        "anchor_id": ""
+      }
+    },
     "reviews": {
       "type": "ff-reviews",
       "blocks": {
@@ -926,6 +959,7 @@
     "ugc",
     "ff_science_results_3VjyNc",
     "comparison",
+    "ff_about_video_iDgDWY",
     "reviews",
     "faq",
     "story_banner"
