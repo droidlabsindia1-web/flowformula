@@ -159,68 +159,6 @@
         "anchor_id": ""
       }
     },
-    "how_it_works": {
-      "type": "ff-how-it-works",
-      "blocks": {
-        "photo_tear": {
-          "type": "photo",
-          "settings": {
-            "image_asset": "ff-step-1.webp",
-            "alt": "Hands tearing open a Flow Formula sachet"
-          }
-        },
-        "photo_pour": {
-          "type": "photo",
-          "settings": {
-            "image_asset": "ff-step-2.webp",
-            "alt": "Pink powder being poured into a glass of water"
-          }
-        },
-        "photo_flow": {
-          "type": "photo",
-          "settings": {
-            "image_asset": "ff-step-3.webp",
-            "alt": "A glass of the finished pink drink"
-          }
-        },
-        "step_tear": {
-          "type": "step",
-          "settings": {
-            "title": "Tear",
-            "text": "Grab a glass with 300ml of water and open the Schet"
-          }
-        },
-        "step_pour": {
-          "type": "step",
-          "settings": {
-            "title": "Pour",
-            "text": "Pour powder into water and mix it well"
-          }
-        },
-        "step_flow": {
-          "type": "step",
-          "settings": {
-            "title": "Flow",
-            "text": "Ready to drink"
-          }
-        }
-      },
-      "block_order": [
-        "photo_tear",
-        "photo_pour",
-        "photo_flow",
-        "step_tear",
-        "step_pour",
-        "step_flow"
-      ],
-      "settings": {
-        "heading": "Read. Mix. Repeat.",
-        "lead": "A simple 3-step ritual to help you stay consistent with your wellness, wherever life takes you",
-        "banner_image_asset": "ff-lifestyle-banner.webp",
-        "banner_alt": "Take it at home, at work, on the go or while travelling. The right nutrition, a healthier you.",
-        "anchor_id": "how-it-works"
-      }
-    },
     "benefits": {
       "type": "ff-benefits",
       "blocks": {
@@ -286,6 +224,68 @@
         "note_icon_asset": "ff-icon-drop.webp",
         "note_text": "These benefits work together, helping you feel stronger, healthier and more balanced -  from the inside out.",
         "anchor_id": "ingredients"
+      }
+    },
+    "how_it_works": {
+      "type": "ff-how-it-works",
+      "blocks": {
+        "photo_tear": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ff-step-1.webp",
+            "alt": "Hands tearing open a Flow Formula sachet"
+          }
+        },
+        "photo_pour": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ff-step-2.webp",
+            "alt": "Pink powder being poured into a glass of water"
+          }
+        },
+        "photo_flow": {
+          "type": "photo",
+          "settings": {
+            "image_asset": "ff-step-3.webp",
+            "alt": "A glass of the finished pink drink"
+          }
+        },
+        "step_tear": {
+          "type": "step",
+          "settings": {
+            "title": "Tear",
+            "text": "Grab a glass with 300ml of water and open the Schet"
+          }
+        },
+        "step_pour": {
+          "type": "step",
+          "settings": {
+            "title": "Pour",
+            "text": "Pour powder into water and mix it well"
+          }
+        },
+        "step_flow": {
+          "type": "step",
+          "settings": {
+            "title": "Flow",
+            "text": "Ready to drink"
+          }
+        }
+      },
+      "block_order": [
+        "photo_tear",
+        "photo_pour",
+        "photo_flow",
+        "step_tear",
+        "step_pour",
+        "step_flow"
+      ],
+      "settings": {
+        "heading": "Read. Mix. Repeat.",
+        "lead": "A simple 3-step ritual to help you stay consistent with your wellness, wherever life takes you",
+        "banner_image_asset": "ff-lifestyle-banner.webp",
+        "banner_alt": "Take it at home, at work, on the go or while travelling. The right nutrition, a healthier you.",
+        "anchor_id": "how-it-works"
       }
     },
     "ff_split_cta_EQeWhi": {
@@ -756,8 +756,8 @@
     "ff_about_hero_dkNreB",
     "hero",
     "trust_bar",
-    "how_it_works",
     "benefits",
+    "how_it_works",
     "ff_split_cta_EQeWhi",
     "comparison",
     "ugc",
