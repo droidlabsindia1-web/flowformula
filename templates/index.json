@@ -288,6 +288,88 @@
         "anchor_id": "how-it-works"
       }
     },
+    "ff_science_quality_kMVdfA": {
+      "type": "ff-science-quality",
+      "blocks": {
+        "pill_NfrmWV": {
+          "type": "pill",
+          "settings": {
+            "text": "18 clinically-dosed ingredients"
+          }
+        },
+        "pill_n6HaiD": {
+          "type": "pill",
+          "settings": {
+            "text": "Third-party lab tested"
+          }
+        },
+        "pill_CCqGVx": {
+          "type": "pill",
+          "settings": {
+            "text": "Every dose declared on the label"
+          }
+        },
+        "pill_BX3r8p": {
+          "type": "pill",
+          "settings": {
+            "text": "No proprietary blends"
+          }
+        },
+        "pill_yQby94": {
+          "type": "pill",
+          "settings": {
+            "text": "Bioavailable forms"
+          }
+        },
+        "pill_zckCJA": {
+          "type": "pill",
+          "settings": {
+            "text": "Suitable for vegans"
+          }
+        },
+        "pill_Lw3Fkr": {
+          "type": "pill",
+          "settings": {
+            "text": "Formulated in the UK"
+          }
+        }
+      },
+      "block_order": [
+        "pill_NfrmWV",
+        "pill_n6HaiD",
+        "pill_CCqGVx",
+        "pill_BX3r8p",
+        "pill_yQby94",
+        "pill_zckCJA",
+        "pill_Lw3Fkr"
+      ],
+      "name": "FF science quality",
+      "settings": {
+        "heading": "Obsessed with quality, always",
+        "roll": true,
+        "show_icon": true,
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_max_width": 420,
+        "heading_case": "none",
+        "pill_size": 21,
+        "pill_size_mobile": 14,
+        "background": "#FEF6F2",
+        "heading_color": "#152340",
+        "pill_background": "#152340",
+        "pill_color": "#FFB3AB",
+        "container_width": 1440,
+        "viewport_height": 380,
+        "viewport_height_mobile": 340,
+        "padding_top": 112,
+        "padding_bottom": 112,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 112,
+        "anchor_id": ""
+      }
+    },
     "ff_split_cta_EQeWhi": {
       "type": "ff-split-cta",
       "blocks": {
@@ -466,6 +548,7 @@
         "theirs_5",
         "theirs_6"
       ],
+      "disabled": true,
       "settings": {
         "ours_image_asset": "ff-sachet.webp",
         "ours_name": "Flow\nFormula",
@@ -756,11 +839,12 @@
     "ff_about_hero_dkNreB",
     "hero",
     "trust_bar",
+    "ff_science_quality_kMVdfA",
     "benefits",
     "how_it_works",
+    "ugc",
     "ff_split_cta_EQeWhi",
     "comparison",
-    "ugc",
     "reviews",
     "story_banner",
     "faq"
