@@ -9,6 +9,51 @@
  */
 {
   "sections": {
+    "ff_about_hero_dkNreB": {
+      "type": "ff-about-hero",
+      "name": "FF about hero",
+      "settings": {
+        "heading": "One sachet. Your daily wellness, simplified.",
+        "text": "<p>Women’s health has been overlooked for far too long. Flow Formula brings the daily essentials together in one simple sachet, so feeling like yourself is easy.</p>",
+        "image": "shopify://shop_images/2.jpg",
+        "zoom": true,
+        "zoom_amount": 10,
+        "overlay_enable": true,
+        "overlay_style": "flat",
+        "overlay_color": "#000000",
+        "overlay_opacity": 35,
+        "text_shadow": false,
+        "background_top": "#FFB3AB",
+        "background_bottom": "#FEF6F2",
+        "background_scroll": true,
+        "shape": "rounded",
+        "radius": 34,
+        "radius_mobile": 24,
+        "height_offset": 140,
+        "min_height": 520,
+        "height_offset_mobile": 130,
+        "min_height_mobile": 460,
+        "container_width": 1600,
+        "side_padding": 24,
+        "side_padding_mobile": 8,
+        "padding_top": 16,
+        "padding_top_mobile": 8,
+        "padding_bottom": 8,
+        "padding_bottom_mobile": 8,
+        "heading_font": "title",
+        "heading_size": 60,
+        "heading_size_mobile": 40,
+        "heading_letter_spacing": -1.3,
+        "heading_width": 820,
+        "heading_case": "none",
+        "text_size": 20,
+        "text_size_mobile": 16,
+        "text_width": 560,
+        "heading_color": "#FFFFFF",
+        "text_color": "#F4ECE8",
+        "anchor_id": ""
+      }
+    },
     "hero": {
       "type": "ff-hero",
       "blocks": {
@@ -58,6 +103,7 @@
         "button_shop",
         "button_explore"
       ],
+      "disabled": true,
       "settings": {
         "heading": "One sachet. Your daily wellness, simplified.",
         "lead": "",
@@ -428,6 +474,8 @@
         "theirs_mask_label": true,
         "theirs_name": "Other\nProduct",
         "theirs_tag": "The old way",
+        "image_height": 320,
+        "image_height_mobile": 200,
         "anchor_id": ""
       }
     },
@@ -705,6 +753,7 @@
     }
   },
   "order": [
+    "ff_about_hero_dkNreB",
     "hero",
     "trust_bar",
     "how_it_works",
