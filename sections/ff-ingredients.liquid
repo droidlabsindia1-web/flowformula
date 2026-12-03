@@ -1,3 +1,4 @@
+{%- render 'ff-section-fade', section: section -%}
 {%- render 'ff-assets' -%}
 
 <section
@@ -57,7 +58,12 @@
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "lead", "label": "Subtitle", "info": "Shows under the heading. Leave empty to hide." },
     { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #ingredients." },
-    { "type": "range", "id": "speed", "label": "Auto-scroll speed", "min": 10, "max": 120, "step": 5, "unit": "px", "default": 40, "info": "Pixels per second. Cards drift continuously, pause while hovered or swiped, and stay still for visitors who prefer reduced motion." }
+    { "type": "range", "id": "speed", "label": "Auto-scroll speed", "min": 10, "max": 120, "step": 5, "unit": "px", "default": 40, "info": "Pixels per second. Cards drift continuously, pause while hovered or swiped, and stay still for visitors who prefer reduced motion." },
+    { "type": "header", "content": "Fade from the section above" },
+    { "type": "checkbox", "id": "fade_top", "label": "Fade in from the section above", "info": "Blends the top of this section into the colour of the section above, e.g. a pink section fading into this one.", "default": false },
+    { "type": "color", "id": "fade_top_color", "label": "Colour of the section above", "info": "Match this to the background of the section above.", "default": "#FFB3AB" },
+    { "type": "range", "id": "fade_top_height", "label": "Fade length on desktop", "min": 40, "max": 400, "step": 10, "unit": "px", "default": 160 },
+    { "type": "range", "id": "fade_top_height_mobile", "label": "Fade length on mobile", "min": 20, "max": 300, "step": 10, "unit": "px", "default": 120 }
   ],
   "blocks": [
     {
