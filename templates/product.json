@@ -1010,6 +1010,8 @@
         "theirs_mask_label": true,
         "theirs_name": "Other\nProduct",
         "theirs_tag": "The old way",
+        "image_height": 320,
+        "image_height_mobile": 200,
         "anchor_id": ""
       }
     },
@@ -1048,8 +1050,7 @@
         "text": "<p>Disclaimer: Most probiotics aren't built for vaginal health — they're gut formulas with a different label. With 50 billion CFUs from 6 diverse strains, this everyday probiotic was made to support wellness and a healthy gut microbiome. Each capsule contains a blend of probiotics, prebiotics, and cranberry.</p>",
         "button_label": "Try It Risk-Free - 60 Days to Decide",
         "button_link": "",
-        "image": "shopify://shop_images/gallery-5.png",
-        "image_mobile": "shopify://shop_images/bottle-debloat.png",
+        "image": "shopify://shop_images/gallery-7.png",
         "image_alt": "",
         "image_ratio": "16 / 12.3",
         "image_position": "right",
