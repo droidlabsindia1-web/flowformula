@@ -123,7 +123,8 @@
         # Each image lists the plans it belongs to as ",id,id,", or 'all'.
         # A frequency matches a plan by its ID or by the words of the
         # dropdown text or plan name, so "4 weeks" matches "Every 4 weeks"
-        # but not "14 weeks". Case and brackets are ignored: "4 Week(s)".
+        # but not "14 weeks". Case, brackets and plurals are ignored, so
+        # "4 Week", "4 weeks" and "4 Week(s)" are the same.
         assign current_key = ',' | append: current_plan | append: ','
         assign shown_count = 0
         assign unmatched = ''
@@ -153,9 +154,9 @@
                   continue
                 endunless
                 assign plan_label = allocation.selling_plan.options.first.value | default: allocation.selling_plan.name
-                assign haystack = ' ' | append: plan_label | append: ' ~ ' | append: allocation.selling_plan.name | append: ' ' | downcase | remove: '(' | remove: ')' | replace: ',', ' ' | replace: '.', ' '
+                assign haystack = ' ' | append: plan_label | append: ' ~ ' | append: allocation.selling_plan.name | append: ' ' | downcase | remove: '(' | remove: ')' | replace: ',', ' ' | replace: '.', ' ' | replace: 'weeks', 'week' | replace: 'months', 'month' | replace: 'days', 'day'
                 for wanted in wanted_list
-                  assign needle = wanted | downcase | remove: '(' | remove: ')' | replace: ',', ' ' | replace: '.', ' ' | strip
+                  assign needle = wanted | downcase | remove: '(' | remove: ')' | replace: ',', ' ' | replace: '.', ' ' | replace: 'weeks', 'week' | replace: 'months', 'month' | replace: 'days', 'day' | strip
                   if needle == blank
                     continue
                   endif
