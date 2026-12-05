@@ -9,6 +9,51 @@
  */
 {
   "sections": {
+    "ff_about_hero_dkNreB": {
+      "type": "ff-about-hero",
+      "name": "FF about hero",
+      "settings": {
+        "heading": "One sachet. Your daily wellness, simplified.",
+        "text": "<p>Women’s health has been overlooked for far too long. Flow Formula brings the daily essentials together in one simple sachet, so feeling like yourself is easy.</p>",
+        "image": "shopify://shop_images/2.jpg",
+        "zoom": true,
+        "zoom_amount": 10,
+        "overlay_enable": true,
+        "overlay_style": "flat",
+        "overlay_color": "#000000",
+        "overlay_opacity": 35,
+        "text_shadow": false,
+        "background_top": "#ffb3ab",
+        "background_bottom": "#fef6f2",
+        "background_scroll": true,
+        "shape": "rounded",
+        "radius": 34,
+        "radius_mobile": 24,
+        "height_offset": 140,
+        "min_height": 520,
+        "height_offset_mobile": 130,
+        "min_height_mobile": 460,
+        "container_width": 1600,
+        "side_padding": 24,
+        "side_padding_mobile": 8,
+        "padding_top": 16,
+        "padding_top_mobile": 8,
+        "padding_bottom": 8,
+        "padding_bottom_mobile": 8,
+        "heading_font": "title",
+        "heading_size": 60,
+        "heading_size_mobile": 40,
+        "heading_letter_spacing": -1.3,
+        "heading_width": 820,
+        "heading_case": "none",
+        "text_size": 20,
+        "text_size_mobile": 16,
+        "text_width": 560,
+        "heading_color": "#ffffff",
+        "text_color": "#f4ece8",
+        "anchor_id": ""
+      }
+    },
     "hero": {
       "type": "ff-hero",
       "blocks": {
@@ -58,6 +103,7 @@
         "button_shop",
         "button_explore"
       ],
+      "disabled": true,
       "settings": {
         "heading": "One sachet. Your daily wellness, simplified.",
         "lead": "",
@@ -107,72 +153,187 @@
         "item_cancel"
       ],
       "settings": {
-        "show_on_mobile": false,
+        "show_on_mobile": true,
         "background": "",
         "text_color": "",
         "anchor_id": ""
       }
     },
-    "how_it_works": {
-      "type": "ff-how-it-works",
+    "ff_split_cta_EQeWhi": {
+      "type": "ff-split-cta",
       "blocks": {
-        "photo_tear": {
-          "type": "photo",
+        "trust_WYXTUT": {
+          "type": "trust",
           "settings": {
-            "image_asset": "ff-step-1.webp",
-            "alt": "Hands tearing open a Flow Formula sachet"
+            "text": "Third-Party Tested",
+            "icon": "check"
           }
         },
-        "photo_pour": {
-          "type": "photo",
+        "trust_qnPPGe": {
+          "type": "trust",
           "settings": {
-            "image_asset": "ff-step-2.webp",
-            "alt": "Pink powder being poured into a glass of water"
+            "text": "Developed with Doctors",
+            "icon": "heart"
           }
         },
-        "photo_flow": {
-          "type": "photo",
+        "trust_pCmiNe": {
+          "type": "trust",
           "settings": {
-            "image_asset": "ff-step-3.webp",
-            "alt": "A glass of the finished pink drink"
-          }
-        },
-        "step_tear": {
-          "type": "step",
-          "settings": {
-            "title": "Tear",
-            "text": "Grab a glass with 300ml of water and open the Schet"
-          }
-        },
-        "step_pour": {
-          "type": "step",
-          "settings": {
-            "title": "Pour",
-            "text": "Pour powder into water and mix it well"
-          }
-        },
-        "step_flow": {
-          "type": "step",
-          "settings": {
-            "title": "Flow",
-            "text": "Ready to drink"
+            "text": "60-Day Money-Back Guarantee",
+            "icon": "shield"
           }
         }
       },
       "block_order": [
-        "photo_tear",
-        "photo_pour",
-        "photo_flow",
-        "step_tear",
-        "step_pour",
-        "step_flow"
+        "trust_WYXTUT",
+        "trust_qnPPGe",
+        "trust_pCmiNe"
       ],
+      "name": "FF split CTA",
       "settings": {
-        "heading": "Read. Mix. Repeat.",
-        "lead": "A simple 3-step ritual to help you stay consistent with your wellness, wherever life takes you",
-        "banner_image_asset": "ff-lifestyle-banner.webp",
-        "banner_alt": "Take it at home, at work, on the go or while travelling. The right nutrition, a healthier you.",
-        "anchor_id": "how-it-works"
+        "heading": "Your Body Knows When Something's Off. This Helps Fix It.",
+        "text": "<p>Disclaimer: Most probiotics aren't built for vaginal health — they're gut formulas with a different label. With 50 billion CFUs from 6 diverse strains, this everyday probiotic was made to support wellness and a healthy gut microbiome. Each capsule contains a blend of probiotics, prebiotics, and cranberry.</p>",
+        "button_label": "Try It Risk-Free - 60 Days to Decide",
+        "button_link": "",
+        "image": "shopify://shop_images/gallery-7.png",
+        "image_mobile": "shopify://shop_images/gallery-1.png",
+        "image_alt": "",
+        "image_ratio": "16 / 12.3",
+        "image_position": "right",
+        "mobile_image_first": true,
+        "image_radius": 34,
+        "image_radius_mobile": 24,
+        "container_width": 1350,
+        "image_width": 50,
+        "content_width": 540,
+        "column_gap": 60,
+        "column_gap_mobile": 35,
+        "text_align": "left",
+        "text_align_mobile": "center",
+        "margin_top": 0,
+        "margin_bottom": 0,
+        "margin_top_mobile": 0,
+        "margin_bottom_mobile": 0,
+        "padding_top": 60,
+        "padding_bottom": 60,
+        "padding_top_mobile": 40,
+        "padding_bottom_mobile": 40,
+        "font": "montserrat",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_line_height": 1.1,
+        "heading_lowercase": true,
+        "text_size": 18,
+        "text_size_mobile": 14,
+        "button_size": 20,
+        "button_size_mobile": 16,
+        "trust_size": 11,
+        "trust_size_mobile": 9,
+        "trust_icon_size": 12,
+        "background": "#ffb3ab",
+        "heading_color": "#ffffff",
+        "text_color": "#ffffff",
+        "trust_color": "#ffffff",
+        "button_background": "#ffffff",
+        "button_text_color": "#000000",
+        "button_border_color": "#d64ba1",
+        "button_border_width": 3,
+        "button_radius": 12,
+        "button_lowercase": true,
+        "button_shadow": true,
+        "full_width_button": true,
+        "reveal": true,
+        "anchor_id": ""
+      }
+    },
+    "ff_science_quality_kMVdfA": {
+      "type": "ff-science-quality",
+      "blocks": {
+        "pill_NfrmWV": {
+          "type": "pill",
+          "settings": {
+            "text": "18 clinically-dosed ingredients"
+          }
+        },
+        "pill_n6HaiD": {
+          "type": "pill",
+          "settings": {
+            "text": "Third-party lab tested"
+          }
+        },
+        "pill_CCqGVx": {
+          "type": "pill",
+          "settings": {
+            "text": "Every dose declared on the label"
+          }
+        },
+        "pill_BX3r8p": {
+          "type": "pill",
+          "settings": {
+            "text": "No proprietary blends"
+          }
+        },
+        "pill_yQby94": {
+          "type": "pill",
+          "settings": {
+            "text": "Bioavailable forms"
+          }
+        },
+        "pill_zckCJA": {
+          "type": "pill",
+          "settings": {
+            "text": "Suitable for vegans"
+          }
+        },
+        "pill_PP3rWq": {
+          "type": "pill",
+          "settings": {
+            "text": "Third-party lab tested"
+          }
+        },
+        "pill_Lw3Fkr": {
+          "type": "pill",
+          "settings": {
+            "text": "Formulated in the UK"
+          }
+        }
+      },
+      "block_order": [
+        "pill_NfrmWV",
+        "pill_n6HaiD",
+        "pill_CCqGVx",
+        "pill_BX3r8p",
+        "pill_yQby94",
+        "pill_zckCJA",
+        "pill_PP3rWq",
+        "pill_Lw3Fkr"
+      ],
+      "name": "FF science quality",
+      "settings": {
+        "heading": "Obsessed with quality, always",
+        "roll": true,
+        "show_icon": true,
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_max_width": 420,
+        "heading_case": "none",
+        "pill_size": 21,
+        "pill_size_mobile": 14,
+        "background": "#fef6f2",
+        "heading_color": "#152340",
+        "pill_background": "#152340",
+        "pill_color": "#ffb3ab",
+        "container_width": 1440,
+        "viewport_height": 380,
+        "viewport_height_mobile": 340,
+        "padding_top": 112,
+        "padding_bottom": 112,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 112,
+        "anchor_id": ""
       }
     },
     "benefits": {
@@ -242,91 +403,188 @@
         "anchor_id": "ingredients"
       }
     },
-    "ff_split_cta_EQeWhi": {
-      "type": "ff-split-cta",
+    "how_it_works": {
+      "type": "ff-how-it-works",
       "blocks": {
-        "trust_WYXTUT": {
-          "type": "trust",
+        "photo_tear": {
+          "type": "photo",
           "settings": {
-            "text": "Third-Party Tested",
-            "icon": "check"
+            "image_asset": "ff-step-1.webp",
+            "alt": "Hands tearing open a Flow Formula sachet"
           }
         },
-        "trust_qnPPGe": {
-          "type": "trust",
+        "photo_pour": {
+          "type": "photo",
           "settings": {
-            "text": "Developed with Doctors",
-            "icon": "heart"
+            "image_asset": "ff-step-2.webp",
+            "alt": "Pink powder being poured into a glass of water"
           }
         },
-        "trust_pCmiNe": {
-          "type": "trust",
+        "photo_flow": {
+          "type": "photo",
           "settings": {
-            "text": "60-Day Money-Back Guarantee",
-            "icon": "shield"
+            "image_asset": "ff-step-3.webp",
+            "alt": "A glass of the finished pink drink"
+          }
+        },
+        "step_tear": {
+          "type": "step",
+          "settings": {
+            "title": "Tear",
+            "text": "Grab a glass with 300ml of water and open the Schet"
+          }
+        },
+        "step_pour": {
+          "type": "step",
+          "settings": {
+            "title": "Pour",
+            "text": "Pour powder into water and mix it well"
+          }
+        },
+        "step_flow": {
+          "type": "step",
+          "settings": {
+            "title": "Flow",
+            "text": "Ready to drink"
           }
         }
       },
       "block_order": [
-        "trust_WYXTUT",
-        "trust_qnPPGe",
-        "trust_pCmiNe"
+        "photo_tear",
+        "photo_pour",
+        "photo_flow",
+        "step_tear",
+        "step_pour",
+        "step_flow"
       ],
-      "name": "FF split CTA",
       "settings": {
-        "heading": "Your Body Knows When Something's Off. This Helps Fix It.",
-        "text": "<p>Disclaimer: Most probiotics aren't built for vaginal health — they're gut formulas with a different label. With 50 billion CFUs from 6 diverse strains, this everyday probiotic was made to support wellness and a healthy gut microbiome. Each capsule contains a blend of probiotics, prebiotics, and cranberry.</p>",
-        "button_label": "Try It Risk-Free - 60 Days to Decide",
-        "button_link": "",
-        "image": "shopify://shop_images/gallery-7.png",
-        "image_mobile": "shopify://shop_images/gallery-1.png",
-        "image_alt": "",
-        "image_ratio": "16 / 12.3",
-        "image_position": "right",
-        "mobile_image_first": true,
-        "image_radius": 34,
-        "image_radius_mobile": 24,
-        "container_width": 1350,
-        "image_width": 50,
-        "content_width": 540,
-        "column_gap": 60,
-        "column_gap_mobile": 35,
-        "text_align": "left",
-        "text_align_mobile": "center",
-        "margin_top": 60,
-        "margin_bottom": 0,
-        "margin_top_mobile": 60,
-        "margin_bottom_mobile": 0,
-        "padding_top": 60,
-        "padding_bottom": 60,
-        "padding_top_mobile": 40,
-        "padding_bottom_mobile": 40,
-        "font": "montserrat",
+        "heading": "Read. Mix. Repeat.",
+        "lead": "A simple 3-step ritual to help you stay consistent with your wellness, wherever life takes you",
+        "banner_image_asset": "ff-lifestyle-banner.webp",
+        "banner_alt": "Take it at home, at work, on the go or while travelling. The right nutrition, a healthier you.",
+        "anchor_id": "how-it-works"
+      }
+    },
+    "ugc": {
+      "type": "ff-ugc",
+      "blocks": {
+        "post_1": {
+          "type": "post",
+          "settings": {
+            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+            "image_asset": "ff-ugc-1.webp",
+            "alt": "Customer post"
+          }
+        },
+        "post_2": {
+          "type": "post",
+          "settings": {
+            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+            "image_asset": "ff-ugc-1.webp",
+            "alt": "Customer post"
+          }
+        },
+        "post_3": {
+          "type": "post",
+          "settings": {
+            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+            "image_asset": "ff-ugc-2.webp",
+            "alt": "Customer post"
+          }
+        },
+        "post_4": {
+          "type": "post",
+          "settings": {
+            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+            "image_asset": "ff-ugc-1.webp",
+            "alt": "Customer post"
+          }
+        }
+      },
+      "block_order": [
+        "post_1",
+        "post_2",
+        "post_3",
+        "post_4"
+      ],
+      "settings": {
+        "heading": "Results actually\nworth posting",
+        "lead": "Join the community that trust us",
+        "autoplay": true,
+        "background": "#ffb3ab",
+        "anchor_id": ""
+      }
+    },
+    "ff_science_results_3VjyNc": {
+      "type": "ff-science-results",
+      "blocks": {
+        "stat_HJDwUh": {
+          "type": "stat",
+          "settings": {
+            "value": "00%",
+            "label": "Replace with a verified result",
+            "percentage": 75
+          }
+        },
+        "stat_bkQwH3": {
+          "type": "stat",
+          "settings": {
+            "value": "00%",
+            "label": "Replace with a verified result",
+            "percentage": 0
+          }
+        },
+        "stat_JKcNLk": {
+          "type": "stat",
+          "settings": {
+            "value": "00%",
+            "label": "Replace with a verified result",
+            "percentage": 0
+          }
+        },
+        "stat_FkFwpW": {
+          "type": "stat",
+          "settings": {
+            "value": "00%",
+            "label": "Replace with a verified result",
+            "percentage": 60
+          }
+        }
+      },
+      "block_order": [
+        "stat_HJDwUh",
+        "stat_bkQwH3",
+        "stat_JKcNLk",
+        "stat_FkFwpW"
+      ],
+      "name": "FF science results",
+      "settings": {
+        "heading": "What our customers tell us",
+        "intro": "<p>Share how your results were gathered here: who took part, for how long, and how progress was measured.</p><p>Replace the figures on the right with verified results from your own study or customer survey before publishing.</p>",
+        "heading_font": "title",
         "heading_size": 50,
         "heading_size_mobile": 36,
         "heading_letter_spacing": -1.3,
-        "heading_line_height": 1.1,
-        "heading_lowercase": true,
-        "text_size": 18,
-        "text_size_mobile": 14,
-        "button_size": 20,
-        "button_size_mobile": 16,
-        "trust_size": 11,
-        "trust_size_mobile": 9,
-        "trust_icon_size": 12,
-        "background": "#ffb3ab",
-        "heading_color": "#ffffff",
-        "text_color": "#ffffff",
-        "trust_color": "#ffffff",
-        "button_background": "#ffffff",
-        "button_text_color": "#000000",
-        "button_border_color": "#d64ba1",
-        "button_border_width": 3,
-        "button_radius": 12,
-        "button_lowercase": true,
-        "button_shadow": true,
-        "full_width_button": true,
-        "reveal": true,
+        "heading_max_width": 490,
+        "heading_case": "none",
+        "stat_size": 72,
+        "stat_size_mobile": 56,
+        "background": "#fef6f2",
+        "text_color": "#152340",
+        "card_1_color": "#ffe6e0",
+        "card_2_color": "#ffd6ce",
+        "pill_color": "#152340",
+        "pill_text_color": "#fef6f2",
+        "chart_color": "#fe686e",
+        "chart_base_color": "#ffe1da",
+        "container_width": 1440,
+        "padding_top": 112,
+        "padding_bottom": 112,
+        "padding_top_mobile": 48,
+        "padding_bottom_mobile": 96,
+        "card_radius": 20,
+        "card_radius_mobile": 14,
+        "animate": true,
         "anchor_id": ""
       }
     },
@@ -420,6 +678,7 @@
         "theirs_5",
         "theirs_6"
       ],
+      "disabled": true,
       "settings": {
         "ours_image_asset": "ff-sachet.webp",
         "ours_name": "Flow\nFormula",
@@ -428,56 +687,42 @@
         "theirs_mask_label": true,
         "theirs_name": "Other\nProduct",
         "theirs_tag": "The old way",
+        "image_height": 320,
+        "image_height_mobile": 200,
         "anchor_id": ""
       }
     },
-    "ugc": {
-      "type": "ff-ugc",
-      "blocks": {
-        "post_1": {
-          "type": "post",
-          "settings": {
-            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
-            "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post"
-          }
-        },
-        "post_2": {
-          "type": "post",
-          "settings": {
-            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
-            "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post"
-          }
-        },
-        "post_3": {
-          "type": "post",
-          "settings": {
-            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
-            "image_asset": "ff-ugc-2.webp",
-            "alt": "Customer post"
-          }
-        },
-        "post_4": {
-          "type": "post",
-          "settings": {
-            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
-            "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post"
-          }
-        }
-      },
-      "block_order": [
-        "post_1",
-        "post_2",
-        "post_3",
-        "post_4"
-      ],
+    "ff_about_video_iDgDWY": {
+      "type": "ff-about-video",
+      "name": "FF about video",
       "settings": {
-        "heading": "Results actually\nworth posting",
-        "lead": "Join the community that trust us",
-        "autoplay": true,
-        "background": "#ffb3ab",
+        "heading": "A message from our founder",
+        "button_label": "Play",
+        "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+        "video_url": "",
+        "overlay_enable": true,
+        "overlay_color": "#000000",
+        "overlay_opacity": 30,
+        "ratio": "19 / 10",
+        "ratio_mobile": "2 / 3",
+        "container_width": 1600,
+        "side_padding": 80,
+        "side_padding_mobile": 8,
+        "padding_top": 96,
+        "padding_bottom": 104,
+        "padding_top_mobile": 56,
+        "padding_bottom_mobile": 56,
+        "radius": 34,
+        "radius_mobile": 24,
+        "heading_font": "title",
+        "heading_size": 50,
+        "heading_size_mobile": 36,
+        "heading_letter_spacing": -1.3,
+        "heading_width": 420,
+        "heading_case": "none",
+        "background": "#fef6f2",
+        "heading_color": "#ffffff",
+        "button_color": "#ffffff",
         "anchor_id": ""
       }
     },
@@ -565,64 +810,6 @@
         "anchor_id": ""
       }
     },
-    "story_banner": {
-      "type": "ff-story-banner",
-      "settings": {
-        "heading": "Our story",
-        "text": "<p>At Flow Formula, we’re challenging the status quo of women’s health because we believe every woman deserves access to exceptional hormone support.</p>",
-        "button_label": "Learn more",
-        "button_link": "shopify://pages/our-story",
-        "image": "shopify://shop_images/coral-pink-abstract-banner.png",
-        "image_mobile": "shopify://shop_images/coral-pink-abstract-banner.png",
-        "image_blur": 8,
-        "parallax": true,
-        "fallback_background": "#ffb3ab",
-        "overlay_style": "flat",
-        "overlay_color": "#000000",
-        "overlay_opacity": 35,
-        "text_shadow": true,
-        "full_width": true,
-        "container_width": 1320,
-        "radius": 34,
-        "radius_mobile": 24,
-        "height": 640,
-        "height_mobile": 560,
-        "content_width": 640,
-        "content_x": "center",
-        "content_y": "center",
-        "content_y_mobile": "center",
-        "content_padding": 80,
-        "content_padding_mobile": 48,
-        "margin_top": 60,
-        "margin_bottom": 0,
-        "margin_top_mobile": 60,
-        "margin_bottom_mobile": 0,
-        "font": "montserrat",
-        "heading_size": 60,
-        "heading_size_mobile": 40,
-        "heading_letter_spacing": -1.3,
-        "heading_line_height": 1.1,
-        "heading_lowercase": true,
-        "text_size": 20,
-        "text_size_mobile": 16,
-        "heading_color": "#ffffff",
-        "text_color": "#f4ece8",
-        "button_font": "section",
-        "button_size": 17,
-        "button_size_mobile": 15,
-        "button_background": "#ffffff",
-        "button_background_opacity": 15,
-        "button_blur": true,
-        "button_text_color": "#ffffff",
-        "button_border_color": "#ffffff",
-        "button_border_opacity": 30,
-        "button_radius": 60,
-        "button_lowercase": true,
-        "show_arrow": true,
-        "reveal": true,
-        "anchor_id": "our-story"
-      }
-    },
     "faq": {
       "type": "ff-faq",
       "blocks": {
@@ -702,18 +889,80 @@
         "cta_strong": "Contact us",
         "cta_link": "shopify://pages/contact"
       }
+    },
+    "story_banner": {
+      "type": "ff-story-banner",
+      "settings": {
+        "heading": "Our story",
+        "text": "<p>At Flow Formula, we’re challenging the status quo of women’s health because we believe every woman deserves access to exceptional hormone support.</p>",
+        "button_label": "Learn more",
+        "button_link": "shopify://pages/our-story",
+        "image": "shopify://shop_images/coral-pink-abstract-banner.png",
+        "image_mobile": "shopify://shop_images/coral-pink-abstract-banner.png",
+        "image_blur": 8,
+        "parallax": true,
+        "fallback_background": "#ffb3ab",
+        "overlay_style": "flat",
+        "overlay_color": "#000000",
+        "overlay_opacity": 35,
+        "text_shadow": true,
+        "full_width": true,
+        "container_width": 1320,
+        "radius": 34,
+        "radius_mobile": 24,
+        "height": 640,
+        "height_mobile": 560,
+        "content_width": 640,
+        "content_x": "center",
+        "content_y": "center",
+        "content_y_mobile": "center",
+        "content_padding": 80,
+        "content_padding_mobile": 48,
+        "margin_top": 60,
+        "margin_bottom": 0,
+        "margin_top_mobile": 60,
+        "margin_bottom_mobile": 0,
+        "font": "montserrat",
+        "heading_size": 60,
+        "heading_size_mobile": 40,
+        "heading_letter_spacing": -1.3,
+        "heading_line_height": 1.1,
+        "heading_lowercase": true,
+        "text_size": 20,
+        "text_size_mobile": 16,
+        "heading_color": "#ffffff",
+        "text_color": "#f4ece8",
+        "button_font": "section",
+        "button_size": 17,
+        "button_size_mobile": 15,
+        "button_background": "#ffffff",
+        "button_background_opacity": 15,
+        "button_blur": true,
+        "button_text_color": "#ffffff",
+        "button_border_color": "#ffffff",
+        "button_border_opacity": 30,
+        "button_radius": 60,
+        "button_lowercase": true,
+        "show_arrow": true,
+        "reveal": true,
+        "anchor_id": "our-story"
+      }
     }
   },
   "order": [
+    "ff_about_hero_dkNreB",
     "hero",
     "trust_bar",
-    "how_it_works",
-    "benefits",
     "ff_split_cta_EQeWhi",
-    "comparison",
+    "ff_science_quality_kMVdfA",
+    "benefits",
+    "how_it_works",
     "ugc",
+    "ff_science_results_3VjyNc",
+    "comparison",
+    "ff_about_video_iDgDWY",
     "reviews",
-    "story_banner",
-    "faq"
+    "faq",
+    "story_banner"
   ]
 }

@@ -3098,6 +3098,7 @@ html:has(.label-modal[open]) {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  background-color: #fff !important;
 }
 .ff .pdp-acc__item + .pdp-acc__item {
   padding-top: 6px;
@@ -3116,6 +3117,7 @@ html:has(.label-modal[open]) {
   font-weight: 700;
   line-height: 22.2px;
   text-align: left;
+  padding: 8px;
 }
 
 .ff .pdp-acc__icon {
