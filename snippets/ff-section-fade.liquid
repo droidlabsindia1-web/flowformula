@@ -1,0 +1,53 @@
+{%- comment -%}
+  Optional "fade in from the section above" for ff-* sections.
+
+  Render once at the top of a section, before its root <section>:
+    {%- render 'ff-section-fade', section: section, solid: true -%}
+
+  Reads the section's settings: fade_top, fade_top_color, fade_top_height,
+  fade_top_height_mobile.
+
+  Accepts:
+  - section: the section object.
+  - solid: true when the root <section> paints its own full-width background
+    (cream, blush, coral, ...). The fade is then drawn on that background, and
+    the gap above it is filled with the "above" colour so the two sections
+    join up. Leave it out when the root is see-through (the page's white
+    shows behind it); the fade is then drawn on the section wrapper.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  if s.fade_top
+    assign fade_from = s.fade_top_color
+    if fade_from == blank or fade_from.alpha == 0.0
+      assign fade_from = '#ffb3ab'
+    endif
+    assign fade_to = fade_from | color_modify: 'alpha', 0
+    assign fade_h = s.fade_top_height | default: 160
+    assign fade_h_m = s.fade_top_height_mobile | default: 120
+    assign fade_id = '#shopify-section-' | append: section.id
+  endif
+-%}
+{%- if s.fade_top -%}
+  <style>
+    {{ fade_id }} {
+      --ff-fade-h: {{ fade_h }}px;
+      display: flow-root;
+    }
+    @media screen and (max-width: 767px) {
+      {{ fade_id }} { --ff-fade-h: {{ fade_h_m }}px; }
+    }
+    {%- if solid %}
+      {{ fade_id }} {
+        background: linear-gradient({{ fade_from }}, {{ fade_from }}) top / 100% 50% no-repeat;
+      }
+      {{ fade_id }} > section {
+        background-image: linear-gradient(to bottom, {{ fade_from }}, {{ fade_to }} var(--ff-fade-h));
+      }
+    {%- else %}
+      {{ fade_id }} {
+        background-image: linear-gradient(to bottom, {{ fade_from }}, {{ fade_to }} var(--ff-fade-h));
+      }
+    {%- endif %}
+  </style>
+{%- endif -%}

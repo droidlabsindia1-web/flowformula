@@ -524,6 +524,18 @@
         saving.textContent = option.dataset.saving;
         saving.hidden = !option.dataset.saving;
       }
+      // Delivery images: show those for this frequency, hide the row if none
+      var deliveries = card.querySelector("[data-ff-deliveries]");
+      if (deliveries) {
+        var shown = 0;
+        Array.prototype.forEach.call(deliveries.querySelectorAll("[data-ff-delivery]"), function (item) {
+          var itemPlans = item.dataset.ffDelivery;
+          var on = itemPlans === "all" || itemPlans.indexOf("," + option.value + ",") !== -1;
+          item.hidden = !on;
+          if (on) shown += 1;
+        });
+        deliveries.hidden = !shown;
+      }
     }
 
     // Using a card's dropdown chooses that card

@@ -1,3 +1,4 @@
+{%- render 'ff-section-fade', section: section, solid: true -%}
 {%- render 'ff-assets' -%}
 
 {%- assign bg = section.settings.background -%}
@@ -78,7 +79,12 @@
     { "type": "checkbox", "id": "autoplay", "label": "Autoplay videos", "info": "Videos play muted while on screen. Visitors who prefer reduced motion get a play button instead." },
     { "type": "header", "content": "Section" },
     { "type": "color", "id": "background", "label": "Background", "info": "Leave empty to use the brand coral." },
-    { "type": "text", "id": "anchor_id", "label": "Anchor ID" }
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID" },
+    { "type": "header", "content": "Fade from the section above" },
+    { "type": "checkbox", "id": "fade_top", "label": "Fade in from the section above", "info": "Blends the top of this section into the colour of the section above, e.g. a pink section fading into this one.", "default": false },
+    { "type": "color", "id": "fade_top_color", "label": "Colour of the section above", "info": "Match this to the background of the section above.", "default": "#FFB3AB" },
+    { "type": "range", "id": "fade_top_height", "label": "Fade length on desktop", "min": 40, "max": 400, "step": 10, "unit": "px", "default": 160 },
+    { "type": "range", "id": "fade_top_height_mobile", "label": "Fade length on mobile", "min": 20, "max": 300, "step": 10, "unit": "px", "default": 120 }
   ],
   "blocks": [
     {

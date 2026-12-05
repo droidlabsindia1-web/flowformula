@@ -1,3 +1,4 @@
+{%- render 'ff-section-fade', section: section, solid: true -%}
 {%- render 'ff-assets' -%}
 {{ 'ff-science-quality.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'ff-science-quality.js' | asset_url }}" defer="defer"></script>
@@ -133,7 +134,12 @@
     { "type": "range", "id": "padding_bottom_mobile", "label": "Bottom space on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 112 },
 
     { "type": "header", "content": "Section" },
-    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #quality." }
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #quality." },
+    { "type": "header", "content": "Fade from the section above" },
+    { "type": "checkbox", "id": "fade_top", "label": "Fade in from the section above", "info": "Blends the top of this section into the colour of the section above, e.g. a pink section fading into this one.", "default": false },
+    { "type": "color", "id": "fade_top_color", "label": "Colour of the section above", "info": "Match this to the background of the section above.", "default": "#FFB3AB" },
+    { "type": "range", "id": "fade_top_height", "label": "Fade length on desktop", "min": 40, "max": 400, "step": 10, "unit": "px", "default": 160 },
+    { "type": "range", "id": "fade_top_height_mobile", "label": "Fade length on mobile", "min": 20, "max": 300, "step": 10, "unit": "px", "default": 120 }
   ],
   "blocks": [
     {

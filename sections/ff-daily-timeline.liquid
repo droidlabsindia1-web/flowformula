@@ -1,3 +1,10 @@
+{%- liquid
+  assign fade_solid = false
+  if section.settings.background != blank and section.settings.background.alpha != 0.0
+    assign fade_solid = true
+  endif
+-%}
+{%- render 'ff-section-fade', section: section, solid: fade_solid -%}
 {%- render 'ff-assets' -%}
 {%- if section.settings.font == 'inter' -%}
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap" rel="stylesheet">
@@ -332,7 +339,12 @@
     { "type": "color", "id": "icon_color", "label": "Icon", "default": "#FFFFFF" },
 
     { "type": "header", "content": "Section" },
-    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #results." }
+    { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #results." },
+    { "type": "header", "content": "Fade from the section above" },
+    { "type": "checkbox", "id": "fade_top", "label": "Fade in from the section above", "info": "Blends the top of this section into the colour of the section above, e.g. a pink section fading into this one.", "default": false },
+    { "type": "color", "id": "fade_top_color", "label": "Colour of the section above", "info": "Match this to the background of the section above.", "default": "#FFB3AB" },
+    { "type": "range", "id": "fade_top_height", "label": "Fade length on desktop", "min": 40, "max": 400, "step": 10, "unit": "px", "default": 160 },
+    { "type": "range", "id": "fade_top_height_mobile", "label": "Fade length on mobile", "min": 20, "max": 300, "step": 10, "unit": "px", "default": 120 }
   ],
   "blocks": [
     {

@@ -18,6 +18,9 @@
   - frequency_label: {String} shown above the dropdown (optional)
   - auto_saving: {Boolean} saving was worked out from the price, so it follows
     the chosen frequency (optional)
+  - deliveries: {Array} ff_delivery_image entries shown at the bottom of a
+    subscription card; each is shown for the frequencies it names, or for all
+    when it names none (optional)
   - attributes: {String} block.shopify_attributes for the theme editor (optional)
 {%- endcomment -%}
 {%- liquid
@@ -114,6 +117,90 @@
           {%- endfor -%}
         </select>
       </span>
+    {%- endif -%}
+    {%- if deliveries != blank and current_plan != blank -%}
+      {%- liquid
+        # Each image lists the plans it belongs to as ",id,id,", or 'all'.
+        # A frequency matches a plan by its ID or by the words of the
+        # dropdown text or plan name, so "4 weeks" matches "Every 4 weeks"
+        # but not "14 weeks". Case and brackets are ignored: "4 Week(s)".
+        assign current_key = ',' | append: current_plan | append: ','
+        assign shown_count = 0
+        assign unmatched = ''
+      -%}
+      {%- capture delivery_items -%}
+        {%- for item in deliveries -%}
+          {%- liquid
+            assign item_image = item.image.value.preview_image
+            if item_image == blank
+              continue
+            endif
+            assign wanted_list = item.frequencies.value
+            assign item_plans = ','
+            if wanted_list == blank
+              assign item_plans = 'all'
+            else
+              for allocation in allocations
+                assign allocation_plan = allocation.selling_plan.id | append: ''
+                assign allocation_group = allocation.selling_plan_group_id | append: ''
+                assign candidate = false
+                if allocation_plan == current_plan
+                  assign candidate = true
+                elsif frequency_count > 1 and allocation_group == plan_group
+                  assign candidate = true
+                endif
+                unless candidate
+                  continue
+                endunless
+                assign plan_label = allocation.selling_plan.options.first.value | default: allocation.selling_plan.name
+                assign haystack = ' ' | append: plan_label | append: ' ~ ' | append: allocation.selling_plan.name | append: ' ' | downcase | remove: '(' | remove: ')' | replace: ',', ' ' | replace: '.', ' '
+                for wanted in wanted_list
+                  assign needle = wanted | downcase | remove: '(' | remove: ')' | replace: ',', ' ' | replace: '.', ' ' | strip
+                  if needle == blank
+                    continue
+                  endif
+                  assign padded = ' ' | append: needle | append: ' '
+                  if needle == allocation_plan or haystack contains padded
+                    assign item_plans = item_plans | append: allocation_plan | append: ','
+                    break
+                  endif
+                endfor
+              endfor
+            endif
+            if item_plans == ','
+              assign wanted_text = wanted_list | join: ' / '
+              assign unmatched = unmatched | append: ', ' | append: wanted_text
+              continue
+            endif
+            assign visible = false
+            if item_plans == 'all' or item_plans contains current_key
+              assign visible = true
+              assign shown_count = shown_count | plus: 1
+            endif
+            assign caption = item.caption.value
+            assign item_alt = item_image.alt | default: caption
+          -%}
+          <span class="plan__delivery" data-ff-delivery="{{ item_plans }}"{% unless visible %} hidden{% endunless %}>
+            <span class="plan__delivery-media">
+              {{- item_image | image_url: width: 480 | image_tag: widths: '160,240,320,480', sizes: '(max-width: 767px) 30vw, 140px', loading: 'lazy', alt: item_alt -}}
+            </span>
+            {%- if caption != blank -%}
+              <span class="plan__delivery-caption">{{ caption | escape }}</span>
+            {%- endif -%}
+          </span>
+        {%- endfor -%}
+      {%- endcapture -%}
+      {%- if delivery_items != blank -%}
+        <span class="plan__deliveries" data-ff-deliveries{% if shown_count == 0 %} hidden{% endif %}>
+          {{- delivery_items -}}
+        </span>
+      {%- endif -%}
+      {%- if unmatched != blank and request.design_mode -%}
+        <span class="plan__delivery-notice">
+          Hidden: delivery images for “{{ unmatched | remove_first: ', ' | escape }}” match none of this option’s frequencies. Type the frequency as shown in the dropdown, e.g. 4 weeks.
+          <small>Only shown in the theme editor.</small>
+        </span>
+      {%- endif -%}
     {%- endif -%}
   </span>
   {%- if badge != blank -%}
