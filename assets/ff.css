@@ -9,6 +9,50 @@
    base.css element styles are reset inside it.
    ========================================================================== */
 
+/* ---------- The Seasons (brand title face), self-hosted on Shopify Files ---------- */
+@font-face {
+  font-family: "The Seasons";
+  src: url("https://cdn.shopify.com/s/files/1/0933/4630/0234/files/The_Seasons_Light.ttf?v=1796330110");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "The Seasons";
+  src: url("https://cdn.shopify.com/s/files/1/0933/4630/0234/files/The_Seasons_Light_Italic.ttf?v=1796330110");
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "The Seasons";
+  src: url("https://cdn.shopify.com/s/files/1/0933/4630/0234/files/The_Seasons_Regular.ttf?v=1796330110");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "The Seasons";
+  src: url("https://cdn.shopify.com/s/files/1/0933/4630/0234/files/The_Seasons_Italic.ttf?v=1796330110");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "The Seasons";
+  src: url("https://cdn.shopify.com/s/files/1/0933/4630/0234/files/The_Seasons_Bold.ttf?v=1796330110");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "The Seasons";
+  src: url("https://cdn.shopify.com/s/files/1/0933/4630/0234/files/The_Seasons_Bold_Italic.ttf?v=1796330110");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 .ff {
   --coral: #fe686e;
   --coral-bar: #f0887a;
@@ -33,7 +77,8 @@
 
   --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
   /* Brand type: Title = The Seasons Regular, Subtitle = Montserrat SemiBold
-     caps, Body = Montserrat Medium. "the-seasons" is the Adobe Fonts name. */
+     caps, Body = Montserrat Medium. The Seasons is loaded by the @font-face
+     rules above (Light 300 / Regular 400 / Bold 700, each with italic). */
   --font-title: "The Seasons", "the-seasons", "Fraunces", Georgia, serif;
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
   --font-poppins: "Poppins", var(--font-sans);
@@ -2717,6 +2762,66 @@ html:has(.ff) {
   outline-offset: 2px;
 }
 
+/* Delivery images at the bottom of a subscription card; the ones shown
+   follow the chosen delivery frequency */
+.ff .plan__deliveries {
+  display: grid;
+  grid-template-columns: repeat(var(--delivery-cols, 4), minmax(0, 1fr));
+  gap: 10px 8px;
+  width: 100%;
+  margin-top: 6px;
+}
+.ff .plan__deliveries[hidden],
+.ff .plan__delivery[hidden] {
+  display: none;
+}
+.ff .plan__delivery {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.ff .plan__delivery-media {
+  display: block;
+  aspect-ratio: var(--delivery-ratio, 1);
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--blush);
+}
+.ff .plan__delivery-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ff .plan__delivery-caption {
+  color: #000;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.ff .plan__delivery-notice {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 8px 10px;
+  border: 1px dashed var(--coral);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+.ff .plan__delivery-notice small {
+  display: block;
+  margin-top: 4px;
+  color: var(--grey);
+  font-size: 11px;
+}
+
 .ff .plan__badge {
   position: absolute;
   top: -10px;
@@ -3350,6 +3455,13 @@ html:has(.label-modal[open]) {
   }
   .ff .plan__features span {
     font-size: 10px;
+  }
+  .ff .plan__deliveries {
+    grid-template-columns: repeat(var(--delivery-cols-m, 3), minmax(0, 1fr));
+  }
+  .ff .plan__delivery-caption {
+    font-size: 10px;
+    line-height: 14px;
   }
   .ff .plan__badge {
     right: 26px;

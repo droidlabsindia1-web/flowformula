@@ -242,7 +242,8 @@
         allocations: variant.selling_plan_allocations,
         plan_group: plan_group,
         frequency_label: opt.frequency_label.value,
-        auto_saving: auto_saving
+        auto_saving: auto_saving,
+        deliveries: opt.delivery_images.value
       -%}
     {%- endfor -%}
   {%- endif -%}
@@ -544,7 +545,10 @@
         <input type="hidden" name="id" value="{{ variant.id }}">
         <input type="hidden" name="selling_plan" value="{{ start_plan }}" data-ff-plan{% if start_plan == blank %} disabled{% endif %}>
 
-        <fieldset class="plans">
+        <fieldset
+          class="plans"
+          style="--delivery-cols: {{ section.settings.delivery_columns }}; --delivery-cols-m: {{ section.settings.delivery_columns_mobile }}; --delivery-ratio: {{ section.settings.delivery_ratio }};"
+        >
           <legend class="visually-hidden">{{ section.settings.legend | default: 'Choose how to buy' | escape }}</legend>
           {{ options_html }}
         </fieldset>
@@ -740,6 +744,22 @@
     { "type": "paragraph", "content": "Purchase options come from the pdp.purchase_options metafield; with none, the product's own subscription plans are listed. Subscription prices and plans come from Apps > Subscriptions; an option whose plan isn't on the product is hidden and flagged here in the editor." },
     { "type": "text", "id": "legend", "label": "Options label (screen readers)" },
     { "type": "text", "id": "once_label", "label": "One-time purchase label", "info": "Used when an option has no title." },
+    { "type": "header", "content": "Delivery images" },
+    { "type": "paragraph", "content": "Images come from each subscription option's Delivery images field (FF Delivery image entries) and change with the delivery frequency dropdown. An image with no frequencies shows for all of them." },
+    { "type": "range", "id": "delivery_columns", "label": "Images per row on desktop", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "range", "id": "delivery_columns_mobile", "label": "Images per row on mobile", "min": 1, "max": 4, "step": 1, "default": 3 },
+    {
+      "type": "select",
+      "id": "delivery_ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "1", "label": "Square" },
+        { "value": "0.8", "label": "Portrait (4:5)" },
+        { "value": "1.333", "label": "Landscape (4:3)" },
+        { "value": "auto", "label": "As uploaded" }
+      ],
+      "default": "1"
+    },
     { "type": "header", "content": "Buttons" },
     { "type": "text", "id": "atc_label", "label": "Add to basket label" },
     { "type": "text", "id": "adding_label", "label": "Adding label" },
