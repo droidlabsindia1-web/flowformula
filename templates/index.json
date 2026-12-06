@@ -15,6 +15,9 @@
       "settings": {
         "heading": "One sachet. Your daily wellness, simplified.",
         "text": "<p>Women’s health has been overlooked for far too long. Flow Formula brings the daily essentials together in one simple sachet, so feeling like yourself is easy.</p>",
+        "button_label": "Shop now",
+        "button_link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
+        "button_color": "#ffffff",
         "image": "shopify://shop_images/2.jpg",
         "zoom": true,
         "zoom_amount": 10,

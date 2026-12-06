@@ -824,8 +824,8 @@
   opacity: 0.8;
 }
 
-/* Frosted glass pill, shared by the video and call to action buttons */
-.ff :is(.about-video__btn, .about-cta__btn) {
+/* Frosted glass pill, shared by the video, call to action and hero buttons */
+.ff :is(.about-video__btn, .about-cta__btn, .about-hero__btn) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -849,25 +849,25 @@
   margin-top: 32px;
   color: var(--av2-btn-c, #fff);
 }
-.ff :is(.about-video__icon, .about-cta__arrow) {
+.ff :is(.about-video__icon, .about-cta__arrow, .about-hero__arrow) {
   flex: 0 0 auto;
   width: 20px;
   height: 20px;
   transition: transform 0.25s ease;
 }
 @media (hover: hover) {
-  .ff :is(.about-video__btn, .about-cta__btn):hover {
+  .ff :is(.about-video__btn, .about-cta__btn, .about-hero__btn):hover {
     border-color: transparent;
     background: color-mix(in srgb, #fff 22%, transparent);
   }
   .ff .about-video__btn:hover .about-video__icon {
     transform: scale(1.1);
   }
-  .ff .about-cta__btn:hover .about-cta__arrow {
+  .ff :is(.about-cta__btn:hover .about-cta__arrow, .about-hero__btn:hover .about-hero__arrow) {
     transform: translateX(3px);
   }
 }
-.ff :is(.about-video__btn, .about-cta__btn):focus-visible {
+.ff :is(.about-video__btn, .about-cta__btn, .about-hero__btn):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
@@ -974,6 +974,13 @@
 .ff .about-cta__title + .about-cta__btn {
   margin-top: 28px;
 }
+.ff .about-hero__btn {
+  margin-top: 32px;
+  color: var(--ah-btn-c, #fff);
+}
+.ff .about-hero__title + .about-hero__btn {
+  margin-top: 28px;
+}
 
 /* Word-by-word reveal: ff-about.js arms it, then adds is-revealed once the
    banner is on screen. Without JS, or with reduced motion, it never hides. */
@@ -1049,7 +1056,7 @@
   .ff .about-video__title {
     font-size: var(--av2-h-fs-m, 36px);
   }
-  .ff :is(.about-video__btn, .about-cta__btn) {
+  .ff :is(.about-video__btn, .about-cta__btn, .about-hero__btn) {
     height: 48px;
     padding: 0 14px 0 18px;
     font-size: 15px;
@@ -1090,7 +1097,7 @@
     margin-top: 20px;
     font-size: var(--ac-text-fs-m, 16px);
   }
-  .ff .about-cta__btn {
+  .ff :is(.about-cta__btn, .about-hero__btn) {
     margin-top: 24px;
   }
 }
