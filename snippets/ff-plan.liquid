@@ -19,8 +19,8 @@
   - auto_saving: {Boolean} saving was worked out from the price, so it follows
     the chosen frequency (optional)
   - deliveries: {Array} ff_delivery_image entries shown at the bottom of a
-    subscription card; each is shown for the frequencies it names, or for all
-    when it names none (optional)
+    subscription card; each shows only while its week duration is chosen in
+    the dropdown, or always when it has none (optional)
   - attributes: {String} block.shopify_attributes for the theme editor (optional)
 {%- endcomment -%}
 {%- liquid
@@ -120,10 +120,11 @@
     {%- endif -%}
     {%- if deliveries != blank and current_plan != blank -%}
       {%- liquid
-        # Each image lists the plans it belongs to as ",id,id,", or 'all'.
-        # A frequency matches a plan by its ID or by the words of the
-        # dropdown text or plan name, so "4 weeks" matches "Every 4 weeks"
-        # but not "14 weeks". Case and brackets are ignored: "4 Week(s)".
+        # Each image belongs to one week duration (4 weeks, 6 weeks...) and
+        # lists the plans that duration matches as ",id,", or 'all' when it
+        # has none. A duration matches a plan by the words of the dropdown
+        # text or plan name, so "4 weeks" matches "Every 4 Week(s)" but not
+        # "14 weeks". Case, brackets and plurals are ignored.
         assign current_key = ',' | append: current_plan | append: ','
         assign shown_count = 0
         assign unmatched = ''
@@ -135,9 +136,11 @@
             if item_image == blank
               continue
             endif
-            assign wanted_list = item.frequencies.value
+            assign duration = item.duration.value | strip
+            assign needle = duration | downcase | remove: '(' | remove: ')' | replace: ',', ' ' | replace: '.', ' ' | replace: 'weeks', 'week' | replace: 'months', 'month' | replace: 'days', 'day' | strip
+            assign padded = ' ' | append: needle | append: ' '
             assign item_plans = ','
-            if wanted_list == blank
+            if needle == blank
               assign item_plans = 'all'
             else
               for allocation in allocations
@@ -153,23 +156,16 @@
                   continue
                 endunless
                 assign plan_label = allocation.selling_plan.options.first.value | default: allocation.selling_plan.name
-                assign haystack = ' ' | append: plan_label | append: ' ~ ' | append: allocation.selling_plan.name | append: ' ' | downcase | remove: '(' | remove: ')' | replace: ',', ' ' | replace: '.', ' '
-                for wanted in wanted_list
-                  assign needle = wanted | downcase | remove: '(' | remove: ')' | replace: ',', ' ' | replace: '.', ' ' | strip
-                  if needle == blank
-                    continue
-                  endif
-                  assign padded = ' ' | append: needle | append: ' '
-                  if needle == allocation_plan or haystack contains padded
-                    assign item_plans = item_plans | append: allocation_plan | append: ','
-                    break
-                  endif
-                endfor
+                assign haystack = ' ' | append: plan_label | append: ' ~ ' | append: allocation.selling_plan.name | append: ' ' | downcase | remove: '(' | remove: ')' | replace: ',', ' ' | replace: '.', ' ' | replace: 'weeks', 'week' | replace: 'months', 'month' | replace: 'days', 'day'
+                if needle == allocation_plan or haystack contains padded
+                  assign item_plans = item_plans | append: allocation_plan | append: ','
+                endif
               endfor
             endif
             if item_plans == ','
-              assign wanted_text = wanted_list | join: ' / '
-              assign unmatched = unmatched | append: ', ' | append: wanted_text
+              unless unmatched contains duration
+                assign unmatched = unmatched | append: ', ' | append: duration
+              endunless
               continue
             endif
             assign visible = false
@@ -182,7 +178,7 @@
           -%}
           <span class="plan__delivery" data-ff-delivery="{{ item_plans }}"{% unless visible %} hidden{% endunless %}>
             <span class="plan__delivery-media">
-              {{- item_image | image_url: width: 480 | image_tag: widths: '160,240,320,480', sizes: '(max-width: 767px) 30vw, 140px', loading: 'lazy', alt: item_alt -}}
+              {{- item_image | image_url: width: 320 | image_tag: widths: '80,120,160,240,320', sizes: '(max-width: 767px) 72px, 96px', loading: 'lazy', alt: item_alt -}}
             </span>
             {%- if caption != blank -%}
               <span class="plan__delivery-caption">{{ caption | escape }}</span>
@@ -197,7 +193,7 @@
       {%- endif -%}
       {%- if unmatched != blank and request.design_mode -%}
         <span class="plan__delivery-notice">
-          Hidden: delivery images for “{{ unmatched | remove_first: ', ' | escape }}” match none of this option’s frequencies. Type the frequency as shown in the dropdown, e.g. 4 weeks.
+          Hidden: delivery images for “{{ unmatched | remove_first: ', ' | escape }}” match none of this option’s delivery durations in the dropdown.
           <small>Only shown in the theme editor.</small>
         </span>
       {%- endif -%}

@@ -2766,7 +2766,7 @@ html:has(.ff) {
    follow the chosen delivery frequency */
 .ff .plan__deliveries {
   display: grid;
-  grid-template-columns: repeat(var(--delivery-cols, 4), minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, var(--delivery-size, 96px));
   gap: 10px 8px;
   width: 100%;
   margin-top: 6px;
@@ -2796,9 +2796,9 @@ html:has(.ff) {
 }
 .ff .plan__delivery-caption {
   color: #000;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  line-height: 16px;
+  line-height: 14px;
   text-align: center;
   overflow-wrap: anywhere;
 }
@@ -3459,11 +3459,11 @@ html:has(.label-modal[open]) {
     font-size: 10px;
   }
   .ff .plan__deliveries {
-    grid-template-columns: repeat(var(--delivery-cols-m, 3), minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, var(--delivery-size-m, 72px));
   }
   .ff .plan__delivery-caption {
     font-size: 10px;
-    line-height: 14px;
+    line-height: 13px;
   }
   .ff .plan__badge {
     right: 26px;

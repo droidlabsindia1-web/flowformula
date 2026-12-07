@@ -547,7 +547,7 @@
 
         <fieldset
           class="plans"
-          style="--delivery-cols: {{ section.settings.delivery_columns }}; --delivery-cols-m: {{ section.settings.delivery_columns_mobile }}; --delivery-ratio: {{ section.settings.delivery_ratio }};"
+          style="--delivery-size: {{ section.settings.delivery_size }}px; --delivery-size-m: {{ section.settings.delivery_size_mobile }}px; --delivery-ratio: {{ section.settings.delivery_ratio }};"
         >
           <legend class="visually-hidden">{{ section.settings.legend | default: 'Choose how to buy' | escape }}</legend>
           {{ options_html }}
@@ -745,9 +745,9 @@
     { "type": "text", "id": "legend", "label": "Options label (screen readers)" },
     { "type": "text", "id": "once_label", "label": "One-time purchase label", "info": "Used when an option has no title." },
     { "type": "header", "content": "Delivery images" },
-    { "type": "paragraph", "content": "Images come from each subscription option's Delivery images field (FF Delivery image entries) and change with the delivery frequency dropdown. An image with no frequencies shows for all of them." },
-    { "type": "range", "id": "delivery_columns", "label": "Images per row on desktop", "min": 2, "max": 6, "step": 1, "default": 4 },
-    { "type": "range", "id": "delivery_columns_mobile", "label": "Images per row on mobile", "min": 1, "max": 4, "step": 1, "default": 3 },
+    { "type": "paragraph", "content": "Images come from each subscription option's Delivery images field (FF Delivery image entries). Each image shows only while its week duration is chosen in the dropdown." },
+    { "type": "range", "id": "delivery_size", "label": "Image size on desktop", "min": 48, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "delivery_size_mobile", "label": "Image size on mobile", "min": 40, "max": 120, "step": 4, "unit": "px", "default": 72 },
     {
       "type": "select",
       "id": "delivery_ratio",
