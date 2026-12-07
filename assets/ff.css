@@ -2940,6 +2940,32 @@ html:has(.ff) {
   opacity: 1;
   cursor: progress;
 }
+/* Hover: lifts onto a navy offset shadow, then presses back down on click */
+.ff .btn--atc {
+  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.ff .btn--atc:is(:disabled, [aria-busy="true"]):hover {
+  filter: none;
+}
+@media (hover: hover) {
+  .ff .btn--atc:not(:disabled, [aria-busy="true"]):hover {
+    filter: brightness(1.05);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 0 var(--navy);
+  }
+}
+.ff .btn--atc:not(:disabled, [aria-busy="true"]):active {
+  transform: translateY(0);
+  box-shadow: 0 1px 0 var(--navy);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff .btn--atc {
+    transition: filter 0.2s ease;
+  }
+  .ff .btn--atc:not(:disabled, [aria-busy="true"]):is(:hover, :active) {
+    transform: none;
+  }
+}
 
 /* Nutrient label: button below the gallery, image in a dialog */
 .ff .label-btn {
