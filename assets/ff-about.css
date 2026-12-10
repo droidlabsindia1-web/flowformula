@@ -886,14 +886,6 @@
   .ff :is(.about-cta__btn:hover .about-cta__arrow, .about-hero__btn:hover .about-hero__arrow) {
     transform: translateX(3px);
   }
-  /* Whole banner clickable: hovering anywhere on it lights up the button */
-  .ff .about-hero--link-all .about-hero__frame:hover .about-hero__btn {
-    border-color: transparent;
-    background: color-mix(in srgb, #fff 22%, transparent);
-  }
-  .ff .about-hero--link-all .about-hero__frame:hover .about-hero__arrow {
-    transform: translateX(3px);
-  }
 }
 .ff :is(.about-video__btn, .about-cta__btn, .about-hero__btn):focus-visible {
   outline: 2px solid currentColor;
