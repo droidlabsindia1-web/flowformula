@@ -177,6 +177,8 @@
 /* Whole banner clickable: the cover link sits above the image and below the
    text; the text lets clicks through, but the button and text links keep theirs */
 .ff .about-hero__cover {
+  /* Dawn hides empty links (base.css a:empty), so this must be set */
+  display: block;
   position: absolute;
   inset: 0;
   z-index: 0;
