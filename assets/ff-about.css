@@ -174,6 +174,26 @@
   text-underline-offset: 2px;
 }
 
+/* Whole banner clickable: the cover link sits above the image and below the
+   text; the text lets clicks through, but the button and text links keep theirs */
+.ff .about-hero__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+}
+.ff .about-hero__cover:focus-visible {
+  outline: 2px solid var(--ah-btn-c, #fff);
+  outline-offset: -6px;
+}
+.ff .about-hero--link-all .about-hero__content {
+  z-index: 1;
+  pointer-events: none;
+}
+.ff .about-hero--link-all :is(.about-hero__btn, .about-hero__text a) {
+  pointer-events: auto;
+}
+
 .ff .about-hero--shadow :is(.about-hero__title, .about-hero__text) {
   text-shadow: 0 1px 18px rgba(0, 0, 0, 0.28);
 }
@@ -864,6 +884,14 @@
     transform: scale(1.1);
   }
   .ff :is(.about-cta__btn:hover .about-cta__arrow, .about-hero__btn:hover .about-hero__arrow) {
+    transform: translateX(3px);
+  }
+  /* Whole banner clickable: hovering anywhere on it lights up the button */
+  .ff .about-hero--link-all .about-hero__frame:hover .about-hero__btn {
+    border-color: transparent;
+    background: color-mix(in srgb, #fff 22%, transparent);
+  }
+  .ff .about-hero--link-all .about-hero__frame:hover .about-hero__arrow {
     transform: translateX(3px);
   }
 }

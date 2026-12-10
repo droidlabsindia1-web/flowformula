@@ -78,6 +78,13 @@
       assign show_button = true
     endif
   endif
+
+  # Whole banner clickable: a link covers the image, under the text
+  assign link_all = false
+  if s.link_area == 'banner' and s.button_link != blank
+    assign link_all = true
+    assign classes = classes | append: ' about-hero--link-all'
+  endif
 -%}
 
 <section
@@ -132,6 +139,15 @@
         <div class="about-hero__overlay" aria-hidden="true"></div>
       {%- endif -%}
 
+      {%- if link_all -%}
+        {%- comment -%} With a button, the button is the link for keyboard and screen reader users {%- endcomment -%}
+        {%- if show_button -%}
+          <a class="about-hero__cover" href="{{ s.button_link }}" tabindex="-1" aria-hidden="true"></a>
+        {%- else -%}
+          <a class="about-hero__cover" href="{{ s.button_link }}" aria-label="{{ s.heading | default: shop.name | escape }}"></a>
+        {%- endif -%}
+      {%- endif -%}
+
       <div class="about-hero__content">
         {%- if s.heading != blank -%}
           <{{ heading_tag }} class="about-hero__title ff-case--{{ s.heading_case | default: 'none' }}" id="about-hero-title-{{ section.id }}">{{ s.heading | escape }}</{{ heading_tag }}>
@@ -162,6 +178,17 @@
     { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Women’s health has been overlooked for far too long. Flow Formula brings the daily essentials together in one simple sachet, so feeling like yourself is easy.</p>" },
     { "type": "text", "id": "button_label", "label": "Button label", "info": "Leave empty for no button." },
     { "type": "url", "id": "button_link", "label": "Button link", "info": "The button is hidden on the live site until a link is added." },
+    {
+      "type": "select",
+      "id": "link_area",
+      "label": "Clickable area",
+      "info": "Whole banner opens the button link from anywhere on the image, and works without a button label too.",
+      "options": [
+        { "value": "button", "label": "Button only" },
+        { "value": "banner", "label": "Whole banner" }
+      ],
+      "default": "button"
+    },
 
     { "type": "header", "content": "Image" },
     { "type": "image_picker", "id": "image", "label": "Image", "info": "Landscape, around 2600 × 1300px. Set the focal point on the image to control cropping." },
