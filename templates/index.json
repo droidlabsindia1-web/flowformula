@@ -17,7 +17,6 @@
         "text": "<p>Women’s health has been overlooked for far too long. Flow Formula brings the daily essentials together in one simple sachet, so feeling like yourself is easy.</p>",
         "button_label": "Shop now",
         "button_link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
-        "button_color": "#ffffff",
         "image": "shopify://shop_images/2.jpg",
         "zoom": true,
         "zoom_amount": 10,
@@ -54,6 +53,7 @@
         "text_width": 560,
         "heading_color": "#ffffff",
         "text_color": "#f4ece8",
+        "button_color": "#ffffff",
         "anchor_id": ""
       }
     },
@@ -159,7 +159,11 @@
         "show_on_mobile": true,
         "background": "",
         "text_color": "",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     },
     "ff_split_cta_EQeWhi": {
@@ -247,7 +251,11 @@
         "button_shadow": true,
         "full_width_button": true,
         "reveal": true,
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     },
     "ff_science_quality_kMVdfA": {
@@ -336,7 +344,11 @@
         "padding_bottom": 112,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 112,
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     },
     "benefits": {
@@ -403,7 +415,11 @@
         "lead": "Thoughtfully crafted to support your wellness, inside and out - every single day",
         "note_icon_asset": "ff-icon-drop.webp",
         "note_text": "These benefits work together, helping you feel stronger, healthier and more balanced -  from the inside out.",
-        "anchor_id": "ingredients"
+        "anchor_id": "ingredients",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     },
     "how_it_works": {
@@ -465,7 +481,11 @@
         "lead": "A simple 3-step ritual to help you stay consistent with your wellness, wherever life takes you",
         "banner_image_asset": "ff-lifestyle-banner.webp",
         "banner_alt": "Take it at home, at work, on the go or while travelling. The right nutrition, a healthier you.",
-        "anchor_id": "how-it-works"
+        "anchor_id": "how-it-works",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     },
     "ugc": {
@@ -515,7 +535,11 @@
         "lead": "Join the community that trust us",
         "autoplay": true,
         "background": "#ffb3ab",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     },
     "ff_science_results_3VjyNc": {
@@ -588,7 +612,11 @@
         "card_radius": 20,
         "card_radius_mobile": 14,
         "animate": true,
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     },
     "comparison": {
@@ -692,7 +720,11 @@
         "theirs_tag": "The old way",
         "image_height": 320,
         "image_height_mobile": 200,
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     },
     "ff_about_video_iDgDWY": {
@@ -726,7 +758,11 @@
         "background": "#fef6f2",
         "heading_color": "#ffffff",
         "button_color": "#ffffff",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     },
     "reviews": {
@@ -810,7 +846,11 @@
       "settings": {
         "heading": "Why people love us",
         "lead": "",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     },
     "faq": {
@@ -890,7 +930,11 @@
         "anchor_id": "faqs",
         "cta_text": "Don’t see your question?",
         "cta_strong": "Contact us",
-        "cta_link": "shopify://pages/contact"
+        "cta_link": "shopify://pages/contact",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     },
     "story_banner": {
@@ -921,9 +965,9 @@
         "content_y_mobile": "center",
         "content_padding": 80,
         "content_padding_mobile": 48,
-        "margin_top": 60,
+        "margin_top": 0,
         "margin_bottom": 0,
-        "margin_top_mobile": 60,
+        "margin_top_mobile": 0,
         "margin_bottom_mobile": 0,
         "font": "montserrat",
         "heading_size": 60,
@@ -948,7 +992,11 @@
         "button_lowercase": true,
         "show_arrow": true,
         "reveal": true,
-        "anchor_id": "our-story"
+        "anchor_id": "our-story",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120
       }
     }
   },
