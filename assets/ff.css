@@ -996,6 +996,28 @@ html:has(.ff) {
   width: 20px;
   height: 20px;
 }
+/* CTA sits bottom-left, inset and sized to match the play/sound buttons */
+.ff .ugc__cta {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  display: block;
+  /* leave room for the two 36px buttons on the right (10 + 36 + 8 + 36 + 8 gap) */
+  max-width: calc(100% - 118px);
+  height: 36px;
+  padding: 0 16px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 14px;
+  line-height: 36px;
+  letter-spacing: 0.26px;
+}
+.ff .ugc__cta.btn--peach {
+  line-height: 34px; /* 1px border top and bottom */
+}
+.ff .ugc__item:not([data-ugc-video]) .ugc__cta {
+  max-width: calc(100% - 20px);
+}
 .ff .ugc__item .icon-pause,
 .ff .ugc__item.is-playing .icon-play,
 .ff .ugc__item .icon-sound-on,

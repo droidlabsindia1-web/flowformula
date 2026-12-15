@@ -50,6 +50,14 @@
               widths: '400,600,900'
             -%}
           {%- endif -%}
+          {%- if block.settings.cta_label != blank -%}
+            <a
+              class="btn btn--{{ block.settings.cta_style | default: 'teal' }} ugc__cta"
+              href="{{ block.settings.cta_link | default: '#' }}"
+            >
+              {{- block.settings.cta_label | escape -}}
+            </a>
+          {%- endif -%}
         </li>
       {%- endfor -%}
     </ul>
@@ -96,7 +104,20 @@
         { "type": "paragraph", "content": "Shown when no video is selected." },
         { "type": "image_picker", "id": "image", "label": "Image", "info": "Tall portrait, around 580 × 1142px." },
         { "type": "text", "id": "image_asset", "label": "Fallback theme asset", "info": "Used until an image is uploaded." },
-        { "type": "text", "id": "alt", "label": "Alt text" }
+        { "type": "text", "id": "alt", "label": "Alt text" },
+        { "type": "header", "content": "Button" },
+        { "type": "text", "id": "cta_label", "label": "Label", "info": "Shown at the bottom left of the card. Leave empty to hide." },
+        { "type": "url", "id": "cta_link", "label": "Link" },
+        {
+          "type": "select",
+          "id": "cta_style",
+          "label": "Style",
+          "options": [
+            { "value": "teal", "label": "Teal" },
+            { "value": "peach", "label": "Peach" }
+          ],
+          "default": "teal"
+        }
       ]
     }
   ],
