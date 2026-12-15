@@ -45,7 +45,16 @@
         "newsletter_button": "Join",
         "copyright": "© [year] Flow Formula Ltd. All rights reserved. Made with love in the UK.",
         "rating_text": "",
-        "background": ""
+        "background": "",
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     }
   },
