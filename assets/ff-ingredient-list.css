@@ -3,7 +3,7 @@
    Heading and intro beside a framed accordion of ingredients.
    Layout from milamend.com/products/hormone-balance ("14 powerful,
    bioavailable ingredients"), type and colour from the ff theme
-   (Montserrat, lowercase titles, navy / coral / peach).
+   (Baloo 2, lowercase titles, navy / coral / peach).
 
    Every look setting arrives as an --il-* variable on .ingredient-list, so
    the fallbacks below are only used if a value is missing.

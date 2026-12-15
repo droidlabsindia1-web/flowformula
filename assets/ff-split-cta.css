@@ -2,7 +2,7 @@
    Flow Formula — Split CTA (sections/ff-split-cta.liquid)
    Text, a risk-free button and trust badges beside a rounded image.
    Layout from physicianschoice.com/products/womens-probiotics ("fiber-cups"),
-   type and colour from the ff theme (Montserrat, lowercase titles, pink).
+   type and colour from the ff theme (Baloo 2, lowercase titles, pink).
 
    Every look setting arrives as a --sc-* variable on .split-cta, so the
    fallbacks below are only used if a value is missing.

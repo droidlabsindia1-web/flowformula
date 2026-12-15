@@ -2,7 +2,7 @@
    Flow Formula — Story banner (sections/ff-story-banner.liquid)
    Full-bleed photo or video with a tint, a heading, text and a glass button.
    Layout from milamend.com ("Our story"), type and colour from the ff theme
-   (Montserrat, lowercase titles, navy).
+   (Baloo 2, lowercase titles, navy).
 
    Every look setting arrives as an --sb-* variable on .story-banner, so the
    fallbacks below are only used if a value is missing.

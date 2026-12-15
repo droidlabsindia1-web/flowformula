@@ -75,9 +75,9 @@
   --cross: #d4a8a0;
   --white-55: rgba(255, 255, 255, 0.55);
 
-  --font-sans: "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* Brand type: Title = The Seasons Regular, Subtitle = Montserrat SemiBold
-     caps, Body = Montserrat Medium. The Seasons is loaded by the @font-face
+  --font-sans: "Baloo 2", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* Brand type: Title = The Seasons Regular, Subtitle = Baloo 2 SemiBold
+     caps, Body = Baloo 2 Medium. The Seasons is loaded by the @font-face
      rules above (Light 300 / Regular 400 / Bold 700, each with italic). */
   --font-title: "The Seasons", "the-seasons", "Fraunces", Georgia, serif;
   --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
