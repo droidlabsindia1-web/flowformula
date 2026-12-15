@@ -1,3 +1,4 @@
+{%- render 'section-spacing', section: section -%}
 {%- render 'dizzy-assets' -%}
 
 {%- liquid
@@ -340,7 +341,18 @@
     { "type": "header", "content": "Mobile shop bar" },
     { "type": "checkbox", "id": "show_mobile_bar", "label": "Show sticky bar on mobile", "default": true },
     { "type": "text", "id": "mobile_bar_label", "label": "Label", "default": "DIZZY" },
-    { "type": "text", "id": "mobile_bar_cta", "label": "Call to action", "default": "Choose & add ↑" }
+    { "type": "text", "id": "mobile_bar_cta", "label": "Call to action", "default": "Choose & add ↑" },
+    {"type": "header", "content": "Section spacing"},
+    {"type": "paragraph", "content": "Margin is space outside the section. Padding is space inside it."},
+    {"type": "range", "id": "ss_margin_top", "label": "Margin top on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0},
+    {"type": "range", "id": "ss_margin_bottom", "label": "Margin bottom on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0},
+    {"type": "range", "id": "ss_margin_top_mobile", "label": "Margin top on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 0},
+    {"type": "range", "id": "ss_margin_bottom_mobile", "label": "Margin bottom on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 0},
+    {"type": "checkbox", "id": "ss_padding_custom", "label": "Custom padding", "info": "Replaces the section's own top and bottom padding.", "default": false},
+    {"type": "range", "id": "ss_padding_top", "label": "Padding top on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 64, "visible_if": "{{ section.settings.ss_padding_custom }}"},
+    {"type": "range", "id": "ss_padding_bottom", "label": "Padding bottom on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 64, "visible_if": "{{ section.settings.ss_padding_custom }}"},
+    {"type": "range", "id": "ss_padding_top_mobile", "label": "Padding top on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 40, "visible_if": "{{ section.settings.ss_padding_custom }}"},
+    {"type": "range", "id": "ss_padding_bottom_mobile", "label": "Padding bottom on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 40, "visible_if": "{{ section.settings.ss_padding_custom }}"}
   ],
   "blocks": [
     {

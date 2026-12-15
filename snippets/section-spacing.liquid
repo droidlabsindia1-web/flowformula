@@ -1,0 +1,59 @@
+{%- comment -%}
+  Section spacing: margin and padding, set separately for desktop and mobile.
+
+  Render once at the top of a section:
+    {%- render 'section-spacing', section: section -%}
+
+  Reads these section settings (added to every section's schema):
+  - ss_margin_top, ss_margin_bottom, ss_margin_top_mobile, ss_margin_bottom_mobile
+    Space outside the section. Applied to the section wrapper, so the page
+    background shows through it.
+  - ss_padding_custom: when on, the padding values below replace the section's
+    own top and bottom padding.
+  - ss_padding_top, ss_padding_bottom, ss_padding_top_mobile, ss_padding_bottom_mobile
+    Space inside the section. Applied to the section's root element, so the
+    section's background fills it.
+
+  Outputs nothing while every margin is 0 and custom padding is off.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign mt = s.ss_margin_top | default: 0
+  assign mb = s.ss_margin_bottom | default: 0
+  assign mt_m = s.ss_margin_top_mobile | default: 0
+  assign mb_m = s.ss_margin_bottom_mobile | default: 0
+  assign has_margin = false
+  if mt != 0 or mb != 0 or mt_m != 0 or mb_m != 0
+    assign has_margin = true
+  endif
+
+  assign wrapper = '#shopify-section-' | append: section.id
+  # The section's first real element: skips <style>, <script> and similar tags.
+  assign assets = 'style, script, link, noscript, template, meta'
+  assign root = wrapper | append: ' > :not(' | append: assets | append: '):not(:not(' | append: assets | append: ') ~ *)'
+  # Dawn sections keep their padding on an inner element; zero it so ours wins.
+  assign dawn_inner = root | append: ' .section-' | append: section.id | append: '-padding'
+-%}
+{%- if has_margin or s.ss_padding_custom -%}
+  <style>
+    {%- if has_margin %}
+      {{ wrapper }} { margin-top: {{ mt }}px; margin-bottom: {{ mb }}px; }
+      @media screen and (max-width: 767px) {
+        {{ wrapper }} { margin-top: {{ mt_m }}px; margin-bottom: {{ mb_m }}px; }
+      }
+    {%- endif %}
+    {%- if s.ss_padding_custom %}
+      {{ root }} {
+        padding-top: {{ s.ss_padding_top }}px !important;
+        padding-bottom: {{ s.ss_padding_bottom }}px !important;
+      }
+      {{ dawn_inner }} { padding-top: 0 !important; padding-bottom: 0 !important; }
+      @media screen and (max-width: 767px) {
+        {{ root }} {
+          padding-top: {{ s.ss_padding_top_mobile }}px !important;
+          padding-bottom: {{ s.ss_padding_bottom_mobile }}px !important;
+        }
+      }
+    {%- endif %}
+  </style>
+{%- endif -%}
