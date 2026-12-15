@@ -1008,6 +1008,7 @@ html:has(.ff) {
   max-width: calc(100% - 118px);
   height: 36px;
   padding: 0 16px;
+  border-radius: 999px;
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 14px;
