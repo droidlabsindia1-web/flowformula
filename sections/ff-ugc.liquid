@@ -7,7 +7,11 @@
   class="ugc"
   {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
   aria-labelledby="ugc-title-{{ section.id }}"
-  {% if bg != blank and bg.alpha != 0.0 %}style="--ff-bg: {{ bg }};"{% endif %}
+  style="
+    {%- if bg != blank and bg.alpha != 0.0 %}--ff-bg: {{ bg }};{% endif -%}
+    {%- if section.settings.heading_color != blank and section.settings.heading_color.alpha != 0.0 %}--ff-heading: {{ section.settings.heading_color }};{% endif -%}
+    {%- if section.settings.text_color != blank and section.settings.text_color.alpha != 0.0 %}--ff-body: {{ section.settings.text_color }};{% endif -%}
+  "
   data-carousel
   data-dot-label="Show video [index] of [count]"
   data-ugc
@@ -87,6 +91,8 @@
     { "type": "checkbox", "id": "autoplay", "label": "Autoplay videos", "info": "Videos play muted while on screen. Visitors who prefer reduced motion get a play button instead." },
     { "type": "header", "content": "Section" },
     { "type": "color", "id": "background", "label": "Background", "info": "Leave empty to use the brand coral." },
+    { "type": "color", "id": "heading_color", "label": "Heading", "info": "Leave empty for white." },
+    { "type": "color", "id": "text_color", "label": "Text", "info": "Leave empty for white." },
     { "type": "text", "id": "anchor_id", "label": "Anchor ID" },
     { "type": "header", "content": "Fade from the section above" },
     { "type": "checkbox", "id": "fade_top", "label": "Fade in from the section above", "info": "Blends the top of this section into the colour of the section above, e.g. a pink section fading into this one.", "default": false },

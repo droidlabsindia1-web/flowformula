@@ -3,6 +3,7 @@
 
 <section
   class="benefits"
+  style="{%- if section.settings.heading_color != blank and section.settings.heading_color.alpha != 0.0 %}--ff-heading: {{ section.settings.heading_color }};{% endif -%}{%- if section.settings.accent_color != blank and section.settings.accent_color.alpha != 0.0 %}--ff-accent: {{ section.settings.accent_color }};{% endif -%}{%- if section.settings.text_color != blank and section.settings.text_color.alpha != 0.0 %}--ff-body: {{ section.settings.text_color }};{% endif -%}"
   {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
   aria-labelledby="benefits-title-{{ section.id }}"
 >
@@ -109,6 +110,10 @@
     { "type": "image_picker", "id": "note_icon", "label": "Icon" },
     { "type": "text", "id": "note_icon_asset", "label": "Icon fallback theme asset", "info": "Used until an icon is uploaded." },
     { "type": "textarea", "id": "note_text", "label": "Text", "info": "Leave empty to hide the note." },
+    { "type": "header", "content": "Text colours" },
+    { "type": "color", "id": "heading_color", "label": "Headings", "info": "Section heading, card titles and closing note. Leave empty for navy." },
+    { "type": "color", "id": "accent_color", "label": "Highlight", "info": "Highlighted heading and card taglines. Leave empty for coral." },
+    { "type": "color", "id": "text_color", "label": "Text", "info": "Intro and card points. Leave empty for dark grey." },
     { "type": "header", "content": "Section" },
     { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #ingredients." },
     { "type": "header", "content": "Fade from the section above" },

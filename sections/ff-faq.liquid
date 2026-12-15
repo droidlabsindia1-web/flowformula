@@ -16,6 +16,7 @@
 {%- endcomment -%}
 <section
   class="faq"
+  style="{%- if section.settings.heading_color != blank and section.settings.heading_color.alpha != 0.0 %}--ff-heading: {{ section.settings.heading_color }};{% endif -%}{%- if section.settings.text_color != blank and section.settings.text_color.alpha != 0.0 %}--ff-body: {{ section.settings.text_color }};{% endif -%}{%- if section.settings.question_color != blank and section.settings.question_color.alpha != 0.0 %}--ff-question: {{ section.settings.question_color }};{% endif -%}{%- if section.settings.answer_color != blank and section.settings.answer_color.alpha != 0.0 %}--ff-answer: {{ section.settings.answer_color }};{% endif -%}{%- if section.settings.icon_color != blank and section.settings.icon_color.alpha != 0.0 %}--ff-accent: {{ section.settings.icon_color }};{% endif -%}"
   {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
   aria-labelledby="faq-title-{{ section.id }}"
 >
@@ -76,6 +77,12 @@
     { "type": "textarea", "id": "lead", "label": "Subtitle", "info": "Shows under the heading. Leave empty to hide." },
     { "type": "number", "id": "mobile_limit", "label": "Questions shown on mobile", "info": "Leave empty to show all." },
     { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #faqs." },
+    { "type": "header", "content": "Text colours" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "info": "Leave empty for coral." },
+    { "type": "color", "id": "text_color", "label": "Subtitle", "info": "Leave empty for navy." },
+    { "type": "color", "id": "question_color", "label": "Questions", "info": "Leave empty for navy." },
+    { "type": "color", "id": "answer_color", "label": "Answers", "info": "Leave empty for dark grey." },
+    { "type": "color", "id": "icon_color", "label": "Plus icon", "info": "Leave empty for coral." },
     { "type": "header", "content": "Contact button" },
     { "type": "text", "id": "cta_text", "label": "Button text", "default": "Don’t see your question?" },
     { "type": "text", "id": "cta_strong", "label": "Button bold text", "default": "Contact us" },

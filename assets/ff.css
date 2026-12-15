@@ -694,13 +694,13 @@ html:has(.ff) {
   padding: 0 10px;
   font-size: 50px;
   line-height: 40px;
-  color: var(--navy);
+  color: var(--ff-heading, var(--navy));
 }
 
 .ff .ritual__lead {
   margin-top: 40px;
   padding: 0 18px;
-  color: var(--text);
+  color: var(--ff-body, var(--text));
   font-size: 24px;
   font-weight: 600;
   text-transform: uppercase;
@@ -739,7 +739,7 @@ html:has(.ff) {
 }
 
 .ff .step__title {
-  color: var(--navy);
+  color: var(--ff-heading, var(--navy));
   font-size: 34px;
   font-weight: 600;
   line-height: 32px;
@@ -748,7 +748,7 @@ html:has(.ff) {
 
 .ff .step__text {
   margin-top: 10px;
-  color: var(--text);
+  color: var(--ff-body, var(--text));
   font-size: 18px;
   font-weight: 500;
   line-height: 22.2px;
@@ -768,18 +768,18 @@ html:has(.ff) {
 
 .ff .benefits__title {
   padding: 0 10px;
-  color: var(--navy);
+  color: var(--ff-heading, var(--navy));
   font-size: 50px;
   line-height: 60px;
 }
 .ff .benefits__title span {
-  color: var(--coral);
+  color: var(--ff-accent, var(--coral));
 }
 
 .ff .benefits__lead {
   margin-top: 20px;
   padding: 0 18px;
-  color: var(--text);
+  color: var(--ff-body, var(--text));
   font-size: 20px;
   font-weight: 600;
   text-transform: uppercase;
@@ -824,7 +824,7 @@ html:has(.ff) {
 }
 
 .ff .benefit__title {
-  color: var(--navy);
+  color: var(--ff-heading, var(--navy));
   font-family: var(--font-title);
   font-size: 24px;
   font-weight: 400;
@@ -833,7 +833,7 @@ html:has(.ff) {
 }
 
 .ff .benefit__tag {
-  color: var(--coral);
+  color: var(--ff-accent, var(--coral));
   font-size: 12px;
   font-weight: 600;
   line-height: 22.2px;
@@ -842,7 +842,7 @@ html:has(.ff) {
 .ff .benefit__list li {
   position: relative;
   padding-left: 22px;
-  color: var(--text);
+  color: var(--ff-body, var(--text));
   font-size: 12px;
   font-weight: 500;
   line-height: 17.2px;
@@ -890,7 +890,7 @@ html:has(.ff) {
 }
 .ff .benefits__note p {
   padding: 10px 0;
-  color: var(--navy);
+  color: var(--ff-heading, var(--navy));
   font-family: var(--font-title);
   font-size: 22px;
   font-weight: 400;
@@ -910,6 +910,7 @@ html:has(.ff) {
 }
 
 .ff .ugc__title {
+  color: var(--ff-heading, #fff);
   font-size: 50px;
   line-height: 40px;
   word-spacing: 0.1em;
@@ -919,6 +920,7 @@ html:has(.ff) {
 }
 
 .ff .ugc__lead {
+  color: var(--ff-body, #fff);
   margin-top: 10px;
   padding: 11px 18px;
   font-size: 20px;
@@ -1057,7 +1059,7 @@ html:has(.ff) {
 
 .ff .reviews__title {
   padding: 10px;
-  color: var(--coral);
+  color: var(--ff-heading, var(--coral));
   font-size: 50px;
   line-height: 60px;
   text-align: center;
@@ -1065,7 +1067,7 @@ html:has(.ff) {
 
 .ff .reviews__lead {
   padding: 0 18px;
-  color: var(--text);
+  color: var(--ff-body, var(--text));
   font-size: 20px;
   font-weight: 600;
   text-transform: uppercase;
@@ -1134,7 +1136,7 @@ html:has(.ff) {
   gap: 10px;
 }
 .ff .review__rating strong {
-  color: #171717;
+  color: var(--ff-card, #171717);
   font-size: 17px;
   font-weight: 700;
   line-height: 23px;
@@ -1158,7 +1160,7 @@ html:has(.ff) {
 .ff .review__product {
   max-width: 263px;
   margin-top: -4px;
-  color: #000;
+  color: var(--ff-card, #000);
   font-size: 12px;
   font-weight: 600;
   line-height: 14.6px;
@@ -1168,7 +1170,7 @@ html:has(.ff) {
   flex: 1 0 auto;
   min-height: 100px;
   margin-top: -4px;
-  color: #000;
+  color: var(--ff-card, #000);
   font-size: 12px;
   font-weight: 500;
   line-height: 20.3px;
@@ -1181,13 +1183,13 @@ html:has(.ff) {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--navy-ink);
+  color: var(--ff-card, var(--navy-ink));
   font-size: 12px;
   font-weight: 600;
   line-height: 35px;
 }
 .ff .review__author svg {
-  color: var(--navy-ink);
+  color: var(--ff-card, var(--navy-ink));
 }
 
 .ff .carousel-controls {
@@ -1291,7 +1293,7 @@ html:has(.ff) {
 }
 
 .ff .faq__title {
-  color: var(--coral);
+  color: var(--ff-heading, var(--coral));
   font-size: 50px;
   line-height: 60px;
   text-transform: none;
@@ -1299,7 +1301,7 @@ html:has(.ff) {
 
 .ff .faq__lead {
   margin-top: 12px;
-  color: var(--navy);
+  color: var(--ff-body, var(--navy));
   font-size: 16px;
   font-weight: 600;
   text-transform: uppercase;
@@ -1342,7 +1344,7 @@ html:has(.ff) {
   width: 100%;
   padding: 18px 0;
   background: none;
-  color: var(--navy);
+  color: var(--ff-question, var(--navy));
   font-family: var(--font-sans);
   font-size: 18px;
   font-weight: 600;
@@ -1359,7 +1361,7 @@ html:has(.ff) {
 }
 .ff .faq__icon {
   flex: 0 0 20px;
-  color: var(--coral);
+  color: var(--ff-accent, var(--coral));
   transition: transform 0.25s ease;
 }
 .ff .faq__item.is-open .faq__icon {
@@ -1379,7 +1381,7 @@ html:has(.ff) {
 }
 .ff .faq__a > div > * {
   padding: 0 36px 18px 0;
-  color: var(--text);
+  color: var(--ff-answer, var(--text));
   font-size: 16px;
   line-height: 1.6;
 }

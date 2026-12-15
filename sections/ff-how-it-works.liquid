@@ -8,6 +8,7 @@
 
 <section
   class="ritual"
+  style="{%- if section.settings.heading_color != blank and section.settings.heading_color.alpha != 0.0 %}--ff-heading: {{ section.settings.heading_color }};{% endif -%}{%- if section.settings.text_color != blank and section.settings.text_color.alpha != 0.0 %}--ff-body: {{ section.settings.text_color }};{% endif -%}"
   {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
   aria-labelledby="ritual-title-{{ section.id }}"
 >
@@ -77,6 +78,9 @@
     { "type": "image_picker", "id": "banner_image", "label": "Image" },
     { "type": "text", "id": "banner_image_asset", "label": "Fallback theme asset", "info": "Used until an image is uploaded." },
     { "type": "text", "id": "banner_alt", "label": "Alt text", "info": "Describe any text that appears in the image." },
+    { "type": "header", "content": "Text colours" },
+    { "type": "color", "id": "heading_color", "label": "Headings", "info": "Section heading and step titles. Leave empty for navy." },
+    { "type": "color", "id": "text_color", "label": "Text", "info": "Intro and step text. Leave empty for dark grey." },
     { "type": "header", "content": "Section" },
     { "type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #how-it-works." },
     { "type": "header", "content": "Fade from the section above" },
