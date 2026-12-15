@@ -1,8 +1,10 @@
+{%- render 'section-spacing', section: section -%}
 {%- render 'ff-section-fade', section: section -%}
 {%- render 'ff-assets' -%}
 
 <section
   class="reviews"
+  style="{%- if section.settings.heading_color != blank and section.settings.heading_color.alpha != 0.0 %}--ff-heading: {{ section.settings.heading_color }};{% endif -%}{%- if section.settings.text_color != blank and section.settings.text_color.alpha != 0.0 %}--ff-body: {{ section.settings.text_color }};{% endif -%}{%- if section.settings.card_text_color != blank and section.settings.card_text_color.alpha != 0.0 %}--ff-card: {{ section.settings.card_text_color }};{% endif -%}"
   {% if section.settings.anchor_id != blank %}id="{{ section.settings.anchor_id | handleize }}"{% endif %}
   aria-labelledby="reviews-title-{{ section.id }}"
   data-carousel
@@ -76,12 +78,27 @@
   "settings": [
     { "type": "text", "id": "heading", "label": "Heading" },
     { "type": "textarea", "id": "lead", "label": "Subtitle", "info": "Shows under the heading. Leave empty to hide." },
+    { "type": "header", "content": "Text colours" },
+    { "type": "color", "id": "heading_color", "label": "Heading", "info": "Leave empty for coral." },
+    { "type": "color", "id": "text_color", "label": "Subtitle", "info": "Leave empty for dark grey." },
+    { "type": "color", "id": "card_text_color", "label": "Review text", "info": "Product, review, rating and name. Leave empty for the default black and navy." },
     { "type": "text", "id": "anchor_id", "label": "Anchor ID" },
     { "type": "header", "content": "Fade from the section above" },
     { "type": "checkbox", "id": "fade_top", "label": "Fade in from the section above", "info": "Blends the top of this section into the colour of the section above, e.g. a pink section fading into this one.", "default": false },
     { "type": "color", "id": "fade_top_color", "label": "Colour of the section above", "info": "Match this to the background of the section above.", "default": "#FFB3AB" },
     { "type": "range", "id": "fade_top_height", "label": "Fade length on desktop", "min": 40, "max": 400, "step": 10, "unit": "px", "default": 160 },
-    { "type": "range", "id": "fade_top_height_mobile", "label": "Fade length on mobile", "min": 20, "max": 300, "step": 10, "unit": "px", "default": 120 }
+    { "type": "range", "id": "fade_top_height_mobile", "label": "Fade length on mobile", "min": 20, "max": 300, "step": 10, "unit": "px", "default": 120 },
+    {"type": "header", "content": "Section spacing"},
+    {"type": "paragraph", "content": "Margin is space outside the section. Padding is space inside it."},
+    {"type": "range", "id": "ss_margin_top", "label": "Margin top on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0},
+    {"type": "range", "id": "ss_margin_bottom", "label": "Margin bottom on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0},
+    {"type": "range", "id": "ss_margin_top_mobile", "label": "Margin top on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 0},
+    {"type": "range", "id": "ss_margin_bottom_mobile", "label": "Margin bottom on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 0},
+    {"type": "checkbox", "id": "ss_padding_custom", "label": "Custom padding", "info": "Replaces the section's own top and bottom padding.", "default": false},
+    {"type": "range", "id": "ss_padding_top", "label": "Padding top on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 64, "visible_if": "{{ section.settings.ss_padding_custom }}"},
+    {"type": "range", "id": "ss_padding_bottom", "label": "Padding bottom on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 64, "visible_if": "{{ section.settings.ss_padding_custom }}"},
+    {"type": "range", "id": "ss_padding_top_mobile", "label": "Padding top on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 40, "visible_if": "{{ section.settings.ss_padding_custom }}"},
+    {"type": "range", "id": "ss_padding_bottom_mobile", "label": "Padding bottom on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 40, "visible_if": "{{ section.settings.ss_padding_custom }}"}
   ],
   "blocks": [
     {
