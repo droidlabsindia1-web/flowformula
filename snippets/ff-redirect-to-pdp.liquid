@@ -1,0 +1,27 @@
+{%- comment -%}
+  Single-product store: sends search, collection, cart and /products pages to the PDP.
+  These are live Shopify routes, so admin URL redirects (which only apply to 404s) can't do it.
+  Skipped in the theme editor so the templates stay editable, and when the product is unavailable.
+{%- endcomment -%}
+{%- liquid
+  assign pdp = all_products['flow-formula-daily-womens-wellness-supplement']
+  assign should_redirect = false
+
+  case request.page_type
+    when 'search', 'collection', 'list-collections', 'cart'
+      assign should_redirect = true
+  endcase
+
+  assign path_end = request.path | split: '/' | last
+  if request.page_type == '404' and path_end == 'products'
+    assign should_redirect = true
+  endif
+
+  if request.design_mode or pdp.url == blank
+    assign should_redirect = false
+  endif
+-%}
+{%- if should_redirect -%}
+  <script>window.location.replace({{ pdp.url | json }});</script>
+  <noscript><meta http-equiv="refresh" content="0;url={{ pdp.url | escape }}"></noscript>
+{%- endif -%}
