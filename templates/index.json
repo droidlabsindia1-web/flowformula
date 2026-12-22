@@ -55,7 +55,16 @@
         "heading_color": "#ffffff",
         "text_color": "#f4ece8",
         "button_color": "#ffffff",
-        "anchor_id": ""
+        "anchor_id": "",
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "hero": {
@@ -115,7 +124,16 @@
         "image_asset": "ff-hero.webp",
         "image_alt": "A Flow Formula sachet being poured into a glass of water",
         "background": "",
-        "anchor_id": "shop"
+        "anchor_id": "shop",
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "trust_bar": {
@@ -164,7 +182,16 @@
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "ff_split_cta_EQeWhi": {
@@ -199,12 +226,12 @@
       ],
       "name": "FF split CTA",
       "settings": {
-        "heading": "Your Body Knows When Something's Off. This Helps Fix It.",
+        "heading": "Your Body Knows When Smething's Off. This Helps Fix It.",
         "text": "<p>Disclaimer: Most probiotics aren't built for vaginal health — they're gut formulas with a different label. With 50 billion CFUs from 6 diverse strains, this everyday probiotic was made to support wellness and a healthy gut microbiome. Each capsule contains a blend of probiotics, prebiotics, and cranberry.</p>",
         "button_label": "Try It Risk-Free - 60 Days to Decide",
         "button_link": "",
         "image": "shopify://shop_images/gallery-7.png",
-        "image_mobile": "shopify://shop_images/gallery-1.png",
+        "image_mobile": "shopify://shop_images/gallery-7.png",
         "image_alt": "",
         "image_ratio": "16 / 12.3",
         "image_position": "right",
@@ -256,7 +283,16 @@
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "ff_science_quality_kMVdfA": {
@@ -349,7 +385,16 @@
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "benefits": {
@@ -416,11 +461,23 @@
         "lead": "Thoughtfully crafted to support your wellness, inside and out - every single day",
         "note_icon_asset": "ff-icon-drop.webp",
         "note_text": "These benefits work together, helping you feel stronger, healthier and more balanced -  from the inside out.",
+        "heading_color": "",
+        "accent_color": "",
+        "text_color": "",
         "anchor_id": "ingredients",
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 60,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 40,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "how_it_works": {
@@ -482,11 +539,22 @@
         "lead": "A simple 3-step ritual to help you stay consistent with your wellness, wherever life takes you",
         "banner_image_asset": "ff-lifestyle-banner.webp",
         "banner_alt": "Take it at home, at work, on the go or while travelling. The right nutrition, a healthier you.",
+        "heading_color": "",
+        "text_color": "",
         "anchor_id": "how-it-works",
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "ugc": {
@@ -497,7 +565,10 @@
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post"
+            "alt": "Customer post",
+            "cta_label": "Shop now",
+            "cta_link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
+            "cta_style": "teal"
           }
         },
         "post_2": {
@@ -505,7 +576,10 @@
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post"
+            "alt": "Customer post",
+            "cta_label": "",
+            "cta_link": "",
+            "cta_style": "teal"
           }
         },
         "post_3": {
@@ -513,7 +587,10 @@
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-2.webp",
-            "alt": "Customer post"
+            "alt": "Customer post",
+            "cta_label": "",
+            "cta_link": "",
+            "cta_style": "teal"
           }
         },
         "post_4": {
@@ -521,7 +598,10 @@
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post"
+            "alt": "Customer post",
+            "cta_label": "",
+            "cta_link": "",
+            "cta_style": "teal"
           }
         }
       },
@@ -536,11 +616,22 @@
         "lead": "Join the community that trust us",
         "autoplay": true,
         "background": "#ffb3ab",
+        "heading_color": "",
+        "text_color": "",
         "anchor_id": "",
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 60,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 40,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "ff_science_results_3VjyNc": {
@@ -617,7 +708,16 @@
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "comparison": {
@@ -725,7 +825,16 @@
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "ff_about_video_iDgDWY": {
@@ -763,7 +872,16 @@
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "reviews": {
@@ -847,11 +965,23 @@
       "settings": {
         "heading": "Why people love us",
         "lead": "",
+        "heading_color": "",
+        "text_color": "",
+        "card_text_color": "",
         "anchor_id": "",
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 60,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 62,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "faq": {
@@ -929,13 +1059,27 @@
         "lead": "",
         "mobile_limit": 6,
         "anchor_id": "faqs",
+        "heading_color": "",
+        "text_color": "",
+        "question_color": "",
+        "answer_color": "",
+        "icon_color": "",
         "cta_text": "Don’t see your question?",
         "cta_strong": "Contact us",
         "cta_link": "shopify://pages/contact",
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 60,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 40,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "story_banner": {
@@ -997,7 +1141,16 @@
         "fade_top": false,
         "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
-        "fade_top_height_mobile": 120
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     }
   },

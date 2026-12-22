@@ -94,6 +94,9 @@
         "pill_icon_gap": 16,
         "legend": "Choose how to buy",
         "once_label": "One-time purchase",
+        "delivery_size": 96,
+        "delivery_size_mobile": 72,
+        "delivery_ratio": "1",
         "atc_label": "Add to basket",
         "adding_label": "Adding…",
         "sold_out_label": "Sold out",
@@ -101,7 +104,16 @@
         "show_dynamic_checkout": false,
         "show_sticky_atc": true,
         "label_button": "View Nutrient Label",
-        "anchor_id": "shop"
+        "anchor_id": "shop",
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "usp_strip": {
@@ -169,7 +181,20 @@
       "settings": {
         "label": "Product highlights",
         "background": "",
-        "text_color": ""
+        "text_color": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "ingredients": {
@@ -538,7 +563,20 @@
         "heading": "what's in one sachet",
         "lead": "",
         "anchor_id": "ingredients",
-        "speed": 40
+        "speed": 40,
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 40,
+        "ss_margin_bottom": 40,
+        "ss_margin_top_mobile": 40,
+        "ss_margin_bottom_mobile": 40,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "ingredient_list": {
@@ -729,7 +767,20 @@
         "panel_background": "",
         "glow_color": "#ffb1a4",
         "reveal": true,
-        "anchor_id": "ingredient-list"
+        "anchor_id": "ingredient-list",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "how_it_works": {
@@ -791,7 +842,22 @@
         "lead": "A simple 3-step ritual to help you stay consistent with your wellness, wherever life takes you",
         "banner_image_asset": "ff-lifestyle-banner.webp",
         "banner_alt": "Take it at home, at work, on the go or while travelling. The right nutrition, a healthier you.",
-        "anchor_id": "how-it-works"
+        "heading_color": "",
+        "text_color": "",
+        "anchor_id": "how-it-works",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "daily_timeline": {
@@ -907,7 +973,20 @@
         "line_color": "",
         "icon_background": "",
         "icon_color": "#ffffff",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "comparison": {
@@ -1012,7 +1091,20 @@
         "theirs_tag": "The old way",
         "image_height": 320,
         "image_height_mobile": 200,
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 40,
+        "ss_margin_bottom": 40,
+        "ss_margin_top_mobile": 40,
+        "ss_margin_bottom_mobile": 40,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "split_cta": {
@@ -1098,7 +1190,20 @@
         "button_shadow": true,
         "full_width_button": true,
         "reveal": true,
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "reviews": {
@@ -1182,7 +1287,23 @@
       "settings": {
         "heading": "Why people love us",
         "lead": "",
-        "anchor_id": ""
+        "heading_color": "",
+        "text_color": "",
+        "card_text_color": "",
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 60,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 62,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "ugc": {
@@ -1193,7 +1314,10 @@
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post"
+            "alt": "Customer post",
+            "cta_label": "",
+            "cta_link": "",
+            "cta_style": "teal"
           }
         },
         "post_2": {
@@ -1201,7 +1325,10 @@
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post"
+            "alt": "Customer post",
+            "cta_label": "",
+            "cta_link": "",
+            "cta_style": "teal"
           }
         },
         "post_3": {
@@ -1209,7 +1336,10 @@
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-2.webp",
-            "alt": "Customer post"
+            "alt": "Customer post",
+            "cta_label": "",
+            "cta_link": "",
+            "cta_style": "teal"
           }
         },
         "post_4": {
@@ -1217,7 +1347,10 @@
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post"
+            "alt": "Customer post",
+            "cta_label": "",
+            "cta_link": "",
+            "cta_style": "teal"
           }
         }
       },
@@ -1232,7 +1365,22 @@
         "lead": "Join the community that trust us",
         "autoplay": true,
         "background": "#ffb3ab",
-        "anchor_id": ""
+        "heading_color": "",
+        "text_color": "",
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 60,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 40,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "faq": {
@@ -1310,9 +1458,27 @@
         "lead": "",
         "mobile_limit": 6,
         "anchor_id": "faqs",
+        "heading_color": "",
+        "text_color": "",
+        "question_color": "",
+        "answer_color": "",
+        "icon_color": "",
         "cta_text": "Don’t see your question?",
         "cta_strong": "Contact us",
-        "cta_link": "shopify://pages/contact"
+        "cta_link": "shopify://pages/contact",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 60,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 40,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     }
   },
