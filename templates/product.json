@@ -868,35 +868,11 @@
     "how_it_works": {
       "type": "ff-how-it-works",
       "blocks": {
-        "photo_tear": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/FF_How_to_Drink__0002_Measure.jpg",
-            "image_asset": "ff-step-1.webp",
-            "alt": "Hands tearing open a Flow Formula sachet"
-          }
-        },
-        "photo_pour": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/FF_How_to_Drink__0001_Mix.jpg",
-            "image_asset": "ff-step-2.webp",
-            "alt": "Pink powder being poured into a glass of water"
-          }
-        },
-        "photo_flow": {
-          "type": "photo",
-          "settings": {
-            "image": "shopify://shop_images/FF_How_to_Drink__0000_Flow.jpg",
-            "image_asset": "ff-step-3.webp",
-            "alt": "A glass of the finished pink drink"
-          }
-        },
         "step_tear": {
           "type": "step",
           "settings": {
             "title": "Tear",
-            "text": "Grab a glass with 300ml of water and open the Schet"
+            "text": "Grab a glass with 300ml of water and open the Sachet"
           }
         },
         "step_pour": {
@@ -915,16 +891,13 @@
         }
       },
       "block_order": [
-        "photo_tear",
-        "photo_pour",
-        "photo_flow",
         "step_tear",
         "step_pour",
         "step_flow"
       ],
       "settings": {
-        "heading": "Read. Mix. Repeat.",
-        "lead": "A simple 3-step ritual to help you stay consistent with your wellness, wherever life takes you",
+        "heading": "Tear. Mix. Repeat.",
+        "lead": "A simple ritual to help you stay consistent with your wellness, wherever life takes you",
         "banner_image_asset": "ff-lifestyle-banner.webp",
         "banner_alt": "Take it at home, at work, on the go or while travelling. The right nutrition, a healthier you.",
         "heading_color": "",
