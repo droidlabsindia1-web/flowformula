@@ -1084,11 +1084,11 @@
         "theirs_6"
       ],
       "settings": {
-        "ours_image": "shopify://shop_images/FLOW_FORMULA_-_PHOTOSHOOT_10TH_DEC_20265899_copy.jpg",
+        "ours_image": "shopify://shop_images/FF_PDP_Page_Comparison__0001_Us.jpg",
         "ours_image_asset": "ff-sachet.webp",
         "ours_name": "Flow\nFormula",
         "ours_tag": "The old way",
-        "theirs_image": "shopify://shop_images/FLOW_FORMULA_-_PHOTOSHOOT_10TH_DEC_20265899_copy.jpg",
+        "theirs_image": "shopify://shop_images/FF_PDP_Page_Comparison__0000_Them.jpg",
         "theirs_image_asset": "ff-sachet.webp",
         "theirs_mask_label": true,
         "theirs_name": "Other\nProduct",
