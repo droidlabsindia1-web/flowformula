@@ -978,24 +978,24 @@
         "feature_support": {
           "type": "feature",
           "settings": {
-            "title": "Women's probiotic support",
-            "text": "<p>Science-backed probiotic strains that support digestive health, urinary tract balance, immune function, and overall wellness.</p>",
+            "title": "Considered Formulation",
+            "text": "<p>Every ingredient, form and quantity carefully considered in the creation of Flow Formula.</p>",
             "icon": "sparkle"
           }
         },
         "feature_health": {
           "type": "feature",
           "settings": {
-            "title": "Digestive & feminine health",
-            "text": "<p>Built for women to promote digestive comfort and urinary tract health, without artificial fillers or harsh ingredients.</p>",
+            "title": "Designed around you",
+            "text": "<p>Individually portioned sachets that transition effortlessly from your bedside to your handbag.</p>",
             "icon": "heart"
           }
         },
         "feature_how": {
           "type": "feature",
           "settings": {
-            "title": "How to take it",
-            "text": "<p>Take one capsule daily with water, preferably with a meal. Easy to add to your routine no refrigeration required.</p>",
+            "title": "your daily ritual",
+            "text": "<p>Simply mix one sachet with water and enjoy once daily. A moment of wellness, entirely yours.</p>",
             "icon": "clock"
           }
         }
