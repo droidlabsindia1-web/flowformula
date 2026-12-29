@@ -583,17 +583,6 @@
             "cta_style": "teal"
           }
         },
-        "post_1": {
-          "type": "post",
-          "settings": {
-            "video": "shopify://files/videos/30 Seconds Flow Formula.mp4",
-            "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post",
-            "cta_label": "Shop now",
-            "cta_link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
-            "cta_style": "teal"
-          }
-        },
         "post_3": {
           "type": "post",
           "disabled": true,
@@ -621,7 +610,6 @@
       },
       "block_order": [
         "post_2",
-        "post_1",
         "post_3",
         "post_4"
       ],
