@@ -408,7 +408,9 @@
             "title": "Energy",
             "tagline": "Feel more you",
             "points": "Reduce fatigue & tiredness\nSupports sustained energy throughout the day",
+            "image": "shopify://shop_images/FF_Website_Everyday_Benefits_web__0000_Immunity.jpg",
             "image_asset": "ff-benefit-energy.webp",
+            "image_mobile": "shopify://shop_images/FF_website_everyday_benefits_mob__0000_Immunity.jpg",
             "image_mobile_asset": "ff-benefit-energy-m.webp",
             "image_alt": "Woman stretching, feeling energised"
           }
@@ -420,7 +422,9 @@
             "title": "Harmonal Activity",
             "tagline": "Bring balance",
             "points": "Help regulate harmones\nSupports menstrual cycle and overall balance",
+            "image": "shopify://shop_images/FF_Website_Everyday_Benefits_web__0001_Hair_Skin_Nails.jpg",
             "image_asset": "ff-benefit-hormonal.webp",
+            "image_mobile": "shopify://shop_images/FF_website_everyday_benefits_mob__0001_Hair_Skin_Nails.jpg",
             "image_mobile_asset": "ff-benefit-hormonal-m.webp",
             "image_alt": "Cycle calendar surrounded by flowers"
           }
@@ -432,7 +436,9 @@
             "title": "Hair, Skin & Nails",
             "tagline": "Natural radiance",
             "points": "Support healthy hair growth\nImprove skin texture and nail strength",
+            "image": "shopify://shop_images/FF_Website_Everyday_Benefits_web__0002_Hormonal_Activity.jpg",
             "image_asset": "ff-benefit-hair.webp",
+            "image_mobile": "shopify://shop_images/FF_website_everyday_benefits_mob__0002_Hormonal_Activity.jpg",
             "image_mobile_asset": "ff-benefit-hair-m.webp",
             "image_alt": "Woman with glowing skin"
           }
@@ -444,7 +450,9 @@
             "title": "Immune Function",
             "tagline": "Stay strong",
             "points": "Build natural immunity\nHelp your body stay resilient",
+            "image": "shopify://shop_images/FF_Website_Everyday_Benefits_web__0003_Energy.jpg",
             "image_asset": "ff-benefit-immune.webp",
+            "image_mobile": "shopify://shop_images/FF_website_everyday_benefits_mob__0003_Energy.jpg",
             "image_mobile_asset": "ff-benefit-immune-m.webp",
             "image_alt": "Pink shield with a cross, surrounded by flowers"
           }
