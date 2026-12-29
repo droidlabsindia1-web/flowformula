@@ -68,7 +68,6 @@
         "ribbon_results",
         "guarantee"
       ],
-      "disabled": true,
       "settings": {
         "pill_columns": 2,
         "pill_columns_mobile": 2,
@@ -493,8 +492,8 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "Your Days Ask a lot of You",
-            "text": "For women fitting work, family, plans and time for themselves into the week. Magnesium contributes to a reduction of tiredness and fatigue, while vitamin B12 contributes to normal energy-yielding metabolism."
+            "title": "The Inositol Foundation",
+            "text": "4,000 mg Myo-Inositol and 100 mg D-Chiro Inositol, two naturally occuring fprms of inositol in a 40:1 ratio."
           }
         },
         "ingredient_Gdfigd": {
@@ -523,8 +522,8 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "You’re Thinking About Fertility",
-            "text": "For women considering fertility as part of their wider nutritional priorities. Zinc contributes to normal fertility and reproduction."
+            "title": "5 friendly bacteria strains",
+            "text": "L. acidophilus, L. plantarum, L. rhamnosus, L. casei and L. helveticus, 1 billion CFU of each. confirm CFU basis"
           }
         }
       },
@@ -868,11 +867,35 @@
     "how_it_works": {
       "type": "ff-how-it-works",
       "blocks": {
+        "photo_tear": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0002_Measure.jpg",
+            "image_asset": "ff-step-1.webp",
+            "alt": "Hands tearing open a Flow Formula sachet"
+          }
+        },
+        "photo_pour": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0001_Mix.jpg",
+            "image_asset": "ff-step-2.webp",
+            "alt": "Pink powder being poured into a glass of water"
+          }
+        },
+        "photo_flow": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0000_Flow.jpg",
+            "image_asset": "ff-step-3.webp",
+            "alt": "A glass of the finished pink drink"
+          }
+        },
         "step_tear": {
           "type": "step",
           "settings": {
             "title": "Tear",
-            "text": "Grab a glass with 300ml of water and open the Sachet"
+            "text": "Grab a glass with 300ml of water and open the Schet"
           }
         },
         "step_pour": {
@@ -891,14 +914,16 @@
         }
       },
       "block_order": [
+        "photo_tear",
+        "photo_pour",
+        "photo_flow",
         "step_tear",
         "step_pour",
         "step_flow"
       ],
       "settings": {
-        "heading": "Tear. Mix. Repeat.",
-        "lead": "A simple ritual to help you stay consistent with your wellness, wherever life takes you",
-        "banner_image": "shopify://shop_images/5-FF_PDPs__PDP_How_to_Use_5.jpg",
+        "heading": "Read. Mix. Repeat.",
+        "lead": "A simple 3-step ritual to help you stay consistent with your wellness, wherever life takes you",
         "banner_image_asset": "ff-lifestyle-banner.webp",
         "banner_alt": "Take it at home, at work, on the go or while travelling. The right nutrition, a healthier you.",
         "heading_color": "",
