@@ -646,7 +646,7 @@
           "settings": {
             "name": "Vitamin B6",
             "amount": "2.8 mg",
-            "description": "<p>Contributes to the maintenance of normal blood glucose levels.</p>"
+            "description": "<p>Provided as pyridoxal-5′-phosphate, also known as P5P. Vitamin B6 contributes to the regulation of hormonal activity.</p>"
           }
         },
         "ingredient_coenzyme_q10": {
