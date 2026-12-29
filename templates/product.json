@@ -657,8 +657,8 @@
         "ingredient_l_lysine": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Lysine",
-            "amount": "",
+            "name": "Calcium",
+            "amount": "120 mg",
             "description": "<p>An essential amino acid the body uses to build proteins, including collagen.</p>"
           }
         },
