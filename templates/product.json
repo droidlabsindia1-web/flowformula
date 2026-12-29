@@ -200,16 +200,6 @@
     "ingredients": {
       "type": "ff-ingredients",
       "blocks": {
-        "ingredient_WAmQKM": {
-          "type": "ingredient",
-          "settings": {
-            "image_asset": "",
-            "alt": "",
-            "crop": 50,
-            "title": "",
-            "text": ""
-          }
-        },
         "ingredient_nUXhRi": {
           "type": "ingredient",
           "disabled": true,
@@ -502,7 +492,7 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "the inositol foundation",
+            "title": "The Inositol Foundation",
             "text": "4,000 mg Myo-Inositol and 100 mg D-Chiro Inositol, two naturally occuring fprms of inositol in a 40:1 ratio."
           }
         },
@@ -512,8 +502,8 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "10 vitamins and minerals",
-            "text": "Folate, B12, biotin, K2, b6, D3, chromium, calcium, zinc, and magnesium, each with its dose and NRV on the label."
+            "title": "10 Vitamins &Minerals",
+            "text": "Folate, B12, Biotin, K2, B6, D3, chromium, calcium, zinc, and magnesium, each with its dose and NRV on the label."
           }
         },
         "ingredient_NMbprA": {
@@ -538,7 +528,6 @@
         }
       },
       "block_order": [
-        "ingredient_WAmQKM",
         "ingredient_nUXhRi",
         "ingredient_VVbV6q",
         "ingredient_Upkr97",
@@ -571,7 +560,7 @@
         "ingredient_fVe4Rr"
       ],
       "settings": {
-        "heading": "what's in one sachet",
+        "heading": "Who is this for?",
         "lead": "",
         "anchor_id": "ingredients",
         "speed": 40,
@@ -678,7 +667,7 @@
           "settings": {
             "name": "Zinc",
             "amount": "10 mg",
-            "description": "<p>Provided as zinc bisglycinate. Zinc contributes to normal fertility and reproduction, and to the maintenance of normal skin, hair and nails.</p>"
+            "description": "<p>An essential amino acid the body uses to build proteins, including collagen.</p>"
           }
         },
         "ingredient_l_carnitine_tartrate": {
@@ -686,39 +675,39 @@
           "settings": {
             "name": "Magnesium",
             "amount": "120 mg",
-            "description": "<p>Provided as magnesium bisglycinate. Magnesium contributes to normal muscle function and a reduction of tiredness and fatigue.</p>"
+            "description": "<p>Helps carry fatty acids into cells so they can be used for energy.</p>"
           }
         },
         "ingredient_l_threonine": {
           "type": "ingredient",
           "settings": {
-            "name": "Cinnamon Bark Extract",
-            "amount": "16.67 mg",
-            "description": "<p>A 30:1 extract from <em>Cinnamomum cassia</em> bark. Each sachet provides 16.67 mg of extract, equivalent to 500 mg of cinnamon bark.</p>"
+            "name": "Cinammon Bark",
+            "amount": "500 mg",
+            "description": "<p>An essential amino acid used to build proteins in skin, connective tissue and the gut lining.</p>"
           }
         },
         "ingredient_l_tryptophan": {
           "type": "ingredient",
           "settings": {
-            "name": "BioPerine® Black Pepper Extract",
+            "name": "BioPerine",
             "amount": "5 mg",
-            "description": "<p>BioPerine® is a branded extract of black pepper fruit, <em>Piper nigrum</em>. Each daily sachet contains 5 mg.</p>"
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
         "ingredient_bFF6wW": {
           "type": "ingredient",
           "settings": {
-            "name": "Green Tea Extract",
-            "amount": "50 mg",
-            "description": "<p>A 10:1 extract from <em>Camellia sinensis</em> leaves, equivalent to 500 mg of green tea per sachet. Standardised to contain 47.5 mg of polyphenols, including 22.5 mg of EGCG.</p>"
+            "name": "Green Tea",
+            "amount": "500 mg",
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
         "ingredient_YxRqHA": {
           "type": "ingredient",
           "settings": {
-            "name": "Turmeric Extract",
-            "amount": "75 mg",
-            "description": "<p>A 20:1 extract from turmeric rhizome, providing the equivalent of 1,500 mg of turmeric per sachet. Standardised to contain 71.25 mg of curcuminoids.</p>"
+            "name": "Turmeric",
+            "amount": "500 mg",
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
         "ingredient_xhinwE": {
@@ -726,7 +715,7 @@
           "settings": {
             "name": "Glycine",
             "amount": "100 mg",
-            "description": "<p>Glycine is an amino acid. Each daily sachet provides 100 mg.</p>"
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
         "ingredient_TedUJF": {
@@ -734,7 +723,7 @@
           "settings": {
             "name": "Co Enzyme Q10",
             "amount": "20 mg",
-            "description": "<p>Also known as CoQ10, our coenzyme Q10 is included in its ubiquinone form. Each daily sachet provides 20 mg.</p>"
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
         "ingredient_NpHkrr": {
@@ -742,7 +731,7 @@
           "settings": {
             "name": "Lactobacillus acidophilus",
             "amount": "1 Billion CFU",
-            "description": "<p>A lactic acid bacterium used in cultured foods. Each daily sachet provides 1 billion CFU as part of Flow Formula’s blend of five bacterial cultures.</p>"
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
         "ingredient_acH4gF": {
@@ -750,7 +739,7 @@
           "settings": {
             "name": "Lactiplantibacillus plantarum",
             "amount": "1 Billion CFU",
-            "description": "<p>A bacterial species found in fermented plant foods, including vegetables. Each daily sachet contains 1 billion CFU of this culture, previously known as <em>Lactobacillus plantarum</em>.</p>"
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
         "ingredient_jDR9BP": {
@@ -758,7 +747,7 @@
           "settings": {
             "name": "Lactobacillus rhamnosus",
             "amount": "1 Billion CFU",
-            "description": "<p>Previously known as <em>Lactobacillus rhamnosus</em>, this is one of the five bacterial species in our formulation. Each daily sachet provides 1 billion CFU.</p>"
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
         "ingredient_BBkAJ4": {
@@ -766,15 +755,15 @@
           "settings": {
             "name": "Lactobacillus Casei",
             "amount": "1 Billion CFU",
-            "description": "<p>A lactic acid bacterium associated with food fermentation, previously known as <em>Lactobacillus casei</em>. Our formula includes 1 billion CFU in every daily sachet.</p>"
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
         "ingredient_8efzHN": {
           "type": "ingredient",
           "settings": {
-            "name": "Lactobacillus helveticus",
+            "name": "Lactobacillus Helviticus",
             "amount": "1 Billion CFU",
-            "description": "<p>A bacterial species traditionally used as a fermentation culture. Each daily sachet provides 1 billion CFU alongside the four other bacterial cultures in our blend.&nbsp;</p>"
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         }
       },
