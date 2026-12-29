@@ -200,6 +200,16 @@
     "ingredients": {
       "type": "ff-ingredients",
       "blocks": {
+        "ingredient_WAmQKM": {
+          "type": "ingredient",
+          "settings": {
+            "image_asset": "",
+            "alt": "",
+            "crop": 50,
+            "title": "",
+            "text": ""
+          }
+        },
         "ingredient_nUXhRi": {
           "type": "ingredient",
           "disabled": true,
@@ -528,6 +538,7 @@
         }
       },
       "block_order": [
+        "ingredient_WAmQKM",
         "ingredient_nUXhRi",
         "ingredient_VVbV6q",
         "ingredient_Upkr97",
@@ -657,32 +668,32 @@
         "ingredient_l_lysine": {
           "type": "ingredient",
           "settings": {
-            "name": "Calcium",
-            "amount": "120 mg",
+            "name": "Zinc",
+            "amount": "10 mg",
             "description": "<p>An essential amino acid the body uses to build proteins, including collagen.</p>"
           }
         },
         "ingredient_l_carnitine_tartrate": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Carnitine Tartrate",
-            "amount": "",
+            "name": "Magnesium",
+            "amount": "120 mg",
             "description": "<p>Helps carry fatty acids into cells so they can be used for energy.</p>"
           }
         },
         "ingredient_l_threonine": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Threonine",
-            "amount": "",
+            "name": "Cinammon Bark",
+            "amount": "500 mg",
             "description": "<p>An essential amino acid used to build proteins in skin, connective tissue and the gut lining.</p>"
           }
         },
         "ingredient_l_tryptophan": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Tryptophan",
-            "amount": "",
+            "name": "BioPerine",
+            "amount": "5 mg",
             "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         }
