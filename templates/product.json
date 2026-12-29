@@ -1313,7 +1313,7 @@
         "post_1": {
           "type": "post",
           "settings": {
-            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+            "video": "shopify://files/videos/Introduction Flow Formula.mp4",
             "image_asset": "ff-ugc-1.webp",
             "alt": "Customer post",
             "cta_label": "",
@@ -1324,7 +1324,7 @@
         "post_2": {
           "type": "post",
           "settings": {
-            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+            "video": "shopify://files/videos/30 Seconds Flow Formula.mp4",
             "image_asset": "ff-ugc-1.webp",
             "alt": "Customer post",
             "cta_label": "",
@@ -1334,6 +1334,7 @@
         },
         "post_3": {
           "type": "post",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-2.webp",
@@ -1345,6 +1346,7 @@
         },
         "post_4": {
           "type": "post",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-1.webp",
