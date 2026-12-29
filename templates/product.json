@@ -622,7 +622,7 @@
           "settings": {
             "name": "Vitamin B12",
             "amount": "10 μg",
-            "description": "<p>Contributes to normal thyroid function and helps protect cells from oxidative stress.</p>"
+            "description": "<p>Provided as methylcobalamin. Vitamin B12 contributes to normal energy-yielding metabolism and the reduction of tiredness and fatigue.</p>"
           }
         },
         "ingredient_zinc": {
