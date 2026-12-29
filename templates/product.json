@@ -986,7 +986,7 @@
         "feature_health": {
           "type": "feature",
           "settings": {
-            "title": "Designed around you",
+            "title": "designed around you",
             "text": "<p>Individually portioned sachets that transition effortlessly from your bedside to your handbag.</p>",
             "icon": "heart"
           }
