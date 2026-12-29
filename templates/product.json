@@ -68,6 +68,7 @@
         "ribbon_results",
         "guarantee"
       ],
+      "disabled": true,
       "settings": {
         "pill_columns": 2,
         "pill_columns_mobile": 2,
@@ -522,8 +523,8 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "5 friendly bacteria strains",
-            "text": "L. acidophilus, L. plantarum, L. rhamnosus, L. casei and L. helveticus, 1 billion CFU of each. confirm CFU basis"
+            "title": "You’re Thinking About Fertility",
+            "text": "For women considering fertility as part of their wider nutritional priorities. Zinc contributes to normal fertility and reproduction."
           }
         }
       },
