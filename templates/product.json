@@ -601,64 +601,56 @@
         "ingredient_vitamin_b6": {
           "type": "ingredient",
           "settings": {
-            "name": "Vitamin B6",
-            "amount": "",
-            "description": "<p>Contributes to the regulation of hormonal activity and the reduction of tiredness and fatigue.</p>"
-          }
-        },
-        "ingredient_folate": {
-          "type": "ingredient",
-          "settings": {
             "name": "Folate",
-            "amount": "",
-            "description": "<p>Contributes to normal blood formation and the reduction of tiredness and fatigue.</p>"
+            "amount": "400 μg",
+            "description": "<p>Contributes to the regulation of hormonal activity and the reduction of tiredness and fatigue.</p>"
           }
         },
         "ingredient_selenium": {
           "type": "ingredient",
           "settings": {
-            "name": "Selenium",
-            "amount": "",
+            "name": "Vitamin B12",
+            "amount": "10 μg",
             "description": "<p>Contributes to normal thyroid function and helps protect cells from oxidative stress.</p>"
           }
         },
         "ingredient_zinc": {
           "type": "ingredient",
           "settings": {
-            "name": "Zinc",
-            "amount": "",
+            "name": "Biotin",
+            "amount": "100 μg",
             "description": "<p>Contributes to normal fertility and reproduction and the maintenance of normal skin and hair.</p>"
           }
         },
         "ingredient_alpha_lipoic_acid": {
           "type": "ingredient",
           "settings": {
-            "name": "Alpha Lipoic Acid",
-            "amount": "",
+            "name": "Vitamin K2 MK7",
+            "amount": "90 μg",
             "description": "<p>An antioxidant made naturally in the body that supports cellular energy production.</p>"
           }
         },
         "ingredient_chromium": {
           "type": "ingredient",
           "settings": {
-            "name": "Chromium",
-            "amount": "",
+            "name": "Vitamin B6",
+            "amount": "2.8 mg",
             "description": "<p>Contributes to the maintenance of normal blood glucose levels.</p>"
           }
         },
         "ingredient_coenzyme_q10": {
           "type": "ingredient",
           "settings": {
-            "name": "Coenzyme Q10",
-            "amount": "",
+            "name": "Vitamin D3",
+            "amount": "25 μg",
             "description": "<p>Found in every cell, where it plays a key part in turning food into energy.</p>"
           }
         },
         "ingredient_l_glutamine": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Glutamine",
-            "amount": "",
+            "name": "Chromium",
+            "amount": "200 μg",
             "description": "<p>An amino acid that fuels the cells lining the gut.</p>"
           }
         },
@@ -699,7 +691,6 @@
         "ingredient_myo_inositol",
         "ingredient_d_chiro_inositol",
         "ingredient_vitamin_b6",
-        "ingredient_folate",
         "ingredient_selenium",
         "ingredient_zinc",
         "ingredient_alpha_lipoic_acid",
