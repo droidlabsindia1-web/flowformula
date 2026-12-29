@@ -167,7 +167,7 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#ffffff",
+          "background": "#F6F4EA",
           "background_gradient": "",
           "text": "#121212",
           "button": "#121212",
@@ -190,12 +190,12 @@
       "scheme-3": {
         "settings": {
           "background": "#64CCC9",
-          "background_gradient": "linear-gradient(270deg, rgba(240, 110, 105, 1), rgba(249, 208, 163, 1) 100%)",
-          "text": "#ffffff",
-          "button": "#64CCC9",
-          "button_label": "#64CCC9",
-          "secondary_button_label": "#64CCC9",
-          "shadow": "#64CCC9"
+          "background_gradient": "linear-gradient(270deg, rgba(255, 179, 171, 1), rgba(249, 208, 163, 1) 100%)",
+          "text": "#1A1E37",
+          "button": "#64ccc9",
+          "button_label": "#64ccc9",
+          "secondary_button_label": "#64ccc9",
+          "shadow": "#64ccc9"
         }
       },
       "scheme-4": {
