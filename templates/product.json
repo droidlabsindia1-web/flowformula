@@ -708,8 +708,8 @@
         "ingredient_xhinwE": {
           "type": "ingredient",
           "settings": {
-            "name": "Turmeric",
-            "amount": "1500 mg",
+            "name": "Glycine",
+            "amount": "100 mg",
             "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
