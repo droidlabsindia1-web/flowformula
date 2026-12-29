@@ -665,6 +665,14 @@
             "description": "<p>An amino acid that fuels the cells lining the gut.</p>"
           }
         },
+        "ingredient_n6cx4K": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Calcium",
+            "amount": "120 mg",
+            "description": "<p>An amino acid that fuels the cells lining the gut.</p>"
+          }
+        },
         "ingredient_l_lysine": {
           "type": "ingredient",
           "settings": {
@@ -772,6 +780,7 @@
         "ingredient_chromium",
         "ingredient_coenzyme_q10",
         "ingredient_l_glutamine",
+        "ingredient_n6cx4K",
         "ingredient_l_lysine",
         "ingredient_l_carnitine_tartrate",
         "ingredient_l_threonine",
