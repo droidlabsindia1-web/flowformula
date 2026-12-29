@@ -716,24 +716,40 @@
         "ingredient_NpHkrr": {
           "type": "ingredient",
           "settings": {
-            "name": "Turmeric",
-            "amount": "1500 mg",
+            "name": "Lactobacillus acidophilus",
+            "amount": "1 Billion CFU",
             "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
         "ingredient_acH4gF": {
           "type": "ingredient",
           "settings": {
-            "name": "Turmeric",
-            "amount": "1500 mg",
+            "name": "Lactiplantibacillus plantarum",
+            "amount": "1 Billion CFU",
             "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
         "ingredient_jDR9BP": {
           "type": "ingredient",
           "settings": {
-            "name": "Turmeric",
-            "amount": "1500 mg",
+            "name": "Lactobacillus rhamnosus",
+            "amount": "1 Billion CFU",
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
+          }
+        },
+        "ingredient_BBkAJ4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactobacillus casei",
+            "amount": "1 Billion CFU",
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
+          }
+        },
+        "ingredient_8efzHN": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactobacillus Helviticus",
+            "amount": "1 Billion CFU",
             "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         }
@@ -756,7 +772,9 @@
         "ingredient_xhinwE",
         "ingredient_NpHkrr",
         "ingredient_acH4gF",
-        "ingredient_jDR9BP"
+        "ingredient_jDR9BP",
+        "ingredient_BBkAJ4",
+        "ingredient_8efzHN"
       ],
       "settings": {
         "heading": "18 powerful, bioavailable ingredients",
