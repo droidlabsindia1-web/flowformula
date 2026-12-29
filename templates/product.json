@@ -789,6 +789,7 @@
         "photo_tear": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0002_Measure.jpg",
             "image_asset": "ff-step-1.webp",
             "alt": "Hands tearing open a Flow Formula sachet"
           }
@@ -796,6 +797,7 @@
         "photo_pour": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0001_Mix.jpg",
             "image_asset": "ff-step-2.webp",
             "alt": "Pink powder being poured into a glass of water"
           }
@@ -803,6 +805,7 @@
         "photo_flow": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0000_Flow.jpg",
             "image_asset": "ff-step-3.webp",
             "alt": "A glass of the finished pink drink"
           }
