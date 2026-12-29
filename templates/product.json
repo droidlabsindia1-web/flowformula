@@ -689,9 +689,9 @@
         "ingredient_l_tryptophan": {
           "type": "ingredient",
           "settings": {
-            "name": "BioPerine",
+            "name": "BioPerine® Black Pepper Extract",
             "amount": "5 mg",
-            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
+            "description": "<p>BioPerine® is a branded extract of black pepper fruit, <em>Piper nigrum</em>. Each daily sachet contains 5 mg.</p>"
           }
         },
         "ingredient_bFF6wW": {
