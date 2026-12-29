@@ -713,6 +713,14 @@
             "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
+        "ingredient_TedUJF": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Co Enzyme Q10",
+            "amount": "20 mg",
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
+          }
+        },
         "ingredient_NpHkrr": {
           "type": "ingredient",
           "settings": {
@@ -770,6 +778,7 @@
         "ingredient_l_tryptophan",
         "ingredient_bFF6wW",
         "ingredient_xhinwE",
+        "ingredient_TedUJF",
         "ingredient_NpHkrr",
         "ingredient_acH4gF",
         "ingredient_jDR9BP",
