@@ -697,9 +697,9 @@
         "ingredient_bFF6wW": {
           "type": "ingredient",
           "settings": {
-            "name": "Green Tea",
-            "amount": "500 mg",
-            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
+            "name": "Green Tea Extract",
+            "amount": "50 mg",
+            "description": "<p>A 10:1 extract from <em>Camellia sinensis</em> leaves, equivalent to 500 mg of green tea per sachet. Standardised to contain 47.5 mg of polyphenols, including 22.5 mg of EGCG.</p>"
           }
         },
         "ingredient_YxRqHA": {
