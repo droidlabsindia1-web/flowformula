@@ -502,8 +502,8 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "10 Vitamins &Minerals",
-            "text": "Folate, B12, Biotin, K2, B6, D3, chromium, calcium, zinc, and magnesium, each with its dose and NRV on the label."
+            "title": "Hormonal Health is On Your Mind",
+            "text": "Vitamin B6 contributes to the regulation of hormonal activity, while chromium contributes to the maintenance of normal blood glucose levels."
           }
         },
         "ingredient_NMbprA": {
@@ -512,8 +512,8 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "botanicals, CoQ10 and glycine",
-            "text": "Turmeric, cinnamon, green tea and black pepper extract, plus 20 mg CoQ10 and 100 mg glycine."
+            "title": "You Want a Less Complicated Routine",
+            "text": "One pre-portioned daily sachet to mix into water, without measuring out powder or counting tablets. For women who want taking their supplement to feel straightforward."
           }
         },
         "ingredient_fVe4Rr": {
@@ -560,7 +560,7 @@
         "ingredient_fVe4Rr"
       ],
       "settings": {
-        "heading": "Who is this for?",
+        "heading": "For Women Who Want a Simpler Daily Routine.",
         "lead": "",
         "anchor_id": "ingredients",
         "speed": 40,
@@ -895,7 +895,7 @@
           "type": "step",
           "settings": {
             "title": "Tear",
-            "text": "Grab a glass with 300ml of water and open the Sachet"
+            "text": "Grab a glass with 300ml of water and open the Schet"
           }
         },
         "step_pour": {
@@ -951,51 +951,51 @@
           "type": "step",
           "settings": {
             "title": "Day 1",
-            "text": "<p><strong>A new beginning.</strong>&nbsp;</p><p>Your first glass of Flow Formula. A simpler approach to supplementation and a moment in your day reserved entirely for you.</p>"
+            "text": "<p>The good bacteria get to work, kickstarting your gut microbiome and digestive balance.‡</p>"
           }
         },
         "step_day_3": {
           "type": "step",
           "settings": {
             "title": "Day 3",
-            "text": "<p><strong>Finding your rhythm.</strong>&nbsp;</p><p>Alongside your morning breakfast or a quiet moment at your desk, your daily ritual begins to find its place.</p>"
+            "text": "<p>Less bloat, smoother digestion, and noticeably better daily comfort.‡</p>"
           }
         },
         "step_day_5": {
           "type": "step",
           "settings": {
             "title": "Day 5",
-            "text": "<p><strong>Wellness that moves with you.</strong>&nbsp;</p><p>From slower mornings at home to days spent on the go, your ritual travels effortlessly with you.</p>"
+            "text": "<p>Your body settles into a steadier rhythm gut and feminine wellness working in sync.‡</p>"
           }
         },
         "step_day_7": {
           "type": "step",
           "settings": {
             "title": "Day 7",
-            "text": "<p><strong>A week of choosing yourself.</strong></p><p>Seven days of small, intentional moments. The beginning of a lasting commitment to your wellbeing.</p>"
+            "text": "<p>Ongoing support for gut harmony, vaginal flora balance, and everyday wellness.‡</p>"
           }
         },
         "feature_support": {
           "type": "feature",
           "settings": {
-            "title": "Considered Formulation",
-            "text": "<p>Every ingredient, form and quantity carefully considered in the creation of Flow Formula.</p>",
+            "title": "Women's probiotic support",
+            "text": "<p>Science-backed probiotic strains that support digestive health, urinary tract balance, immune function, and overall wellness.</p>",
             "icon": "sparkle"
           }
         },
         "feature_health": {
           "type": "feature",
           "settings": {
-            "title": "Designed around you",
-            "text": "<p>Individually portioned sachets that transition effortlessly from your bedside to your handbag.</p>",
+            "title": "Digestive & feminine health",
+            "text": "<p>Built for women to promote digestive comfort and urinary tract health, without artificial fillers or harsh ingredients.</p>",
             "icon": "heart"
           }
         },
         "feature_how": {
           "type": "feature",
           "settings": {
-            "title": "your daily ritual",
-            "text": "<p>Simply mix one sachet with water and enjoy once daily. A moment of wellness, entirely yours.</p>",
+            "title": "How to take it",
+            "text": "<p>Take one capsule daily with water, preferably with a meal. Easy to add to your routine no refrigeration required.</p>",
             "icon": "clock"
           }
         }
@@ -1010,8 +1010,8 @@
         "feature_how"
       ],
       "settings": {
-        "heading": "A Ritual of your own.",
-        "text": "<p>Some mornings, there’s time to linger over breakfast. On others, you’re already reaching for your keys. We created Flow Formula for both.</p><p>A considered approach to women’s daily wellness, bringing together the precision of formulation with the simplicity of a ritual that moves with you.</p>",
+        "heading": "One Capsule. Once a Day. That's It.",
+        "text": "<p>Women's Probiotic delivers 50 billion CFUs from 6 targeted strains, plus cranberry and D-Mannose for urinary tract support in one easy-to-swallow capsule.</p><p>No horse pills. No complicated routine. No aftertaste. Just real support for your gut, your immunity, and your day-to-day comfort.‡</p>",
         "image": "shopify://shop_images/FF_PDP_Page_One_Sachet.jpg",
         "image_alt": "",
         "image_width": 295,
