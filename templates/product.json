@@ -994,8 +994,8 @@
         "feature_how": {
           "type": "feature",
           "settings": {
-            "title": "How to take it",
-            "text": "<p>Take one capsule daily with water, preferably with a meal. Easy to add to your routine no refrigeration required.</p>",
+            "title": "your daily ritual",
+            "text": "<p>Simply mix one sachet with water and enjoy once daily. A moment of wellness, entirely yours.</p>",
             "icon": "clock"
           }
         }
