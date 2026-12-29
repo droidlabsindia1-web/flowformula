@@ -713,6 +713,14 @@
             "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
           }
         },
+        "ingredient_YxRqHA": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Turmeric",
+            "amount": "500 mg",
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
+          }
+        },
         "ingredient_xhinwE": {
           "type": "ingredient",
           "settings": {
@@ -786,6 +794,7 @@
         "ingredient_l_threonine",
         "ingredient_l_tryptophan",
         "ingredient_bFF6wW",
+        "ingredient_YxRqHA",
         "ingredient_xhinwE",
         "ingredient_TedUJF",
         "ingredient_NpHkrr",
