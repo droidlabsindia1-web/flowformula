@@ -716,9 +716,9 @@
         "ingredient_YxRqHA": {
           "type": "ingredient",
           "settings": {
-            "name": "Turmeric",
-            "amount": "500 mg",
-            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
+            "name": "Turmeric Extract",
+            "amount": "75 mg",
+            "description": "<p>A 20:1 extract from turmeric rhizome, providing the equivalent of 1,500 mg of turmeric per sachet. Standardised to contain 71.25 mg of curcuminoids.</p>"
           }
         },
         "ingredient_xhinwE": {
