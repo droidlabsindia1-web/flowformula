@@ -249,7 +249,6 @@ html:has(.ff) {
   z-index: 10;
   background: var(--ff-bg, var(--cream));
   border-bottom: 1px solid var(--cream-line);
-  box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
 /* links | logo | actions — equal side columns keep the logo centred */
@@ -3375,7 +3374,7 @@ html:has(.label-modal[open]) {
 .ff .ingredient__name {
   font-size: 22px;
   font-weight: 700;
-  line-height: normal;
+  line-height: 100%;
 }
 .ff .ingredient__text {
   font-size: 15px;
