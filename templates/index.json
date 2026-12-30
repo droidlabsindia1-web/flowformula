@@ -440,6 +440,103 @@
         "ss_padding_bottom_mobile": 40
       }
     },
+    "benefits": {
+      "type": "ff-benefits",
+      "blocks": {
+        "benefit_hormonal": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/FF_Icons__Hormones.png",
+            "icon_asset": "ff-icon-hormonal.webp",
+            "title": "Hormonal Activity & Fertility",
+            "tagline": "Clarity",
+            "points": "Vitamin B6 contributes to the regulation of hormonal activity.\nZinc contributes to normal fertility and reproduction",
+            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0002_Hormonal_Activity_2.jpg",
+            "image_asset": "ff-benefit-hormonal.webp",
+            "image_mobile": "shopify://shop_images/0002_Hormonal_Activity.jpg",
+            "image_mobile_asset": "ff-benefit-hormonal-m.webp",
+            "image_alt": "Cycle calendar surrounded by flowers"
+          }
+        },
+        "benefit_immune": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/FF_Icons__Immunity.png",
+            "icon_asset": "ff-icon-immune.webp",
+            "title": "Immunity & Muscles",
+            "tagline": "Confidence",
+            "points": "Vitamins D, B6 and B12, folate and zinc contribute to the normal function of the immune system\nMagnesium and calcium contribute to normal muscle function",
+            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0000_Immunity_2.jpg",
+            "image_asset": "ff-benefit-immune.webp",
+            "image_mobile": "shopify://shop_images/0000_Immunity.jpg",
+            "image_mobile_asset": "ff-benefit-immune-m.webp",
+            "image_alt": "Pink shield with a cross, surrounded by flowers"
+          }
+        },
+        "benefit_energy": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/FF_Icons__Energy.png",
+            "icon_asset": "ff-icon-energy.webp",
+            "title": "Energy & Blood Sugar",
+            "tagline": "Consitency",
+            "points": "Vitamin B12 and Magnesium contributes to normal energy-yielding metabolism and reduction of tiredness and fatigue.\nChromium contributes to the maintenance of normal blood glucose levels.",
+            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0003_Energy_4.jpg",
+            "image_asset": "ff-benefit-energy.webp",
+            "image_mobile": "shopify://shop_images/0003_Energy.jpg",
+            "image_mobile_asset": "ff-benefit-energy-m.webp",
+            "image_alt": "Woman stretching, feeling energised"
+          }
+        },
+        "benefit_hair": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/FF_Icons__Hair_Skin_Nails.png",
+            "icon_asset": "ff-icon-hair.webp",
+            "title": "Hair, Skin & Nails",
+            "tagline": "Natural radiance",
+            "points": "Biotin contributes to the maintenance of normal skin and hair.Zinc contributes to the maintenance of normal nails.",
+            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0001_Hair_Skin_Nails_3.jpg",
+            "image_asset": "ff-benefit-hair.webp",
+            "image_mobile": "shopify://shop_images/0001_Hair_Skin_Nails.jpg",
+            "image_mobile_asset": "ff-benefit-hair-m.webp",
+            "image_alt": "Woman with glowing skin"
+          }
+        }
+      },
+      "block_order": [
+        "benefit_hormonal",
+        "benefit_immune",
+        "benefit_energy",
+        "benefit_hair"
+      ],
+      "settings": {
+        "heading": "Everyday",
+        "heading_highlight": "Benefits",
+        "lead": "Thoughtfully formulated for youe daily routine. here's what the vitamins & minerals in flow formula contribute to",
+        "note_icon": "shopify://shop_images/FF_PDPs_harmonious_benefits.png",
+        "note_icon_asset": "ff-icon-drop.webp",
+        "note_text": "These benefits work together, helping you feel stronger, healthier and more balanced -  from the inside out.",
+        "background": "",
+        "heading_color": "",
+        "accent_color": "",
+        "text_color": "",
+        "anchor_id": "ingredients",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 60,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 40,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
+      }
+    },
     "ff_science_quality_kMVdfA": {
       "type": "ff-science-quality",
       "blocks": {
@@ -534,103 +631,6 @@
         "ss_margin_top": 0,
         "ss_margin_bottom": 0,
         "ss_margin_top_mobile": 0,
-        "ss_margin_bottom_mobile": 0,
-        "ss_padding_custom": false,
-        "ss_padding_top": 64,
-        "ss_padding_bottom": 64,
-        "ss_padding_top_mobile": 40,
-        "ss_padding_bottom_mobile": 40
-      }
-    },
-    "benefits": {
-      "type": "ff-benefits",
-      "blocks": {
-        "benefit_hormonal": {
-          "type": "benefit",
-          "settings": {
-            "icon": "shopify://shop_images/FF_Icons__Hormones.png",
-            "icon_asset": "ff-icon-hormonal.webp",
-            "title": "Hormonal Activity & Fertility",
-            "tagline": "Clarity",
-            "points": "Vitamin B6 contributes to the regulation of hormonal activity.\nZinc contributes to normal fertility and reproduction",
-            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0002_Hormonal_Activity_2.jpg",
-            "image_asset": "ff-benefit-hormonal.webp",
-            "image_mobile": "shopify://shop_images/0002_Hormonal_Activity.jpg",
-            "image_mobile_asset": "ff-benefit-hormonal-m.webp",
-            "image_alt": "Cycle calendar surrounded by flowers"
-          }
-        },
-        "benefit_immune": {
-          "type": "benefit",
-          "settings": {
-            "icon": "shopify://shop_images/FF_Icons__Immunity.png",
-            "icon_asset": "ff-icon-immune.webp",
-            "title": "Immunity & Muscles",
-            "tagline": "Confidence",
-            "points": "Vitamins D, B6 and B12, folate and zinc contribute to the normal function of the immune system\nMagnesium and calcium contribute to normal muscle function",
-            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0000_Immunity_2.jpg",
-            "image_asset": "ff-benefit-immune.webp",
-            "image_mobile": "shopify://shop_images/0000_Immunity.jpg",
-            "image_mobile_asset": "ff-benefit-immune-m.webp",
-            "image_alt": "Pink shield with a cross, surrounded by flowers"
-          }
-        },
-        "benefit_energy": {
-          "type": "benefit",
-          "settings": {
-            "icon": "shopify://shop_images/FF_Icons__Energy.png",
-            "icon_asset": "ff-icon-energy.webp",
-            "title": "Energy & Blood Sugar",
-            "tagline": "Consitency",
-            "points": "Vitamin B12 and Magnesium contributes to normal energy-yielding metabolism and reduction of tiredness and fatigue.\nChromium contributes to the maintenance of normal blood glucose levels.",
-            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0003_Energy_4.jpg",
-            "image_asset": "ff-benefit-energy.webp",
-            "image_mobile": "shopify://shop_images/0003_Energy.jpg",
-            "image_mobile_asset": "ff-benefit-energy-m.webp",
-            "image_alt": "Woman stretching, feeling energised"
-          }
-        },
-        "benefit_hair": {
-          "type": "benefit",
-          "settings": {
-            "icon": "shopify://shop_images/FF_Icons__Hair_Skin_Nails.png",
-            "icon_asset": "ff-icon-hair.webp",
-            "title": "Hair, Skin & Nails",
-            "tagline": "Natural radiance",
-            "points": "Biotin contributes to the maintenance of normal skin and hair.Zinc contributes to the maintenance of normal nails.",
-            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0001_Hair_Skin_Nails_3.jpg",
-            "image_asset": "ff-benefit-hair.webp",
-            "image_mobile": "shopify://shop_images/0001_Hair_Skin_Nails.jpg",
-            "image_mobile_asset": "ff-benefit-hair-m.webp",
-            "image_alt": "Woman with glowing skin"
-          }
-        }
-      },
-      "block_order": [
-        "benefit_hormonal",
-        "benefit_immune",
-        "benefit_energy",
-        "benefit_hair"
-      ],
-      "settings": {
-        "heading": "Everyday",
-        "heading_highlight": "Benefits",
-        "lead": "Thoughtfully formulated for youe daily routine. here's what the vitamins & minerals in flow formula contribute to",
-        "note_icon": "shopify://shop_images/FF_PDPs_harmonious_benefits.png",
-        "note_icon_asset": "ff-icon-drop.webp",
-        "note_text": "These benefits work together, helping you feel stronger, healthier and more balanced -  from the inside out.",
-        "background": "",
-        "heading_color": "",
-        "accent_color": "",
-        "text_color": "",
-        "anchor_id": "ingredients",
-        "fade_top": false,
-        "fade_top_color": "#ffb3ab",
-        "fade_top_height": 160,
-        "fade_top_height_mobile": 120,
-        "ss_margin_top": 60,
-        "ss_margin_bottom": 0,
-        "ss_margin_top_mobile": 40,
         "ss_margin_bottom_mobile": 0,
         "ss_padding_custom": false,
         "ss_padding_top": 64,
@@ -1317,13 +1317,13 @@
     "hero",
     "trust_bar",
     "ff_split_cta_EQeWhi",
-    "ff_science_quality_kMVdfA",
+    "ff_about_video_iDgDWY",
     "benefits",
+    "ff_science_quality_kMVdfA",
     "how_it_works",
     "ugc",
     "ff_science_results_3VjyNc",
     "comparison",
-    "ff_about_video_iDgDWY",
     "reviews",
     "faq",
     "story_banner"
