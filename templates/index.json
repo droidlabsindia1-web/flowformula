@@ -851,7 +851,8 @@
       "settings": {
         "heading": "A message from our founder",
         "button_label": "Play",
-        "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+        "video": "shopify://files/videos/Introduction Flow Formula.mp4",
+        "video_mobile": "shopify://files/videos/Introduction Flow Formula.mp4",
         "video_url": "",
         "overlay_enable": true,
         "overlay_color": "#000000",
