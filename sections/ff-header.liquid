@@ -30,6 +30,28 @@
       {%- render 'ff-icon', icon: 'close', size: 28, class: 'nav-toggle__close' -%}
     </button>
 
+    <nav class="primary-nav" id="primary-nav-{{ section.id }}" aria-label="{{ menu.title | default: shop.name | escape }}">
+      <ul>
+        {%- for link in menu.links -%}
+          <li>
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          </li>
+        {%- endfor -%}
+        {%- if shop.customer_accounts_enabled -%}
+          <li class="primary-nav__extra">
+            <a href="{{ routes.account_url }}">{{ 'customer.account_fallback' | t }}</a>
+          </li>
+        {%- endif -%}
+        {%- if section.settings.cta_label != blank -%}
+          <li class="primary-nav__cta">
+            <a class="btn btn--teal" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">
+              {{- section.settings.cta_label | escape -}}
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+
     <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
       {%- render 'dizzy-image',
         image: section.settings.logo_mark,
@@ -55,54 +77,34 @@
       -%}
     </a>
 
-    <nav class="primary-nav" id="primary-nav-{{ section.id }}" aria-label="{{ menu.title | default: shop.name | escape }}">
-      <ul>
-        {%- for link in menu.links -%}
-          <li>
-            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
-          </li>
-        {%- endfor -%}
-        {%- if shop.customer_accounts_enabled -%}
-          <li class="primary-nav__extra">
-            <a href="{{ routes.account_url }}">{{ 'customer.account_fallback' | t }}</a>
-          </li>
-        {%- endif -%}
-        {%- if section.settings.cta_label != blank -%}
-          <li class="primary-nav__cta">
-            <a class="btn btn--teal" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">
-              {{- section.settings.cta_label | escape -}}
-            </a>
-          </li>
-        {%- endif -%}
-      </ul>
-    </nav>
-
-    {%- if section.settings.cta_label != blank -%}
-      <a class="btn btn--teal btn--nav" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">
-        {{- section.settings.cta_label | escape -}}
-      </a>
-    {%- endif -%}
-
-    <div class="header-icons">
-      <a
-        class="icon-btn icon-btn--cart"
-        href="{{ routes.cart_url }}"
-        aria-label="{{ cart_label | escape }}"
-        data-ff-cart
-        data-label="{{ 'templates.cart.cart' | t }}"
-        data-label-one="{{ 'sections.header.cart_count.one' | t: count: '[count]' }}"
-        data-label-other="{{ 'sections.header.cart_count.other' | t: count: '[count]' }}"
-      >
-        {%- render 'ff-icon', icon: 'cart', size: 24 -%}
-        <span class="cart-count" aria-hidden="true" data-ff-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>
-          {{- cart.item_count | at_most: 99 -}}
-        </span>
-      </a>
-      {%- if shop.customer_accounts_enabled -%}
-        <a class="icon-btn icon-btn--desktop" href="{{ routes.account_url }}" aria-label="{{ 'customer.account_fallback' | t }}">
-          {%- render 'ff-icon', icon: 'profile', size: 24 -%}
+    <div class="header-actions">
+      {%- if section.settings.cta_label != blank -%}
+        <a class="btn btn--teal btn--nav" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">
+          {{- section.settings.cta_label | escape -}}
         </a>
       {%- endif -%}
+
+      <div class="header-icons">
+        <a
+          class="icon-btn icon-btn--cart"
+          href="{{ routes.cart_url }}"
+          aria-label="{{ cart_label | escape }}"
+          data-ff-cart
+          data-label="{{ 'templates.cart.cart' | t }}"
+          data-label-one="{{ 'sections.header.cart_count.one' | t: count: '[count]' }}"
+          data-label-other="{{ 'sections.header.cart_count.other' | t: count: '[count]' }}"
+        >
+          {%- render 'ff-icon', icon: 'cart', size: 24 -%}
+          <span class="cart-count" aria-hidden="true" data-ff-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>
+            {{- cart.item_count | at_most: 99 -}}
+          </span>
+        </a>
+        {%- if shop.customer_accounts_enabled -%}
+          <a class="icon-btn icon-btn--desktop" href="{{ routes.account_url }}" aria-label="{{ 'customer.account_fallback' | t }}">
+            {%- render 'ff-icon', icon: 'profile', size: 24 -%}
+          </a>
+        {%- endif -%}
+      </div>
     </div>
   </div>
 </header>

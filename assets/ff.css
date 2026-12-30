@@ -252,8 +252,10 @@ html:has(.ff) {
   box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
+/* links | logo | actions — equal side columns keep the logo centred */
 .ff .site-header__inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 20px;
   max-width: 1440px;
@@ -264,7 +266,6 @@ html:has(.ff) {
 
 .ff .brand {
   display: flex;
-  flex: 0 0 214px;
   align-items: center;
   gap: 12px;
 }
@@ -282,12 +283,6 @@ html:has(.ff) {
 .ff .primary-nav ul {
   display: flex;
   gap: 36px;
-}
-/* push the button and icons to the right however few links the menu has */
-@media (min-width: 1280px) {
-  .ff .primary-nav {
-    margin-right: auto;
-  }
 }
 .ff .primary-nav a {
   display: block;
@@ -316,6 +311,12 @@ html:has(.ff) {
   letter-spacing: 0.26px;
 }
 
+.ff .header-actions {
+  display: flex;
+  align-items: center;
+  justify-self: end;
+  gap: 20px;
+}
 .ff .header-icons {
   display: flex;
 }
@@ -1564,17 +1565,12 @@ html:has(.ff) {
 @media (max-width: 1279px) {
   /* header collapses to the mobile pattern */
   .ff .site-header__inner {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
     gap: 0;
     padding: 0 10px;
   }
   .ff .nav-toggle {
     display: inline-flex;
     justify-self: start;
-  }
-  .ff .brand {
-    flex: none;
   }
   .ff .brand__mark,
   .ff .btn--nav,
@@ -1649,9 +1645,6 @@ html:has(.ff) {
   .ff .brand__word {
     width: 94px;
     height: 38px;
-  }
-  .ff .header-icons {
-    justify-self: end;
   }
 
   .ff .hero__heading {
