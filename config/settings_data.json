@@ -9,7 +9,7 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/Flow_Formula_Logo_File__Stacked_peach.png",
+    "logo": "shopify://shop_images/Flow_Formula_Logo_File__horizontal_peach_1.png",
     "logo_width": 90,
     "favicon": "shopify://shop_images/Flow_Formula_Logo_File__Favicon_peach.png",
     "type_header_font": "assistant_n4",
@@ -167,7 +167,7 @@
     "color_schemes": {
       "scheme-1": {
         "settings": {
-          "background": "#F6F4EA",
+          "background": "#f6f4ea",
           "background_gradient": "",
           "text": "#121212",
           "button": "#121212",
@@ -189,9 +189,9 @@
       },
       "scheme-3": {
         "settings": {
-          "background": "#64CCC9",
+          "background": "#64ccc9",
           "background_gradient": "linear-gradient(270deg, rgba(255, 179, 171, 1), rgba(249, 208, 163, 1) 100%)",
-          "text": "#1A1E37",
+          "text": "#1a1e37",
           "button": "#64ccc9",
           "button_label": "#64ccc9",
           "secondary_button_label": "#64ccc9",
