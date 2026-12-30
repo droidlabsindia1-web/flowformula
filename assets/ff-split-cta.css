@@ -90,7 +90,7 @@
   border: var(--sc-btn-border-w, 3px) solid var(--sc-btn-border-c, var(--pink, #d64ba1));
   border-radius: var(--sc-btn-radius, 12px);
   background: var(--sc-btn-bg, #fff);
-  color: var(--sc-btn-c, #000);
+  color: var(--sc-btn-c, #1A1E37);
   font-size: var(--sc-btn-fs, 20px);
   font-weight: 700;
   line-height: 1.2;

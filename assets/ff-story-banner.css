@@ -77,7 +77,7 @@
 
 /* ---------- Overlay ---------- */
 .ff .story-banner__overlay {
-  --sb-tint: color-mix(in srgb, var(--sb-overlay, #000) var(--sb-overlay-a, 35%), transparent);
+  --sb-tint: color-mix(in srgb, var(--sb-overlay, #1A1E37) var(--sb-overlay-a, 35%), transparent);
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -85,13 +85,13 @@
   background: var(--sb-tint);
 }
 .ff .story-banner--overlay-vignette .story-banner__overlay {
-  background: radial-gradient(ellipse 75% 70% at 50% 50%, color-mix(in srgb, var(--sb-overlay, #000) calc(var(--sb-overlay-a, 35%) * 0.4), transparent), var(--sb-tint) 100%);
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, color-mix(in srgb, var(--sb-overlay, #1A1E37) calc(var(--sb-overlay-a, 35%) * 0.4), transparent), var(--sb-tint) 100%);
 }
 .ff .story-banner--overlay-center .story-banner__overlay {
-  background: radial-gradient(ellipse 55% 60% at 50% 50%, var(--sb-tint), color-mix(in srgb, var(--sb-overlay, #000) calc(var(--sb-overlay-a, 35%) * 0.3), transparent) 100%);
+  background: radial-gradient(ellipse 55% 60% at 50% 50%, var(--sb-tint), color-mix(in srgb, var(--sb-overlay, #1A1E37) calc(var(--sb-overlay-a, 35%) * 0.3), transparent) 100%);
 }
 .ff .story-banner--overlay-bottom .story-banner__overlay {
-  background: linear-gradient(to top, var(--sb-tint) 0%, color-mix(in srgb, var(--sb-overlay, #000) calc(var(--sb-overlay-a, 35%) * 0.25), transparent) 75%);
+  background: linear-gradient(to top, var(--sb-tint) 0%, color-mix(in srgb, var(--sb-overlay, #1A1E37) calc(var(--sb-overlay-a, 35%) * 0.25), transparent) 75%);
 }
 
 /* ---------- Content ---------- */

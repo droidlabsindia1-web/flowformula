@@ -113,7 +113,7 @@
 }
 
 .ff .about-hero__overlay {
-  --ah-tint: color-mix(in srgb, var(--ah-overlay, #000) var(--ah-overlay-a, 35%), transparent);
+  --ah-tint: color-mix(in srgb, var(--ah-overlay, #1A1E37) var(--ah-overlay-a, 35%), transparent);
   /* Dawn hides empty divs (base.css div:empty), so this must be set */
   display: block;
   position: absolute;
@@ -123,13 +123,13 @@
   background: var(--ah-tint);
 }
 .ff .about-hero--overlay-center .about-hero__overlay {
-  background: radial-gradient(ellipse 55% 60% at 50% 50%, var(--ah-tint), color-mix(in srgb, var(--ah-overlay, #000) calc(var(--ah-overlay-a, 35%) * 0.3), transparent) 100%);
+  background: radial-gradient(ellipse 55% 60% at 50% 50%, var(--ah-tint), color-mix(in srgb, var(--ah-overlay, #1A1E37) calc(var(--ah-overlay-a, 35%) * 0.3), transparent) 100%);
 }
 .ff .about-hero--overlay-vignette .about-hero__overlay {
-  background: radial-gradient(ellipse 75% 70% at 50% 50%, color-mix(in srgb, var(--ah-overlay, #000) calc(var(--ah-overlay-a, 35%) * 0.4), transparent), var(--ah-tint) 100%);
+  background: radial-gradient(ellipse 75% 70% at 50% 50%, color-mix(in srgb, var(--ah-overlay, #1A1E37) calc(var(--ah-overlay-a, 35%) * 0.4), transparent), var(--ah-tint) 100%);
 }
 .ff .about-hero--overlay-bottom .about-hero__overlay {
-  background: linear-gradient(to top, var(--ah-tint) 0%, color-mix(in srgb, var(--ah-overlay, #000) calc(var(--ah-overlay-a, 35%) * 0.25), transparent) 75%);
+  background: linear-gradient(to top, var(--ah-tint) 0%, color-mix(in srgb, var(--ah-overlay, #1A1E37) calc(var(--ah-overlay-a, 35%) * 0.25), transparent) 75%);
 }
 
 .ff .about-hero__content {
@@ -467,8 +467,8 @@
   opacity: 0.18;
   mix-blend-mode: soft-light;
   pointer-events: none;
-  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 70%);
-  mask-image: radial-gradient(circle at 50% 50%, #000 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #1A1E37 30%, transparent 70%);
+  mask-image: radial-gradient(circle at 50% 50%, #1A1E37 30%, transparent 70%);
 }
 
 .ff .about-values__card-title {
@@ -792,7 +792,7 @@
 /* The video sits under the cover until it plays */
 .ff .about-video__video {
   opacity: 0;
-  background: #000;
+  background: #1A1E37;
   transition: opacity 0.4s ease;
 }
 .ff .about-video.is-playing .about-video__video {
@@ -805,7 +805,7 @@
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  background: color-mix(in srgb, var(--av2-overlay, #000) var(--av2-overlay-a, 30%), transparent);
+  background: color-mix(in srgb, var(--av2-overlay, #1A1E37) var(--av2-overlay-a, 30%), transparent);
 }
 .ff .about-video__controls {
   position: absolute;
@@ -943,7 +943,7 @@
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: color-mix(in srgb, var(--ac-overlay, #000) var(--ac-overlay-a, 20%), transparent);
+  background: color-mix(in srgb, var(--ac-overlay, #1A1E37) var(--ac-overlay-a, 20%), transparent);
 }
 .ff .about-cta__content {
   display: flex;

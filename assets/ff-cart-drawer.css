@@ -174,7 +174,7 @@ html:has(.cart-drawer[open]) {
   font-size: 15px;
   font-weight: 700;
   line-height: 20px;
-  color: #000;
+  color: #1A1E37;
 }
 .ff .cart-item__title:hover {
   text-decoration: underline;

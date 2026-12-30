@@ -655,7 +655,7 @@
 }
 @media (hover: hover) {
   .ff .ff-article__btn:hover {
-    background: color-mix(in srgb, var(--fb-heading-c, #152340) 85%, #000);
+    background: color-mix(in srgb, var(--fb-heading-c, #152340) 85%, #1A1E37);
   }
 }
 
@@ -738,7 +738,7 @@
 }
 @media (hover: hover) {
   .ff .ff-article__bar-btn:hover {
-    background: color-mix(in srgb, var(--fb-heading-c, #152340) 85%, #000);
+    background: color-mix(in srgb, var(--fb-heading-c, #152340) 85%, #1A1E37);
   }
 }
 @media (prefers-reduced-motion: reduce) {
