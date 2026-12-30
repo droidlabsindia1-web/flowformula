@@ -571,7 +571,7 @@ html:has(.ff) {
   left: 30.1%;
   width: 41.7%;
   height: 68%;
-  background: #dad1c8;
+  /* background: #dad1c8; */
 }
 
 .ff .compare__name {

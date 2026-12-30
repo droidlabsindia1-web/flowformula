@@ -18,7 +18,8 @@
         "button_label": "Shop now",
         "button_link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
         "link_area": "banner",
-        "image": "shopify://shop_images/2.jpg",
+        "image": "shopify://shop_images/FF_Hero_Banner_2782x1844__0002_Flow_Formula_Model_17-12-26_-46.jpg",
+        "image_mobile": "shopify://shop_images/FF_Hero_Banner_846x1650__0001_Flow_Formula_Model_17-12-26_-47.jpg",
         "zoom": true,
         "zoom_amount": 10,
         "overlay_enable": true,
@@ -230,8 +231,8 @@
         "text": "<p>Disclaimer: Most probiotics aren't built for vaginal health — they're gut formulas with a different label. With 50 billion CFUs from 6 diverse strains, this everyday probiotic was made to support wellness and a healthy gut microbiome. Each capsule contains a blend of probiotics, prebiotics, and cranberry.</p>",
         "button_label": "Try It Risk-Free - 60 Days to Decide",
         "button_link": "",
-        "image": "shopify://shop_images/gallery-7.png",
-        "image_mobile": "shopify://shop_images/gallery-7.png",
+        "image": "shopify://shop_images/FF_60_days_1258x967__1.png",
+        "image_mobile": "shopify://shop_images/FF_60_days_1258x967__1.png",
         "image_alt": "",
         "image_ratio": "16 / 12.3",
         "image_position": "right",
@@ -407,7 +408,9 @@
             "title": "Energy",
             "tagline": "Feel more you",
             "points": "Reduce fatigue & tiredness\nSupports sustained energy throughout the day",
+            "image": "shopify://shop_images/FF_Website_Everyday_Benefits_web__0000_Immunity.jpg",
             "image_asset": "ff-benefit-energy.webp",
+            "image_mobile": "shopify://shop_images/FF_website_everyday_benefits_mob__0000_Immunity.jpg",
             "image_mobile_asset": "ff-benefit-energy-m.webp",
             "image_alt": "Woman stretching, feeling energised"
           }
@@ -419,7 +422,9 @@
             "title": "Harmonal Activity",
             "tagline": "Bring balance",
             "points": "Help regulate harmones\nSupports menstrual cycle and overall balance",
+            "image": "shopify://shop_images/FF_Website_Everyday_Benefits_web__0001_Hair_Skin_Nails.jpg",
             "image_asset": "ff-benefit-hormonal.webp",
+            "image_mobile": "shopify://shop_images/FF_website_everyday_benefits_mob__0001_Hair_Skin_Nails.jpg",
             "image_mobile_asset": "ff-benefit-hormonal-m.webp",
             "image_alt": "Cycle calendar surrounded by flowers"
           }
@@ -431,7 +436,9 @@
             "title": "Hair, Skin & Nails",
             "tagline": "Natural radiance",
             "points": "Support healthy hair growth\nImprove skin texture and nail strength",
+            "image": "shopify://shop_images/FF_Website_Everyday_Benefits_web__0002_Hormonal_Activity.jpg",
             "image_asset": "ff-benefit-hair.webp",
+            "image_mobile": "shopify://shop_images/FF_website_everyday_benefits_mob__0002_Hormonal_Activity.jpg",
             "image_mobile_asset": "ff-benefit-hair-m.webp",
             "image_alt": "Woman with glowing skin"
           }
@@ -443,7 +450,9 @@
             "title": "Immune Function",
             "tagline": "Stay strong",
             "points": "Build natural immunity\nHelp your body stay resilient",
+            "image": "shopify://shop_images/FF_Website_Everyday_Benefits_web__0003_Energy.jpg",
             "image_asset": "ff-benefit-immune.webp",
+            "image_mobile": "shopify://shop_images/FF_website_everyday_benefits_mob__0003_Energy.jpg",
             "image_mobile_asset": "ff-benefit-immune-m.webp",
             "image_alt": "Pink shield with a cross, surrounded by flowers"
           }
@@ -486,6 +495,7 @@
         "photo_tear": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0002_Measure.jpg",
             "image_asset": "ff-step-1.webp",
             "alt": "Hands tearing open a Flow Formula sachet"
           }
@@ -493,6 +503,7 @@
         "photo_pour": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0001_Mix.jpg",
             "image_asset": "ff-step-2.webp",
             "alt": "Pink powder being poured into a glass of water"
           }
@@ -500,6 +511,7 @@
         "photo_flow": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0000_Flow.jpg",
             "image_asset": "ff-step-3.webp",
             "alt": "A glass of the finished pink drink"
           }
@@ -560,21 +572,10 @@
     "ugc": {
       "type": "ff-ugc",
       "blocks": {
-        "post_1": {
-          "type": "post",
-          "settings": {
-            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
-            "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post",
-            "cta_label": "Shop now",
-            "cta_link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
-            "cta_style": "teal"
-          }
-        },
         "post_2": {
           "type": "post",
           "settings": {
-            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+            "video": "shopify://files/videos/Introduction Flow Formula.mp4",
             "image_asset": "ff-ugc-1.webp",
             "alt": "Customer post",
             "cta_label": "",
@@ -584,6 +585,7 @@
         },
         "post_3": {
           "type": "post",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-2.webp",
@@ -595,6 +597,7 @@
         },
         "post_4": {
           "type": "post",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-1.webp",
@@ -606,7 +609,6 @@
         }
       },
       "block_order": [
-        "post_1",
         "post_2",
         "post_3",
         "post_4"

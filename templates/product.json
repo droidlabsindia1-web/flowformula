@@ -492,8 +492,8 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "the inositol foundation",
-            "text": "4,000 mg Myo-Inositol and 100 mg D-Chiro Inositol, two naturally occuring fprms of inositol in a 40:1 ratio."
+            "title": "You’re Thinking About Fertility",
+            "text": "For women considering fertility as part of their wider nutritional priorities. Zinc contributes to normal fertility and reproduction."
           }
         },
         "ingredient_Gdfigd": {
@@ -502,8 +502,8 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "10 vitamins and minerals",
-            "text": "Folate, B12, biotin, K2, b6, D3, chromium, calcium, zinc, and magnesium, each with its dose and NRV on the label."
+            "title": "Hormonal Health is On Your Mind",
+            "text": "Vitamin B6 contributes to the regulation of hormonal activity, while chromium contributes to the maintenance of normal blood glucose levels."
           }
         },
         "ingredient_NMbprA": {
@@ -512,8 +512,8 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "botanicals, CoQ10 and glycine",
-            "text": "Turmeric, cinnamon, green tea and black pepper extract, plus 20 mg CoQ10 and 100 mg glycine."
+            "title": "You Want a Less Complicated Routine",
+            "text": "One pre-portioned daily sachet to mix into water, without measuring out powder or counting tablets. For women who want taking their supplement to feel straightforward."
           }
         },
         "ingredient_fVe4Rr": {
@@ -522,8 +522,8 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "5 friendly bacteria strains",
-            "text": "L. acidophilus, L. plantarum, L. rhamnosus, L. casei and L. helveticus, 1 billion CFU of each. confirm CFU basis"
+            "title": "Your Days Ask a lot of You",
+            "text": "For women fitting work, family, plans and time for themselves into the week. Magnesium contributes to a reduction of tiredness and fatigue, while vitamin B12 contributes to normal energy-yielding metabolism."
           }
         }
       },
@@ -560,7 +560,7 @@
         "ingredient_fVe4Rr"
       ],
       "settings": {
-        "heading": "what's in one sachet",
+        "heading": "For Women Who Want a Simpler Daily Routine.",
         "lead": "",
         "anchor_id": "ingredients",
         "speed": 40,
@@ -587,7 +587,7 @@
           "settings": {
             "name": "Myo-inositol",
             "amount": "4,000 mg",
-            "description": "<p>Naturally occurs in our body and supports insulin sensitivity and hormone regulation at the cellular level.</p>"
+            "description": "<p>One of the two forms of inositol in Flow Formula. Each sachet pairs 4,000 mg of myo-inositol with 100 mg of D-chiro inositol, providing a 40:1 ratio.</p>"
           }
         },
         "ingredient_d_chiro_inositol": {
@@ -595,103 +595,175 @@
           "settings": {
             "name": "D-Chiro-Inositol",
             "amount": "100 mg",
-            "description": "<p>Works alongside myo-inositol in the body's natural 40:1 ratio to support healthy insulin signalling.</p>"
+            "description": "<p>The second form of inositol in our formula. Each sachet contains 100 mg of D-chiro inositol alongside 4,000 mg of myo-inositol.</p>"
           }
         },
         "ingredient_vitamin_b6": {
           "type": "ingredient",
           "settings": {
-            "name": "Vitamin B6",
-            "amount": "",
-            "description": "<p>Contributes to the regulation of hormonal activity and the reduction of tiredness and fatigue.</p>"
-          }
-        },
-        "ingredient_folate": {
-          "type": "ingredient",
-          "settings": {
             "name": "Folate",
-            "amount": "",
-            "description": "<p>Contributes to normal blood formation and the reduction of tiredness and fatigue.</p>"
+            "amount": "400 μg",
+            "description": "<p>Provided as calcium L-5-methyltetrahydrofolate, a form of 5-MTHF. Folate contributes to normal blood formation and the reduction of tiredness and fatigue.</p>"
           }
         },
         "ingredient_selenium": {
           "type": "ingredient",
           "settings": {
-            "name": "Selenium",
-            "amount": "",
-            "description": "<p>Contributes to normal thyroid function and helps protect cells from oxidative stress.</p>"
+            "name": "Vitamin B12",
+            "amount": "10 μg",
+            "description": "<p>Provided as methylcobalamin. Vitamin B12 contributes to normal energy-yielding metabolism and the reduction of tiredness and fatigue.</p>"
           }
         },
         "ingredient_zinc": {
           "type": "ingredient",
           "settings": {
-            "name": "Zinc",
-            "amount": "",
-            "description": "<p>Contributes to normal fertility and reproduction and the maintenance of normal skin and hair.</p>"
+            "name": "Biotin",
+            "amount": "100 μg",
+            "description": "<p>Biotin contributes to the maintenance of normal hair and skin. Each daily sachet provides 100 µg</p>"
           }
         },
         "ingredient_alpha_lipoic_acid": {
           "type": "ingredient",
           "settings": {
-            "name": "Alpha Lipoic Acid",
-            "amount": "",
-            "description": "<p>An antioxidant made naturally in the body that supports cellular energy production.</p>"
+            "name": "Vitamin K2 MK7",
+            "amount": "90 μg",
+            "description": "<p>Provided as menaquinone-7, also known as MK-7. Vitamin K contributes to the maintenance of normal bones.</p>"
           }
         },
         "ingredient_chromium": {
           "type": "ingredient",
           "settings": {
-            "name": "Chromium",
-            "amount": "",
-            "description": "<p>Contributes to the maintenance of normal blood glucose levels.</p>"
+            "name": "Vitamin B6",
+            "amount": "2.8 mg",
+            "description": "<p>Provided as pyridoxal-5′-phosphate, also known as P5P. Vitamin B6 contributes to the regulation of hormonal activity.</p>"
           }
         },
         "ingredient_coenzyme_q10": {
           "type": "ingredient",
           "settings": {
-            "name": "Coenzyme Q10",
-            "amount": "",
-            "description": "<p>Found in every cell, where it plays a key part in turning food into energy.</p>"
+            "name": "Vitamin D3",
+            "amount": "25 μg",
+            "description": "<p>Provided as cholecalciferol, a form of vitamin D. Vitamin D contributes to the normal function of the immune system and the maintenance of normal muscle function.</p>"
           }
         },
         "ingredient_l_glutamine": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Glutamine",
-            "amount": "",
-            "description": "<p>An amino acid that fuels the cells lining the gut.</p>"
+            "name": "Chromium",
+            "amount": "200 μg",
+            "description": "<p>Provided as chromium picolinate. Chromium contributes to the maintenance of normal blood glucose levels and normal macronutrient metabolism.</p>"
+          }
+        },
+        "ingredient_n6cx4K": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Calcium",
+            "amount": "120 mg",
+            "description": "<p>Provided as calcium carbonate. Calcium is needed for the maintenance of normal bones and contributes to normal muscle function.</p>"
           }
         },
         "ingredient_l_lysine": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Lysine",
-            "amount": "",
-            "description": "<p>An essential amino acid the body uses to build proteins, including collagen.</p>"
+            "name": "Zinc",
+            "amount": "10 mg",
+            "description": "<p>Provided as zinc bisglycinate. Zinc contributes to normal fertility and reproduction, and to the maintenance of normal skin, hair and nails.</p>"
           }
         },
         "ingredient_l_carnitine_tartrate": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Carnitine Tartrate",
-            "amount": "",
-            "description": "<p>Helps carry fatty acids into cells so they can be used for energy.</p>"
+            "name": "Magnesium",
+            "amount": "120 mg",
+            "description": "<p>Provided as magnesium bisglycinate. Magnesium contributes to normal muscle function and a reduction of tiredness and fatigue.</p>"
           }
         },
         "ingredient_l_threonine": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Threonine",
-            "amount": "",
-            "description": "<p>An essential amino acid used to build proteins in skin, connective tissue and the gut lining.</p>"
+            "name": "Cinnamon Bark Extract",
+            "amount": "16.67 mg",
+            "description": "<p>A 30:1 extract from <em>Cinnamomum cassia</em> bark. Each sachet provides 16.67 mg of extract, equivalent to 500 mg of cinnamon bark.</p>"
           }
         },
         "ingredient_l_tryptophan": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Tryptophan",
-            "amount": "",
-            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
+            "name": "BioPerine® Black Pepper Extract",
+            "amount": "5 mg",
+            "description": "<p>BioPerine® is a branded extract of black pepper fruit, <em>Piper nigrum</em>. Each daily sachet contains 5 mg.</p>"
+          }
+        },
+        "ingredient_bFF6wW": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Green Tea Extract",
+            "amount": "50 mg",
+            "description": "<p>A 10:1 extract from <em>Camellia sinensis</em> leaves, equivalent to 500 mg of green tea per sachet. Standardised to contain 47.5 mg of polyphenols, including 22.5 mg of EGCG.</p>"
+          }
+        },
+        "ingredient_YxRqHA": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Turmeric Extract",
+            "amount": "75 mg",
+            "description": "<p>A 20:1 extract from turmeric rhizome, providing the equivalent of 1,500 mg of turmeric per sachet. Standardised to contain 71.25 mg of curcuminoids.</p>"
+          }
+        },
+        "ingredient_xhinwE": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Glycine",
+            "amount": "100 mg",
+            "description": "<p>Glycine is an amino acid. Each daily sachet provides 100 mg.</p>"
+          }
+        },
+        "ingredient_TedUJF": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Co Enzyme Q10",
+            "amount": "20 mg",
+            "description": "<p>Also known as CoQ10, our coenzyme Q10 is included in its ubiquinone form. Each daily sachet provides 20 mg.</p>"
+          }
+        },
+        "ingredient_NpHkrr": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactobacillus acidophilus",
+            "amount": "1 Billion CFU",
+            "description": "<p>A lactic acid bacterium used in cultured foods. Each daily sachet provides 1 billion CFU as part of Flow Formula’s blend of five bacterial cultures.</p>"
+          }
+        },
+        "ingredient_acH4gF": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactiplantibacillus plantarum",
+            "amount": "1 Billion CFU",
+            "description": "<p>A bacterial species found in fermented plant foods, including vegetables. Each daily sachet contains 1 billion CFU of this culture, previously known as <em>Lactobacillus plantarum</em>.</p>"
+          }
+        },
+        "ingredient_jDR9BP": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactobacillus rhamnosus",
+            "amount": "1 Billion CFU",
+            "description": "<p>Previously known as <em>Lactobacillus rhamnosus</em>, this is one of the five bacterial species in our formulation. Each daily sachet provides 1 billion CFU.</p>"
+          }
+        },
+        "ingredient_BBkAJ4": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactobacillus Casei",
+            "amount": "1 Billion CFU",
+            "description": "<p>A lactic acid bacterium associated with food fermentation, previously known as <em>Lactobacillus casei</em>. Our formula includes 1 billion CFU in every daily sachet.</p>"
+          }
+        },
+        "ingredient_8efzHN": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactobacillus Helveticus",
+            "amount": "1 Billion CFU",
+            "description": "<p>A bacterial species traditionally used as a fermentation culture. Each daily sachet provides 1 billion CFU alongside the four other bacterial cultures in our blend.&nbsp;</p>"
           }
         }
       },
@@ -699,21 +771,30 @@
         "ingredient_myo_inositol",
         "ingredient_d_chiro_inositol",
         "ingredient_vitamin_b6",
-        "ingredient_folate",
         "ingredient_selenium",
         "ingredient_zinc",
         "ingredient_alpha_lipoic_acid",
         "ingredient_chromium",
         "ingredient_coenzyme_q10",
         "ingredient_l_glutamine",
+        "ingredient_n6cx4K",
         "ingredient_l_lysine",
         "ingredient_l_carnitine_tartrate",
         "ingredient_l_threonine",
-        "ingredient_l_tryptophan"
+        "ingredient_l_tryptophan",
+        "ingredient_bFF6wW",
+        "ingredient_YxRqHA",
+        "ingredient_xhinwE",
+        "ingredient_TedUJF",
+        "ingredient_NpHkrr",
+        "ingredient_acH4gF",
+        "ingredient_jDR9BP",
+        "ingredient_BBkAJ4",
+        "ingredient_8efzHN"
       ],
       "settings": {
-        "heading": "[count] powerful, bioavailable ingredients",
-        "text": "<p>All our active ingredients are formulated for maximum absorption to restore your body’s hormonal baseline back to harmony.</p>",
+        "heading": "18 key ingredients. One daily sachet.",
+        "text": "<p><strong>A thoughtfully formulated blend of inositols, vitamins, minerals and botanicals. Carefully selected forms &nbsp;brought together in one simple daily ritual.</strong></p>",
         "label": "Hero ingredients",
         "open_first": true,
         "allow_multiple": false,
@@ -789,6 +870,7 @@
         "photo_tear": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0002_Measure.jpg",
             "image_asset": "ff-step-1.webp",
             "alt": "Hands tearing open a Flow Formula sachet"
           }
@@ -796,6 +878,7 @@
         "photo_pour": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0001_Mix.jpg",
             "image_asset": "ff-step-2.webp",
             "alt": "Pink powder being poured into a glass of water"
           }
@@ -803,6 +886,7 @@
         "photo_flow": {
           "type": "photo",
           "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0000_Flow.jpg",
             "image_asset": "ff-step-3.webp",
             "alt": "A glass of the finished pink drink"
           }
@@ -838,8 +922,8 @@
         "step_flow"
       ],
       "settings": {
-        "heading": "Read. Mix. Repeat.",
-        "lead": "A simple 3-step ritual to help you stay consistent with your wellness, wherever life takes you",
+        "heading": "Tear. Mix. Repeat.",
+        "lead": "A simple daily ritual to help you stay consistent, wherever life takes you.",
         "banner_image_asset": "ff-lifestyle-banner.webp",
         "banner_alt": "Take it at home, at work, on the go or while travelling. The right nutrition, a healthier you.",
         "heading_color": "",
@@ -867,51 +951,51 @@
           "type": "step",
           "settings": {
             "title": "Day 1",
-            "text": "<p>The good bacteria get to work, kickstarting your gut microbiome and digestive balance.‡</p>"
+            "text": "<p><strong>A new beginning.</strong>&nbsp;</p><p>Your first glass of Flow Formula. A simpler approach to supplementation and a moment in your day reserved entirely for you.</p>"
           }
         },
         "step_day_3": {
           "type": "step",
           "settings": {
             "title": "Day 3",
-            "text": "<p>Less bloat, smoother digestion, and noticeably better daily comfort.‡</p>"
+            "text": "<p><strong>Finding your rhythm.</strong>&nbsp;</p><p>Alongside your morning breakfast or a quiet moment at your desk, your daily ritual begins to find its place.</p>"
           }
         },
         "step_day_5": {
           "type": "step",
           "settings": {
             "title": "Day 5",
-            "text": "<p>Your body settles into a steadier rhythm gut and feminine wellness working in sync.‡</p>"
+            "text": "<p><strong>Wellness that moves with you.</strong><br/></p><p>From slower mornings at home to days spent on the go, your ritual travels effortlessly with you.</p>"
           }
         },
         "step_day_7": {
           "type": "step",
           "settings": {
             "title": "Day 7",
-            "text": "<p>Ongoing support for gut harmony, vaginal flora balance, and everyday wellness.‡</p>"
+            "text": "<p><strong>A week of choosing yourself.</strong>&nbsp;</p><p>Seven days of small, intentional moments. The beginning of a lasting commitment to your wellbeing.</p>"
           }
         },
         "feature_support": {
           "type": "feature",
           "settings": {
-            "title": "Women's probiotic support",
-            "text": "<p>Science-backed probiotic strains that support digestive health, urinary tract balance, immune function, and overall wellness.</p>",
+            "title": "considered formulation",
+            "text": "<p>Every ingredient, form and quantity carefully considered in the creation of Flow Formula.</p>",
             "icon": "sparkle"
           }
         },
         "feature_health": {
           "type": "feature",
           "settings": {
-            "title": "Digestive & feminine health",
-            "text": "<p>Built for women to promote digestive comfort and urinary tract health, without artificial fillers or harsh ingredients.</p>",
+            "title": "designed around you",
+            "text": "<p>Individually portioned sachets that transition effortlessly from your bedside to your handbag.</p>",
             "icon": "heart"
           }
         },
         "feature_how": {
           "type": "feature",
           "settings": {
-            "title": "How to take it",
-            "text": "<p>Take one capsule daily with water, preferably with a meal. Easy to add to your routine no refrigeration required.</p>",
+            "title": "your daily ritual",
+            "text": "<p>Simply mix one sachet with water and enjoy once daily. A moment of wellness, entirely yours.</p>",
             "icon": "clock"
           }
         }
@@ -926,8 +1010,9 @@
         "feature_how"
       ],
       "settings": {
-        "heading": "One Capsule. Once a Day. That's It.",
-        "text": "<p>Women's Probiotic delivers 50 billion CFUs from 6 targeted strains, plus cranberry and D-Mannose for urinary tract support in one easy-to-swallow capsule.</p><p>No horse pills. No complicated routine. No aftertaste. Just real support for your gut, your immunity, and your day-to-day comfort.‡</p>",
+        "heading": "a ritual of your own.",
+        "text": "<p>Some mornings, there’s time to linger over breakfast. On others, you’re already reaching for your keys. We created Flow Formula for both.</p><p>A considered approach to women’s daily wellness, bringing together the precision of formulation with the simplicity of a ritual that moves with you.</p>",
+        "image": "shopify://shop_images/FF_PDP_Page_One_Sachet.jpg",
         "image_alt": "",
         "image_width": 295,
         "image_width_mobile": 220,
@@ -1080,11 +1165,11 @@
         "theirs_6"
       ],
       "settings": {
-        "ours_image": "shopify://shop_images/5.jpg",
+        "ours_image": "shopify://shop_images/FF_PDP_Page_Comparison__0001_Us.jpg",
         "ours_image_asset": "ff-sachet.webp",
         "ours_name": "Flow\nFormula",
         "ours_tag": "The old way",
-        "theirs_image": "shopify://shop_images/Flow_Formula_Website_Design_and_Development_Brief.jpg",
+        "theirs_image": "shopify://shop_images/FF_PDP_Page_Comparison__0000_Them.jpg",
         "theirs_image_asset": "ff-sachet.webp",
         "theirs_mask_label": true,
         "theirs_name": "Other\nProduct",
@@ -1142,7 +1227,8 @@
         "text": "<p>Disclaimer: Most probiotics aren't built for vaginal health — they're gut formulas with a different label. With 50 billion CFUs from 6 diverse strains, this everyday probiotic was made to support wellness and a healthy gut microbiome. Each capsule contains a blend of probiotics, prebiotics, and cranberry.</p>",
         "button_label": "Try It Risk-Free - 60 Days to Decide",
         "button_link": "",
-        "image": "shopify://shop_images/gallery-7.png",
+        "image": "shopify://shop_images/FF_60_days_1258x967__1.png",
+        "image_mobile": "shopify://shop_images/FF_60_days_1258x967__1.png",
         "image_alt": "",
         "image_ratio": "16 / 12.3",
         "image_position": "right",
@@ -1284,6 +1370,7 @@
         "review_5",
         "review_6"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Why people love us",
         "lead": "",
@@ -1312,18 +1399,7 @@
         "post_1": {
           "type": "post",
           "settings": {
-            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
-            "image_asset": "ff-ugc-1.webp",
-            "alt": "Customer post",
-            "cta_label": "",
-            "cta_link": "",
-            "cta_style": "teal"
-          }
-        },
-        "post_2": {
-          "type": "post",
-          "settings": {
-            "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+            "video": "shopify://files/videos/Introduction Flow Formula.mp4",
             "image_asset": "ff-ugc-1.webp",
             "alt": "Customer post",
             "cta_label": "",
@@ -1333,6 +1409,7 @@
         },
         "post_3": {
           "type": "post",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-2.webp",
@@ -1344,6 +1421,7 @@
         },
         "post_4": {
           "type": "post",
+          "disabled": true,
           "settings": {
             "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
             "image_asset": "ff-ugc-1.webp",
@@ -1356,13 +1434,12 @@
       },
       "block_order": [
         "post_1",
-        "post_2",
         "post_3",
         "post_4"
       ],
       "settings": {
-        "heading": "Results actually\nworth posting",
-        "lead": "Join the community that trust us",
+        "heading": "Testimonials",
+        "lead": "",
         "autoplay": true,
         "background": "#ffb3ab",
         "heading_color": "",
