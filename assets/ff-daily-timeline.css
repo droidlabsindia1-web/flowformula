@@ -141,8 +141,8 @@
    collapse to nothing and slide open (0fr -> 1fr) when revealed.
 
    While pinned the inner box keeps the fully open height (measured by the
-   JS) as its min-height, so the text and image hold still and the timeline
-   grows down from its first step. */
+   JS) as its min-height, so the text and image hold still. On desktop the
+   timeline stays centred beside them and grows outwards as steps open. */
 .ff .timeline-sec__pin.is-pinned > .timeline-sec__pin-inner {
   position: sticky;
   display: flex;
@@ -150,9 +150,6 @@
 }
 .ff .timeline-sec__pin.is-pinned > .timeline-sec__pin-inner > .timeline-sec__grid {
   flex: 1 0 auto;
-}
-.ff .timeline-sec__pin.is-pinned .timeline-sec__grid > :last-child {
-  align-self: start;
 }
 
 .ff .timeline-sec[data-reveal-ready] .timeline-sec__step-body {
