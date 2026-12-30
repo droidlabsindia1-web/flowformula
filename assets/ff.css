@@ -275,7 +275,7 @@ html:has(.ff) {
   object-fit: cover;
 }
 .ff .brand__word {
-  width: 180px;
+  width: 240px;
   height: 70px;
   object-fit: contain;
 }
@@ -1643,7 +1643,7 @@ html:has(.ff) {
     scroll-padding-inline: 16px;
   }
   .ff .brand__word {
-    width: 160px;
+    width: 180px;
     height: 70px;
   }
 
