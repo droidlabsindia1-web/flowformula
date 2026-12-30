@@ -1,0 +1,40 @@
+/* Curved marquee (sections/ff-curved-marquee.liquid) */
+.ff-curved-marquee-wrap {
+  position: relative;
+  z-index: 1;
+  pointer-events: none; /* clicks reach the hero under the overlap */
+}
+.ff .curved-marquee {
+  position: relative;
+  height: var(--cm-h);
+  overflow: hidden;
+}
+.ff .curved-marquee__svg {
+  width: 100%;
+  height: 100%;
+}
+.ff .curved-marquee__band {
+  fill: var(--cm-bg);
+}
+.ff .curved-marquee__below {
+  fill: var(--cm-below);
+}
+.ff .curved-marquee__text {
+  fill: var(--cm-c);
+  font-family: var(--font-sans);
+  font-size: var(--cm-fs);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  white-space: pre;
+}
+.ff .curved-marquee__measure {
+  visibility: hidden;
+}
+@media (max-width: 767px) {
+  .ff .curved-marquee {
+    height: var(--cm-h-m);
+  }
+  .ff .curved-marquee__text {
+    font-size: var(--cm-fs-m);
+  }
+}

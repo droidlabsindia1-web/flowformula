@@ -9,8 +9,144 @@
  */
 {
   "sections": {
+    "ff_marquee": {
+      "type": "ff-marquee",
+      "blocks": {
+        "item_ingredients": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/feda1f919a3670b896116738161a3a74.png",
+            "text": "18 clinically-dosed ingredients"
+          }
+        },
+        "item_sachets": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/de80454eac896248e6df8d33b6819f78.png",
+            "text": "30 daily sachets per box"
+          }
+        },
+        "item_tested": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/f9119b7551b83db68bf8ef9d1ef94aea.png",
+            "text": "Third-party lab tested"
+          }
+        },
+        "item_cancel": {
+          "type": "item",
+          "settings": {
+            "icon_image": "shopify://shop_images/fc895ba2625c240b092ea4ba1dd000b3.png",
+            "text": "Pause or cancel anytime"
+          }
+        }
+      },
+      "block_order": [
+        "item_ingredients",
+        "item_sachets",
+        "item_tested",
+        "item_cancel"
+      ],
+      "settings": {
+        "symbol": "✨",
+        "speed": 45,
+        "speed_mobile": 40,
+        "background": "#FFB3AB",
+        "text_color": "#1A1E37",
+        "font_size": 14,
+        "font_size_mobile": 12,
+        "letter_spacing": 0.6,
+        "bar_padding": 8,
+        "anchor_id": "",
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
+      }
+    },
+    "ff_hero_slider": {
+      "type": "ff-hero-slider",
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/FF_Hero_Banner_2782x1844__0002_Flow_Formula_Model_17-12-26_-46.jpg",
+            "image_mobile": "shopify://shop_images/FF_Hero_Banner_846x1650__0001_Flow_Formula_Model_17-12-26_-47.jpg",
+            "subtitle": "",
+            "heading": "One sachet. Your daily wellness, simplified.",
+            "text": "<p>Women’s health has been overlooked for far too long. Flow Formula brings the daily essentials together in one simple sachet, so feeling like yourself is easy.</p>",
+            "button_label": "Shop now",
+            "link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "overlay_opacity": 35
+          }
+        }
+      },
+      "block_order": [
+        "slide_1"
+      ],
+      "settings": {
+        "label": "Featured",
+        "autoplay": true,
+        "autoplay_speed": 5,
+        "height": "78vh",
+        "height_mobile": "82svh",
+        "heading_size": 60,
+        "heading_size_mobile": 40,
+        "text_size": 20,
+        "text_size_mobile": 16,
+        "overlay_color": "#1A1E37",
+        "button_background": "#65C2C5",
+        "button_text_color": "#1A1E37",
+        "anchor_id": "",
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
+      }
+    },
+    "ff_curved_marquee": {
+      "type": "ff-curved-marquee",
+      "settings": {
+        "text": "One sachet • Your daily wellness, simplified • Read. Mix. Repeat. • Free UK shipping on every order",
+        "speed": 45,
+        "curve": 42,
+        "curve_mobile": 16,
+        "band": 32,
+        "band_mobile": 20,
+        "overlap": 94,
+        "overlap_mobile": 46,
+        "background": "#FFB3AB",
+        "text_color": "#1A1E37",
+        "background_below": "#F4EDE3",
+        "font_size": 24,
+        "font_size_mobile": 16,
+        "anchor_id": "",
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
+      }
+    },
     "ff_about_hero_dkNreB": {
       "type": "ff-about-hero",
+      "disabled": true,
       "name": "FF about hero",
       "settings": {
         "heading": "One sachet. Your daily wellness, simplified.",
@@ -175,6 +311,7 @@
         "item_tested",
         "item_cancel"
       ],
+      "disabled": true,
       "settings": {
         "show_on_mobile": true,
         "background": "",
@@ -1165,6 +1302,9 @@
     }
   },
   "order": [
+    "ff_marquee",
+    "ff_hero_slider",
+    "ff_curved_marquee",
     "ff_about_hero_dkNreB",
     "hero",
     "trust_bar",

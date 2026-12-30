@@ -1,0 +1,375 @@
+{%- comment -%}
+  Full-width hero slider, after Nature Spell's hero-section-with-cta. Its curved
+  text is a separate section here: ff-curved-marquee.
+{%- endcomment -%}
+{%- render 'section-spacing', section: section -%}
+{%- render 'ff-assets' -%}
+{{ 'ff-hero-slider.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ff-hero-slider.js' | asset_url }}" defer="defer"></script>
+
+{%- assign s = section.settings -%}
+<section
+  class="hero-slider"
+  {% if s.anchor_id != blank %}id="{{ s.anchor_id | handleize }}"{% endif %}
+  aria-label="{{ s.label | escape }}"
+  style="--hs-h: {{ s.height }}; --hs-h-m: {{ s.height_mobile }}; --hs-fs: {{ s.heading_size }}px; --hs-fs-m: {{ s.heading_size_mobile }}px; --hs-ts: {{ s.text_size }}px; --hs-ts-m: {{ s.text_size_mobile }}px; --hs-tint: {{ s.overlay_color }}; --hs-btn: {{ s.button_background }}; --hs-btn-c: {{ s.button_text_color }};"
+  data-ff-hero-slider
+  data-autoplay="{{ s.autoplay }}"
+  data-speed="{{ s.autoplay_speed }}"
+>
+  <div class="hero-slider__track" data-track{% if section.blocks.size > 1 %} tabindex="0"{% endif %}>
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign desktop = b.image | default: b.image_mobile
+        assign mobile = b.image_mobile | default: b.image
+        assign focal = desktop.presentation.focal_point | default: 'center'
+        assign focal_m = mobile.presentation.focal_point | default: 'center'
+        assign heading_tag = 'h2'
+        if forloop.first
+          assign heading_tag = 'h1'
+        endif
+      -%}
+      <div
+        class="hero-slider__slide"
+        style="--hs-c: {{ b.text_color }}; --hs-c-m: {{ b.text_color_mobile }}; --hs-shade: {{ b.overlay_opacity | divided_by: 100.0 }}; --hs-pos: {{ focal }}; --hs-pos-m: {{ focal_m }};"
+        {{ block.shopify_attributes }}
+      >
+        {%- if desktop != blank -%}
+          <picture>
+            <source
+              media="(max-width: 767px)"
+              srcset="{{ mobile | image_url: width: 480 }} 480w, {{ mobile | image_url: width: 800 }} 800w, {{ mobile | image_url: width: 1200 }} 1200w"
+              sizes="100vw"
+            >
+            <img
+              class="hero-slider__img"
+              src="{{ desktop | image_url: width: 1600 }}"
+              srcset="{{ desktop | image_url: width: 1000 }} 1000w, {{ desktop | image_url: width: 1600 }} 1600w, {{ desktop | image_url: width: 2400 }} 2400w"
+              sizes="100vw"
+              width="{{ desktop.width }}"
+              height="{{ desktop.height }}"
+              alt="{{ desktop.alt | escape }}"
+              draggable="false"
+              {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+            >
+          </picture>
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'hero-slider__img hero-slider__placeholder' }}
+        {%- endif -%}
+        <div class="hero-slider__shade" aria-hidden="true"></div>
+
+        {%- if b.link != blank -%}
+          <a class="hero-slider__link" href="{{ b.link }}" aria-label="{{ b.button_label | default: b.heading | default: 'View more' | escape }}" draggable="false"></a>
+        {%- endif -%}
+
+        <div class="hero-slider__content">
+          <div class="hero-slider__copy">
+            {%- if b.subtitle != blank -%}<p class="hero-slider__subtitle">{{ b.subtitle | escape }}</p>{%- endif -%}
+            {%- if b.heading != blank -%}<{{ heading_tag }} class="hero-slider__title">{{ b.heading | escape | newline_to_br }}</{{ heading_tag }}>{%- endif -%}
+            {%- if b.text != blank -%}<div class="hero-slider__text">{{ b.text }}</div>{%- endif -%}
+          </div>
+          {%- comment -%} The link above covers the whole slide, so this is only its label. {%- endcomment -%}
+          {%- if b.button_label != blank -%}
+            <span class="hero-slider__btn" aria-hidden="true">{{ b.button_label | escape }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FF hero slider",
+  "class": "ff",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Accessible name",
+      "default": "Featured"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "Change slides automatically",
+      "default": true,
+      "info": "Only applies with two or more slides."
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "Time per slide",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 5,
+      "unit": "s"
+    },
+    {
+      "type": "header",
+      "content": "Size"
+    },
+    {
+      "type": "text",
+      "id": "height",
+      "label": "Height on desktop",
+      "default": "78vh",
+      "info": "Any CSS height, e.g. 78vh or 700px."
+    },
+    {
+      "type": "text",
+      "id": "height_mobile",
+      "label": "Height on mobile",
+      "default": "82svh",
+      "info": "Any CSS height, e.g. 82svh or 640px."
+    },
+    {
+      "type": "range",
+      "id": "heading_size",
+      "label": "Heading size on desktop",
+      "min": 28,
+      "max": 96,
+      "step": 2,
+      "default": 60,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "heading_size_mobile",
+      "label": "Heading size on mobile",
+      "min": 24,
+      "max": 64,
+      "step": 2,
+      "default": 40,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "text_size",
+      "label": "Text size on desktop",
+      "min": 12,
+      "max": 28,
+      "step": 1,
+      "default": 20,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "text_size_mobile",
+      "label": "Text size on mobile",
+      "min": 12,
+      "max": 24,
+      "step": 1,
+      "default": 16,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "overlay_color",
+      "label": "Image tint",
+      "default": "#1A1E37"
+    },
+    {
+      "type": "color",
+      "id": "button_background",
+      "label": "Button",
+      "default": "#65C2C5"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text",
+      "default": "#1A1E37"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "paragraph",
+      "content": "Margin is space outside the section. Padding is space inside it."
+    },
+    {
+      "type": "range",
+      "id": "ss_margin_top",
+      "label": "Margin top on desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ss_margin_bottom",
+      "label": "Margin bottom on desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ss_margin_top_mobile",
+      "label": "Margin top on mobile",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ss_margin_bottom_mobile",
+      "label": "Margin bottom on mobile",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "ss_padding_custom",
+      "label": "Custom padding",
+      "info": "Replaces the section's own top and bottom padding.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "ss_padding_top",
+      "label": "Padding top on desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "visible_if": "{{ section.settings.ss_padding_custom }}"
+    },
+    {
+      "type": "range",
+      "id": "ss_padding_bottom",
+      "label": "Padding bottom on desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "visible_if": "{{ section.settings.ss_padding_custom }}"
+    },
+    {
+      "type": "range",
+      "id": "ss_padding_top_mobile",
+      "label": "Padding top on mobile",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.ss_padding_custom }}"
+    },
+    {
+      "type": "range",
+      "id": "ss_padding_bottom_mobile",
+      "label": "Padding bottom on mobile",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.ss_padding_custom }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image on desktop"
+        },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image on mobile",
+          "info": "Leave empty to use the desktop image."
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "textarea",
+          "id": "heading",
+          "label": "Heading",
+          "default": "One sachet. Your daily wellness, simplified."
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "Button label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "The whole slide is clickable."
+        },
+        {
+          "type": "color",
+          "id": "text_color",
+          "label": "Text on desktop",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "color",
+          "id": "text_color_mobile",
+          "label": "Text on mobile",
+          "default": "#FFFFFF"
+        },
+        {
+          "type": "range",
+          "id": "overlay_opacity",
+          "label": "Image tint strength",
+          "min": 0,
+          "max": 80,
+          "step": 5,
+          "default": 35,
+          "unit": "%"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FF hero slider",
+      "blocks": [
+        {
+          "type": "slide"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

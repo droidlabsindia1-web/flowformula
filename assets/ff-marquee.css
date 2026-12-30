@@ -1,0 +1,60 @@
+/* Straight marquee (sections/ff-marquee.liquid) */
+.ff .marquee {
+  overflow: hidden;
+  padding: var(--mq-py) 0;
+  background: var(--mq-bg);
+  color: var(--mq-c);
+}
+.ff .marquee__track {
+  display: flex;
+  width: max-content;
+  animation: ff-marquee var(--mq-time) linear infinite;
+}
+.ff .marquee__list {
+  display: flex;
+  flex-shrink: 0;
+}
+.ff .marquee__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 40px;
+  font-size: var(--mq-fs);
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: var(--mq-ls);
+  white-space: nowrap;
+}
+.ff .marquee__icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.ff .marquee__symbol {
+  font-size: 1.4em;
+}
+@keyframes ff-marquee {
+  to {
+    transform: translateX(-25%);
+  } /* one of the four lists */
+}
+@media (hover: hover) {
+  .ff .marquee:hover .marquee__track {
+    animation-play-state: paused;
+  }
+}
+@media (max-width: 767px) {
+  .ff .marquee__track {
+    animation-duration: var(--mq-time-m);
+  }
+  .ff .marquee__item {
+    margin-right: 28px;
+    font-size: var(--mq-fs-m);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ff .marquee__track {
+    animation: none;
+  }
+}

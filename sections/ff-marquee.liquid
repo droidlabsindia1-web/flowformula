@@ -1,0 +1,264 @@
+{%- comment -%}
+  Straight text marquee, after Nature Spell's marquee-section. Each item shows
+  its own icon, or the section's symbol when it has none.
+{%- endcomment -%}
+{%- render 'section-spacing', section: section -%}
+{%- render 'ff-assets' -%}
+{{ 'ff-marquee.css' | asset_url | stylesheet_tag }}
+
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+  <section
+    class="marquee"
+    {% if s.anchor_id != blank %}id="{{ s.anchor_id | handleize }}"{% endif %}
+    style="--mq-bg: {{ s.background }}; --mq-c: {{ s.text_color }}; --mq-fs: {{ s.font_size }}px; --mq-fs-m: {{ s.font_size_mobile }}px; --mq-ls: {{ s.letter_spacing }}px; --mq-py: {{ s.bar_padding }}px; --mq-time: {{ s.speed }}s; --mq-time-m: {{ s.speed_mobile }}s;"
+  >
+    <div class="marquee__track">
+      {%- comment -%} Four copies so the bar is always full; the track loops by one copy. {%- endcomment -%}
+      {%- for copy in (1..4) -%}
+        <ul class="marquee__list"{% if copy > 1 %} aria-hidden="true"{% endif %}>
+          {%- for block in section.blocks -%}
+            <li class="marquee__item" {% if copy == 1 %}{{ block.shopify_attributes }}{% endif %}>
+              {%- if block.settings.icon_image != blank -%}
+                {{ block.settings.icon_image | image_url: width: 48 | image_tag: width: 24, height: 24, alt: '', class: 'marquee__icon' }}
+              {%- elsif s.symbol != blank -%}
+                <span class="marquee__symbol" aria-hidden="true">{{ s.symbol | escape }}</span>
+              {%- endif -%}
+              <span>{{ block.settings.text | escape }}</span>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FF marquee",
+  "class": "ff",
+  "settings": [
+    {
+      "type": "text",
+      "id": "symbol",
+      "label": "Symbol between items",
+      "default": "✨",
+      "info": "Used for items without an icon."
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Loop time on desktop",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "default": 45,
+      "unit": "s",
+      "info": "Higher is slower."
+    },
+    {
+      "type": "range",
+      "id": "speed_mobile",
+      "label": "Loop time on mobile",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "default": 40,
+      "unit": "s"
+    },
+    {
+      "type": "header",
+      "content": "Style"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#FFB3AB"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#1A1E37"
+    },
+    {
+      "type": "range",
+      "id": "font_size",
+      "label": "Text size on desktop",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 14,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "font_size_mobile",
+      "label": "Text size on mobile",
+      "min": 10,
+      "max": 24,
+      "step": 1,
+      "default": 12,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "letter_spacing",
+      "label": "Letter spacing",
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "default": 0.6,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "bar_padding",
+      "label": "Space above and below the text",
+      "min": 0,
+      "max": 40,
+      "step": 1,
+      "default": 8,
+      "unit": "px"
+    },
+    {
+      "type": "text",
+      "id": "anchor_id",
+      "label": "Anchor ID"
+    },
+    {
+      "type": "header",
+      "content": "Section spacing"
+    },
+    {
+      "type": "paragraph",
+      "content": "Margin is space outside the section. Padding is space inside it."
+    },
+    {
+      "type": "range",
+      "id": "ss_margin_top",
+      "label": "Margin top on desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ss_margin_bottom",
+      "label": "Margin bottom on desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ss_margin_top_mobile",
+      "label": "Margin top on mobile",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "ss_margin_bottom_mobile",
+      "label": "Margin bottom on mobile",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "checkbox",
+      "id": "ss_padding_custom",
+      "label": "Custom padding",
+      "info": "Replaces the section's own top and bottom padding.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "ss_padding_top",
+      "label": "Padding top on desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "visible_if": "{{ section.settings.ss_padding_custom }}"
+    },
+    {
+      "type": "range",
+      "id": "ss_padding_bottom",
+      "label": "Padding bottom on desktop",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 64,
+      "visible_if": "{{ section.settings.ss_padding_custom }}"
+    },
+    {
+      "type": "range",
+      "id": "ss_padding_top_mobile",
+      "label": "Padding top on mobile",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.ss_padding_custom }}"
+    },
+    {
+      "type": "range",
+      "id": "ss_padding_bottom_mobile",
+      "label": "Padding bottom on mobile",
+      "min": 0,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.ss_padding_custom }}"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon_image",
+          "label": "Icon",
+          "info": "Shown at 24 × 24px. Square PNG or SVG works best."
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Third-party lab tested"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FF marquee",
+      "blocks": [
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
