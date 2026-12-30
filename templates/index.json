@@ -545,6 +545,36 @@
     "benefits": {
       "type": "ff-benefits",
       "blocks": {
+        "benefit_hormonal": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/FF_Icons__Hormones.png",
+            "icon_asset": "ff-icon-hormonal.webp",
+            "title": "Hormonal Activity & Fertility",
+            "tagline": "Consistency",
+            "points": "Vitamin B6 contributes to the regulation of hormonal activity.\nZinc contributes to normal fertility and reproduction",
+            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0002_Hormonal_Activity_2.jpg",
+            "image_asset": "ff-benefit-hormonal.webp",
+            "image_mobile": "shopify://shop_images/0002_Hormonal_Activity.jpg",
+            "image_mobile_asset": "ff-benefit-hormonal-m.webp",
+            "image_alt": "Cycle calendar surrounded by flowers"
+          }
+        },
+        "benefit_immune": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shopify://shop_images/FF_Icons__Immunity.png",
+            "icon_asset": "ff-icon-immune.webp",
+            "title": "Immunity & Muscles",
+            "tagline": "Stay strong",
+            "points": "Vitamins D, B6 and B12, folate and zinc contribute to the normal function of the immune system\nMagnesium and calcium contribute to normal muscle function",
+            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0000_Immunity_2.jpg",
+            "image_asset": "ff-benefit-immune.webp",
+            "image_mobile": "shopify://shop_images/0000_Immunity.jpg",
+            "image_mobile_asset": "ff-benefit-immune-m.webp",
+            "image_alt": "Pink shield with a cross, surrounded by flowers"
+          }
+        },
         "benefit_energy": {
           "type": "benefit",
           "settings": {
@@ -558,21 +588,6 @@
             "image_mobile": "shopify://shop_images/0003_Energy.jpg",
             "image_mobile_asset": "ff-benefit-energy-m.webp",
             "image_alt": "Woman stretching, feeling energised"
-          }
-        },
-        "benefit_hormonal": {
-          "type": "benefit",
-          "settings": {
-            "icon": "shopify://shop_images/FF_Icons__Hormones.png",
-            "icon_asset": "ff-icon-hormonal.webp",
-            "title": "Harmonal Activity",
-            "tagline": "Bring balance",
-            "points": "Help regulate harmones\nSupports menstrual cycle and overall balance",
-            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0002_Hormonal_Activity_2.jpg",
-            "image_asset": "ff-benefit-hormonal.webp",
-            "image_mobile": "shopify://shop_images/0002_Hormonal_Activity.jpg",
-            "image_mobile_asset": "ff-benefit-hormonal-m.webp",
-            "image_alt": "Cycle calendar surrounded by flowers"
           }
         },
         "benefit_hair": {
@@ -589,28 +604,13 @@
             "image_mobile_asset": "ff-benefit-hair-m.webp",
             "image_alt": "Woman with glowing skin"
           }
-        },
-        "benefit_immune": {
-          "type": "benefit",
-          "settings": {
-            "icon": "shopify://shop_images/FF_Icons__Immunity.png",
-            "icon_asset": "ff-icon-immune.webp",
-            "title": "Immune Function",
-            "tagline": "Stay strong",
-            "points": "Build natural immunity\nHelp your body stay resilient",
-            "image": "shopify://shop_images/FF_website_everyday_benefits_web__0000_Immunity_2.jpg",
-            "image_asset": "ff-benefit-immune.webp",
-            "image_mobile": "shopify://shop_images/0000_Immunity.jpg",
-            "image_mobile_asset": "ff-benefit-immune-m.webp",
-            "image_alt": "Pink shield with a cross, surrounded by flowers"
-          }
         }
       },
       "block_order": [
-        "benefit_energy",
         "benefit_hormonal",
-        "benefit_hair",
-        "benefit_immune"
+        "benefit_immune",
+        "benefit_energy",
+        "benefit_hair"
       ],
       "settings": {
         "heading": "Everyday",
