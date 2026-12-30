@@ -14,6 +14,9 @@
       "settings": {
         "heading": "Formulated with science you can trust",
         "text": "<p>We back everything we make with evidence, because there’s nothing more personal than your own health. Here’s what goes into every sachet, and how we check it.</p>",
+        "button_label": "",
+        "button_link": "",
+        "link_area": "button",
         "image": "shopify://shop_images/3.jpg",
         "zoom": true,
         "zoom_amount": 10,
@@ -50,7 +53,17 @@
         "text_width": 560,
         "heading_color": "#ffffff",
         "text_color": "#f4ece8",
-        "anchor_id": ""
+        "button_color": "#ffffff",
+        "anchor_id": "",
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "split": {
@@ -82,7 +95,20 @@
         "background": "#fef6f2",
         "heading_color": "#152340",
         "text_color": "#3b3b3b",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "ingredients": {
@@ -133,11 +159,24 @@
         "item_size": 16,
         "item_size_mobile": 14,
         "page_background": "#fef6f2",
-        "panel_background": "#FE696E",
+        "panel_background": "#fe696e",
         "card_background": "#ffffff",
         "heading_color": "#152340",
         "text_color": "#3b3b3b",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "quality": {
@@ -218,7 +257,20 @@
         "padding_bottom": 112,
         "padding_top_mobile": 48,
         "padding_bottom_mobile": 112,
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "standards": {
@@ -227,6 +279,7 @@
         "card_1": {
           "type": "card",
           "settings": {
+            "image": "shopify://shop_images/4-FF_PDPs__PDP_Product_Benefits_4.jpg",
             "title": "Ingredients & sourcing",
             "subtitle": "Chosen for a reason, dosed to make a difference",
             "back_text": "<ul><li>18 clinically-dosed ingredients in bioavailable forms</li><li>Every dose declared on the label, with no proprietary blends</li><li>No artificial fillers</li><li>Suitable for vegans</li></ul>",
@@ -272,7 +325,7 @@
         "card_title_case": "none",
         "gradient_top": "#fef6f2",
         "gradient_bottom": "#fef6f2",
-        "panel_background": "#FE696E",
+        "panel_background": "#fe696e",
         "heading_color": "#fef6f2",
         "description_color": "#fef6f2",
         "card_text_color": "#ffffff",
@@ -288,7 +341,16 @@
         "padding_bottom_mobile": 48,
         "margin_top": 0,
         "margin_bottom": 0,
-        "anchor_id": ""
+        "anchor_id": "",
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "video": {
@@ -321,7 +383,20 @@
         "background": "#fef6f2",
         "heading_color": "#ffffff",
         "button_color": "#ffffff",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "results": {
@@ -393,7 +468,20 @@
         "card_radius": 20,
         "card_radius_mobile": 14,
         "animate": true,
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "cta": {
@@ -404,7 +492,7 @@
         "button_label": "Shop now",
         "button_link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
         "reveal": true,
-        "fallback_background": "#FE696E",
+        "fallback_background": "#fe696e",
         "overlay_enable": true,
         "overlay_color": "#000000",
         "overlay_opacity": 20,
@@ -433,7 +521,20 @@
         "heading_color": "#ffffff",
         "text_color": "#f4ece8",
         "button_color": "#ffffff",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     }
   },
