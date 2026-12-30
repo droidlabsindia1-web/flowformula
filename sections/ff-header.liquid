@@ -53,7 +53,7 @@
     </nav>
 
     <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
-      {%- render 'dizzy-image',
+      {% comment %} {%- render 'dizzy-image',
         image: section.settings.logo_mark,
         asset: section.settings.logo_mark_asset,
         width: 180,
@@ -63,7 +63,7 @@
         sizes: '45px',
         widths: '90,180',
         priority: true
-      -%}
+      -%} {% endcomment %}
       {%- render 'dizzy-image',
         image: section.settings.logo,
         asset: section.settings.logo_asset,
