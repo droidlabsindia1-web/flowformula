@@ -58,9 +58,9 @@
   --coral-bar: #f0887a;
   --coral-title: #f88673;
   --peach: #ffb1a4;
-  --teal: #65C2C5;
+  --teal: #65c2c5;
   --teal-bright: #49d8d2;
-  --navy: #1A1E37;
+  --navy: #1a1e37;
   --navy-ink: #1a2b58;
   --cream: #fbf1ed;
   --cream-line: #edd8d2;
@@ -349,7 +349,7 @@ html:has(.ff) {
   justify-content: center;
   width: 36px;
   height: 36px;
-  color: #1A1E37;
+  color: #1a1e37;
 }
 
 .ff .nav-toggle {
@@ -606,7 +606,7 @@ html:has(.ff) {
   min-height: 34px;
   padding: 5px 4px 5px 25px;
   background: var(--mint);
-  color: #1A1E37;
+  color: #1a1e37;
   font-size: 16px;
   line-height: 18.5px;
   padding-top: 5px;
@@ -624,7 +624,7 @@ html:has(.ff) {
 }
 .ff .compare__col--ours .compare__list li::before {
   content: "✓";
-  color: #1A1E37;
+  color: #1a1e37;
 }
 .ff .compare__col--theirs .compare__list li::before {
   content: "✕";
@@ -910,7 +910,6 @@ html:has(.ff) {
   font-size: 22px;
   font-weight: 400;
   line-height: 20px;
-  letter-spacing: var(--tight);
 }
 
 /* ==========================================================================
@@ -1176,7 +1175,7 @@ html:has(.ff) {
 .ff .review__product {
   max-width: 263px;
   margin-top: -4px;
-  color: var(--ff-card, #1A1E37);
+  color: var(--ff-card, #1a1e37);
   font-size: 12px;
   font-weight: 600;
   line-height: 14.6px;
@@ -1186,7 +1185,7 @@ html:has(.ff) {
   flex: 1 0 auto;
   min-height: 100px;
   margin-top: -4px;
-  color: var(--ff-card, #1A1E37);
+  color: var(--ff-card, #1a1e37);
   font-size: 12px;
   font-weight: 500;
   line-height: 20.3px;
@@ -1261,7 +1260,7 @@ html:has(.ff) {
   place-items: center;
   width: 50px;
   height: 50px;
-  border: 1px solid #1A1E37;
+  border: 1px solid #1a1e37;
   border-radius: 50%;
   color: #2667ff;
   transition: background-color 0.2s ease;
@@ -2543,7 +2542,7 @@ html:has(.ff) {
   justify-content: space-between;
   gap: 8px;
   border-bottom: 1px solid var(--peach);
-  color: #1A1E37;
+  color: #1a1e37;
   font-size: 14px;
   font-weight: 600;
   line-height: 22.2px;
@@ -2640,7 +2639,7 @@ html:has(.ff) {
   border-left-width: 6px;
   border-radius: 10px;
   background: transparent;
-  color: #1A1E37;
+  color: #1a1e37;
   cursor: pointer;
   transition:
     background-color 0.2s ease,
@@ -2792,7 +2791,7 @@ html:has(.ff) {
   background: #fff
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M0 0h10L5 6z' fill='%23000'/%3E%3C/svg%3E")
     no-repeat right 14px center;
-  color: #1A1E37;
+  color: #1a1e37;
   font: inherit;
   font-size: 14px;
   line-height: 20px;
@@ -2836,7 +2835,7 @@ html:has(.ff) {
   object-fit: cover;
 }
 .ff .plan__delivery-caption {
-  color: #1A1E37;
+  color: #1a1e37;
   font-size: 11px;
   font-weight: 500;
   line-height: 14px;
@@ -2937,7 +2936,9 @@ html:has(.ff) {
   width: var(--qty-btn);
   color: inherit;
   cursor: pointer;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+  transition:
+    background-color 0.2s ease,
+    opacity 0.2s ease;
 }
 .ff .qty__btn:hover:not(:disabled) {
   background: rgba(21, 35, 64, 0.06);
@@ -2983,7 +2984,10 @@ html:has(.ff) {
 }
 /* Hover: lifts onto a navy offset shadow, then presses back down on click */
 .ff .btn--atc {
-  transition: filter 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    filter 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .ff .btn--atc:is(:disabled, [aria-busy="true"]):hover {
   filter: none;
@@ -3017,12 +3021,12 @@ html:has(.ff) {
   min-height: 56px;
   margin-top: 24px;
   padding: 12px 24px;
-  border: 1px solid #1A1E37;
+  border: 1px solid #1a1e37;
   border-left-width: 3px;
   border-bottom-width: 4px;
   border-radius: 28px;
   background: transparent;
-  color: #1A1E37;
+  color: #1a1e37;
   font-size: 18px;
   font-weight: 700;
   line-height: 1.2;
@@ -3104,7 +3108,7 @@ html:has(.label-modal[open]) {
   align-items: center;
   gap: var(--guar-gap, 40px);
   padding: var(--guar-py, 24px) var(--guar-px, 40px);
-  color: var(--guar-text-c, #1A1E37);
+  color: var(--guar-text-c, #1a1e37);
   text-decoration: none;
 }
 .ff .guarantee--align-center .guarantee__inner {
@@ -3132,7 +3136,7 @@ html:has(.label-modal[open]) {
 }
 .ff .guarantee__title {
   margin: 0;
-  color: var(--guar-title-c, #1A1E37);
+  color: var(--guar-title-c, #1a1e37);
   font-size: var(--guar-title-fs, 22px);
   font-weight: 600;
   line-height: 1.2;
@@ -3142,7 +3146,7 @@ html:has(.label-modal[open]) {
   text-transform: uppercase;
 }
 .ff .guarantee__text {
-  color: var(--guar-text-c, #1A1E37);
+  color: var(--guar-text-c, #1a1e37);
   font-size: var(--guar-text-fs, 16px);
   line-height: 1.35;
 }
@@ -3179,7 +3183,7 @@ html:has(.label-modal[open]) {
   gap: 10px;
   width: 100%;
   min-height: 40px;
-  color: #1A1E37;
+  color: #1a1e37;
   font-size: 16px;
   font-weight: 700;
   line-height: 22.2px;
@@ -3334,16 +3338,22 @@ html:has(.label-modal[open]) {
   outline-offset: -4px;
 }
 
+/* The track stretches every item to the tallest one; the card and its text
+   box fill that height so all boxes match. */
 .ff .ingredient {
+  display: flex;
   flex: 0 0 361px;
   min-width: 0;
 }
 .ff .ingredient__card {
   display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
   flex-direction: column;
   gap: 10px;
 }
 .ff .ingredient__img {
+  flex: none;
   width: 100%;
   height: auto;
   aspect-ratio: 361 / 251;
@@ -3352,6 +3362,7 @@ html:has(.label-modal[open]) {
 
 .ff .ingredient__body {
   display: flex;
+  flex: 1 0 auto;
   flex-direction: column;
   gap: 20px;
   min-height: 167px;
@@ -3359,7 +3370,7 @@ html:has(.label-modal[open]) {
   border-radius: 8px;
   background: var(--blush-light);
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.12);
-  color: #1A1E37;
+  color: #1a1e37;
 }
 .ff .ingredient__name {
   font-size: 22px;

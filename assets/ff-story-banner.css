@@ -144,9 +144,6 @@
   letter-spacing: var(--sb-h-ls, var(--tight));
   text-wrap: balance;
 }
-.ff .story-banner--title-lower .story-banner__title {
-  text-transform: lowercase;
-}
 
 .ff .story-banner__text {
   margin-top: 24px;
