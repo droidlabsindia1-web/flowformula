@@ -352,14 +352,14 @@
         "trust_qnPPGe": {
           "type": "trust",
           "settings": {
-            "text": "Developed with Doctors",
+            "text": "Developed with  Scientists",
             "icon": "heart"
           }
         },
         "trust_pCmiNe": {
           "type": "trust",
           "settings": {
-            "text": "60-Day Money-Back Guarantee",
+            "text": "30-Day Money-Back Guarantee",
             "icon": "shield"
           }
         }
