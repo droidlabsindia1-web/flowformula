@@ -404,6 +404,7 @@
         "benefit_energy": {
           "type": "benefit",
           "settings": {
+            "icon": "shopify://shop_images/FF_Icons__Energy.png",
             "icon_asset": "ff-icon-energy.webp",
             "title": "Energy",
             "tagline": "Feel more you",
@@ -418,6 +419,7 @@
         "benefit_hormonal": {
           "type": "benefit",
           "settings": {
+            "icon": "shopify://shop_images/FF_Icons__Hormones.png",
             "icon_asset": "ff-icon-hormonal.webp",
             "title": "Harmonal Activity",
             "tagline": "Bring balance",
@@ -432,6 +434,7 @@
         "benefit_hair": {
           "type": "benefit",
           "settings": {
+            "icon": "shopify://shop_images/FF_Icons__Hair_Skin_Nails.png",
             "icon_asset": "ff-icon-hair.webp",
             "title": "Hair, Skin & Nails",
             "tagline": "Natural radiance",
@@ -446,6 +449,7 @@
         "benefit_immune": {
           "type": "benefit",
           "settings": {
+            "icon": "shopify://shop_images/FF_Icons__Immunity.png",
             "icon_asset": "ff-icon-immune.webp",
             "title": "Immune Function",
             "tagline": "Stay strong",
@@ -468,6 +472,7 @@
         "heading": "Everyday",
         "heading_highlight": "Benifits",
         "lead": "Thoughtfully crafted to support your wellness, inside and out - every single day",
+        "note_icon": "shopify://shop_images/FF_Icons__DIgestive_Health.png",
         "note_icon_asset": "ff-icon-drop.webp",
         "note_text": "These benefits work together, helping you feel stronger, healthier and more balanced -  from the inside out.",
         "heading_color": "",
