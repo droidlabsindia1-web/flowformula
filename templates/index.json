@@ -273,7 +273,7 @@
         "trust_color": "#1A1E37",
         "button_background": "#ffffff",
         "button_text_color": "#000000",
-        "button_border_color": "#F8AA9D",
+        "button_border_color": "#59C5C5",
         "button_border_width": 3,
         "button_radius": 12,
         "button_lowercase": true,
