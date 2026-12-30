@@ -14,8 +14,16 @@
   aria-labelledby="ritual-title-{{ section.id }}"
 >
   {%- if photo_blocks.size > 0 -%}
-    <div class="ritual__gallery">
+    <div class="ritual__gallery{% if photo_blocks.size == 4 %} ritual__gallery--four{% endif %}">
       {%- for block in photo_blocks -%}
+        {%- liquid
+          assign photo_sizes = '(max-width: 767px) 50vw, 270px'
+          if photo_blocks.size == 4 and forloop.last
+            assign photo_sizes = '(max-width: 767px) 50vw, 535px'
+          elsif photo_blocks.size == 3 and forloop.last
+            assign photo_sizes = '(max-width: 767px) 100vw, 535px'
+          endif
+        -%}
         <figure class="ritual__img ritual__img--{{ forloop.index }}" {{ block.shopify_attributes }}>
           {%- render 'dizzy-image',
             image: block.settings.image,
@@ -23,7 +31,7 @@
             width: 166,
             height: 120,
             alt: block.settings.alt,
-            sizes: '(max-width: 767px) 50vw, 270px',
+            sizes: photo_sizes,
             widths: '300,540,800'
           -%}
           <span class="ritual__badge">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
@@ -105,9 +113,9 @@
     {
       "type": "photo",
       "name": "Photo",
-      "limit": 3,
+      "limit": 4,
       "settings": [
-        { "type": "paragraph", "content": "Photos are numbered in order. The third one spans the full width." },
+        { "type": "paragraph", "content": "Photos are numbered in order. With 3 photos, the third spans the full width. With 4, desktop shows three on top and the fourth full width below; mobile shows a 2x2 grid." },
         { "type": "image_picker", "id": "image", "label": "Image" },
         { "type": "text", "id": "image_asset", "label": "Fallback theme asset", "info": "Used until an image is uploaded." },
         { "type": "text", "id": "alt", "label": "Alt text" }
