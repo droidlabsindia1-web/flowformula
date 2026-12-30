@@ -33,7 +33,7 @@
       "type": "ff-header",
       "settings": {
         "logo_mark_asset": "ff-logo-mark.png",
-        "logo": "shopify://shop_images/Flow_Formula_logo__1.png",
+        "logo": "shopify://shop_images/Flow_Formula_logo.svg",
         "logo_asset": "ff-logo-wordmark.png",
         "menu": "main-menu",
         "cta_label": "Subscribe & Save",
