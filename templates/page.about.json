@@ -14,6 +14,9 @@
       "settings": {
         "heading": "Helping women feel their best, from the inside out",
         "text": "<p>Women’s health has been overlooked for far too long. Flow Formula brings the daily essentials together in one simple sachet, so feeling like yourself is easy.</p>",
+        "button_label": "",
+        "button_link": "",
+        "link_area": "button",
         "image": "shopify://shop_images/2.jpg",
         "zoom": true,
         "zoom_amount": 10,
@@ -50,7 +53,17 @@
         "text_width": 560,
         "heading_color": "#ffffff",
         "text_color": "#f4ece8",
-        "anchor_id": ""
+        "button_color": "#ffffff",
+        "anchor_id": "",
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "story": {
@@ -87,7 +100,20 @@
         "heading_color": "#fe696e",
         "text_color": "#3b3b3b",
         "strong_color": "#152340",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "values": {
@@ -163,7 +189,20 @@
         "card_background": "#fef6f2",
         "card_title_color": "#152340",
         "card_text_color": "#3b3b3b",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "ff_science_split_m6hiVe": {
@@ -193,10 +232,23 @@
         "text_size": 20,
         "text_size_mobile": 17,
         "text_width": 580,
-        "background": "#FEF6F2",
+        "background": "#fef6f2",
         "heading_color": "#152340",
-        "text_color": "#3B3B3B",
-        "anchor_id": ""
+        "text_color": "#3b3b3b",
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "video": {
@@ -204,7 +256,8 @@
       "settings": {
         "heading": "A message from our founder",
         "button_label": "Play",
-        "video": "shopify://files/videos/ec485d13abc4409ca9aecb1ea841b5e8.mov",
+        "video": "shopify://files/videos/Introduction Flow Formula.mp4",
+        "video_mobile": "shopify://files/videos/Introduction Flow Formula.mp4",
         "video_url": "",
         "overlay_enable": true,
         "overlay_color": "#000000",
@@ -229,7 +282,20 @@
         "background": "#fef6f2",
         "heading_color": "#ffffff",
         "button_color": "#ffffff",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     },
     "cta": {
@@ -270,7 +336,20 @@
         "heading_color": "#ffffff",
         "text_color": "#f4ece8",
         "button_color": "#ffffff",
-        "anchor_id": ""
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#ffb3ab",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
       }
     }
   },
