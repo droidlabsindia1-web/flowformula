@@ -3383,6 +3383,35 @@ html:has(.label-modal[open]) {
   line-height: 20.3px;
 }
 
+/* Line the cards up row by row: image, title, text. Every title row is as tall
+   as the longest title, so all descriptions start at the same height. Browsers
+   without subgrid keep the equal-height flex layout above. */
+@supports (grid-template-rows: subgrid) {
+  .ff .ingredients__track {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    grid-auto-columns: 361px;
+    grid-auto-flow: column;
+    gap: 0 40px;
+  }
+  .ff :is(.ingredient, .ingredient__card, .ingredient__body) {
+    display: grid;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ff .ingredient__card {
+    row-gap: 0;
+  }
+  .ff .ingredient__img {
+    grid-row: 1;
+    margin-bottom: 10px;
+  }
+  .ff .ingredient__body {
+    grid-row: 2 / -1;
+  }
+}
+
 /* ---------- Spacing between shared sections on the product page ----------
    Figma uses tighter gaps here than on the home page, so they key off the
    neighbouring section rather than the page. */
@@ -3691,7 +3720,8 @@ html:has(.label-modal[open]) {
     font-size: 14px;
   }
   .ff .ingredients__track {
-    gap: 16px;
+    grid-auto-columns: 270px;
+    column-gap: 16px;
     margin-top: 6px;
   }
   .ff .ingredient {
