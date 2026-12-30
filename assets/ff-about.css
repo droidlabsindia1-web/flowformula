@@ -765,7 +765,7 @@
   overflow: hidden;
   aspect-ratio: var(--av2-ratio, 19 / 10);
   border-radius: var(--av2-radius, 34px);
-  background: var(--navy, #152340);
+  background: var(--navy, #1A1E37);
 }
 .ff .about-video__media,
 .ff .about-video__poster,
@@ -783,7 +783,7 @@
 }
 .ff .about-video__placeholder {
   background: #f4ece8;
-  fill: color-mix(in srgb, #152340 30%, transparent);
+  fill: color-mix(in srgb, #1A1E37 30%, transparent);
 }
 .ff .about-video__poster--mobile,
 .ff .about-video__video--mobile {
@@ -917,7 +917,7 @@
   justify-content: center;
   aspect-ratio: var(--ac-ratio, 3 / 1);
   min-height: var(--ac-min-h, 460px);
-  background: var(--ac-fallback-bg, #152340);
+  background: var(--ac-fallback-bg, #1A1E37);
 }
 .ff .about-cta--corners-top .about-cta__frame {
   border-radius: var(--ac-radius, 34px) var(--ac-radius, 34px) 0 0;

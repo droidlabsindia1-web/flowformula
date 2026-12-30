@@ -36,7 +36,7 @@
 .ff .science-standards__panel {
   padding: var(--ss-pt, 80px) 80px var(--ss-pb, 80px);
   border-radius: var(--ss-radius, 34px);
-  background: var(--ss-panel-bg, #152340);
+  background: var(--ss-panel-bg, #1A1E37);
 }
 
 /* ---------- Heading ---------- */
@@ -120,7 +120,7 @@
   -webkit-backface-visibility: hidden;
 }
 .ff .science-standards__front {
-  background: color-mix(in srgb, var(--ss-card-c, #fff) 10%, #152340);
+  background: color-mix(in srgb, var(--ss-card-c, #fff) 10%, #1A1E37);
 }
 .ff .science-standards__img {
   position: absolute;

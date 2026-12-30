@@ -63,7 +63,7 @@
   grid-area: title;
   justify-self: center;
   max-width: var(--sp-h-w, 610px);
-  color: var(--sp-heading-c, #152340);
+  color: var(--sp-heading-c, #1A1E37);
   font-family: var(--sp-heading-font, var(--font-title));
   font-size: var(--sp-h-fs, 60px);
   font-weight: var(--sci-h-wt, 400);
@@ -112,7 +112,7 @@
   object-fit: cover;
 }
 .ff .science-split__placeholder {
-  fill: color-mix(in srgb, #152340 25%, transparent);
+  fill: color-mix(in srgb, #1A1E37 25%, transparent);
 }
 
 /* ==========================================================================
@@ -130,7 +130,7 @@
 .ff .science-ingredients__panel {
   padding: var(--si-py, 80px) 0;
   border-radius: var(--si-radius, 34px);
-  background: var(--si-panel-bg, #152340);
+  background: var(--si-panel-bg, #1A1E37);
 }
 .ff .science-ingredients__container {
   max-width: var(--si-container, 1440px);
@@ -144,7 +144,7 @@
 }
 .ff .science-ingredients__title {
   margin-bottom: 40px;
-  color: var(--si-heading-c, #152340);
+  color: var(--si-heading-c, #1A1E37);
   font-family: var(--si-heading-font, var(--font-title));
   font-size: var(--si-h-fs, 50px);
   font-weight: var(--sci-h-wt, 400);
@@ -253,7 +253,7 @@
   object-fit: cover;
 }
 .ff .science-ingredients__placeholder {
-  fill: color-mix(in srgb, #152340 25%, transparent);
+  fill: color-mix(in srgb, #1A1E37 25%, transparent);
 }
 
 /* ---------- Small laptop ---------- */
