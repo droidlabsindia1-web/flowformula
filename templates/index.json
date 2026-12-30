@@ -970,6 +970,7 @@
         "review_5",
         "review_6"
       ],
+      "disabled": true,
       "settings": {
         "heading": "Why people love us",
         "lead": "",
