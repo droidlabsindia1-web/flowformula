@@ -1643,8 +1643,8 @@ html:has(.ff) {
     scroll-padding-inline: 16px;
   }
   .ff .brand__word {
-    width: 94px;
-    height: 38px;
+    width: 160px;
+    height: 70px;
   }
 
   .ff .hero__heading {
