@@ -525,6 +525,211 @@
         "ss_padding_bottom_mobile": 40
       }
     },
+    "ff_ingredient_list_ArHrYD": {
+      "type": "ff-ingredient-list",
+      "blocks": {
+        "ingredient_qHgBhJ": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Myo-inositol",
+            "amount": "4,000 mg",
+            "description": "<p>One of the two forms of inositol in Flow Formula. Each sachet pairs 4,000 mg of myo-inositol with 100 mg of D-chiro inositol, providing a 40:1 ratio.</p>"
+          }
+        },
+        "ingredient_bXkCF3": {
+          "type": "ingredient",
+          "settings": {
+            "name": "D-Chiro-Inositol",
+            "amount": "100 mg",
+            "description": "<p>The second form of inositol in our formula. Each sachet contains 100 mg of D-chiro inositol alongside 4,000 mg of myo-inositol.</p>"
+          }
+        },
+        "ingredient_MTnVWy": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Folate",
+            "amount": "400 μg",
+            "description": "<p>Provided as calcium L-5-methyltetrahydrofolate, a form of 5-MTHF. Folate contributes to normal blood formation and the reduction of tiredness and fatigue.</p>"
+          }
+        },
+        "ingredient_a6BqMg": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Vitamin B12",
+            "amount": "10 μg",
+            "description": "<p>Provided as methylcobalamin. Vitamin B12 contributes to normal energy-yielding metabolism and the reduction of tiredness and fatigue.</p>"
+          }
+        },
+        "ingredient_hdMxJg": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Selenium",
+            "amount": "",
+            "description": "<p>Contributes to normal thyroid function and helps protect cells from oxidative stress.</p>"
+          }
+        },
+        "ingredient_zWgPim": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Zinc",
+            "amount": "",
+            "description": "<p>Contributes to normal fertility and reproduction and the maintenance of normal skin and hair.</p>"
+          }
+        },
+        "ingredient_3q3RA7": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Alpha Lipoic Acid",
+            "amount": "",
+            "description": "<p>An antioxidant made naturally in the body that supports cellular energy production.</p>"
+          }
+        },
+        "ingredient_VkyDmF": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Chromium",
+            "amount": "",
+            "description": "<p>Contributes to the maintenance of normal blood glucose levels.</p>"
+          }
+        },
+        "ingredient_ikxAaB": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Coenzyme Q10",
+            "amount": "",
+            "description": "<p>Found in every cell, where it plays a key part in turning food into energy.</p>"
+          }
+        },
+        "ingredient_4pqDqL": {
+          "type": "ingredient",
+          "settings": {
+            "name": "L-Glutamine",
+            "amount": "",
+            "description": "<p>An amino acid that fuels the cells lining the gut.</p>"
+          }
+        },
+        "ingredient_PJQ9wb": {
+          "type": "ingredient",
+          "settings": {
+            "name": "L-Lysine",
+            "amount": "",
+            "description": "<p>An essential amino acid the body uses to build proteins, including collagen.</p>"
+          }
+        },
+        "ingredient_JkqKGj": {
+          "type": "ingredient",
+          "settings": {
+            "name": "L-Carnitine Tartrate",
+            "amount": "",
+            "description": "<p>Helps carry fatty acids into cells so they can be used for energy.</p>"
+          }
+        },
+        "ingredient_3K3NGK": {
+          "type": "ingredient",
+          "settings": {
+            "name": "L-Threonine",
+            "amount": "",
+            "description": "<p>An essential amino acid used to build proteins in skin, connective tissue and the gut lining.</p>"
+          }
+        },
+        "ingredient_qVfdkD": {
+          "type": "ingredient",
+          "settings": {
+            "name": "L-Tryptophan",
+            "amount": "",
+            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_qHgBhJ",
+        "ingredient_bXkCF3",
+        "ingredient_MTnVWy",
+        "ingredient_a6BqMg",
+        "ingredient_hdMxJg",
+        "ingredient_zWgPim",
+        "ingredient_3q3RA7",
+        "ingredient_VkyDmF",
+        "ingredient_ikxAaB",
+        "ingredient_4pqDqL",
+        "ingredient_PJQ9wb",
+        "ingredient_JkqKGj",
+        "ingredient_3K3NGK",
+        "ingredient_qVfdkD"
+      ],
+      "name": "FF ingredient list",
+      "settings": {
+        "heading": "18 key ingredients. One daily sachet.",
+        "text": "<p><strong>A thoughtfully formulated blend of inositols, vitamins, minerals and botanicals. Carefully selected forms &nbsp;brought together in one simple daily ritual.</strong></p>",
+        "label": "Hero ingredients",
+        "open_first": true,
+        "allow_multiple": false,
+        "container_width": 1320,
+        "panel_width": 500,
+        "intro_width": 700,
+        "column_gap": 80,
+        "column_gap_mobile": 32,
+        "panel_position": "right",
+        "text_align": "center",
+        "text_align_mobile": "center",
+        "sticky_intro": true,
+        "margin_top": 60,
+        "margin_bottom": 0,
+        "margin_top_mobile": 60,
+        "margin_bottom_mobile": 0,
+        "padding_top": 80,
+        "padding_bottom": 80,
+        "padding_top_mobile": 50,
+        "padding_bottom_mobile": 50,
+        "show_frame": true,
+        "panel_radius": 14,
+        "row_padding": 12,
+        "line_opacity": 25,
+        "glow_strength": 55,
+        "font": "montserrat",
+        "heading_size": 50,
+        "heading_size_mobile": 34,
+        "heading_letter_spacing": -1.3,
+        "heading_line_height": 1.1,
+        "heading_lowercase": true,
+        "text_size": 18,
+        "text_size_mobile": 15,
+        "label_font": "section",
+        "label_size": 12,
+        "label_uppercase": true,
+        "name_size": 18,
+        "name_size_mobile": 16,
+        "name_weight": "500",
+        "description_size": 14,
+        "description_size_mobile": 13,
+        "background": "#FEF6F2",
+        "heading_color": "#1A1E37",
+        "text_color": "#3B3B3B",
+        "label_color": "#FE686E",
+        "name_color": "#1A1E37",
+        "amount_color": "#888888",
+        "description_color": "#3B3B3B",
+        "icon_color": "#1A1E37",
+        "line_color": "#1A1E37",
+        "panel_background": "",
+        "glow_color": "#FFB1A4",
+        "reveal": true,
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#FFB3AB",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
+      }
+    },
     "benefits": {
       "type": "ff-benefits",
       "blocks": {
@@ -1444,6 +1649,7 @@
     "trust_bar",
     "ff_split_cta_EQeWhi",
     "ff_about_video_iDgDWY",
+    "ff_ingredient_list_ArHrYD",
     "benefits",
     "ff_ingredients_BECrEa",
     "ff_science_quality_kMVdfA",
