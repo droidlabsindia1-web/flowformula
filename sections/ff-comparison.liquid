@@ -14,7 +14,7 @@
 >
   <div class="compare__box">
     <div class="compare__col compare__col--ours">
-      <div class="compare__head">
+      <div class="compare__head{% if section.settings.ours_image != blank %} compare__head--full{% endif %}">
         {%- render 'dizzy-image',
           image: section.settings.ours_image,
           asset: section.settings.ours_image_asset,
@@ -22,10 +22,12 @@
           height: 191,
           decorative: true,
           class: 'compare__pack',
-          sizes: '(max-width: 749px) 45vw, 460px',
+          sizes: '(max-width: 749px) 45vw, 480px',
           widths: '240,360,480,720,960'
         -%}
-        <h2 class="compare__name">{{ section.settings.ours_name | escape | newline_to_br }}</h2>
+        {%- if section.settings.ours_name != blank -%}
+          <h2 class="compare__name">{{ section.settings.ours_name | escape | newline_to_br }}</h2>
+        {%- endif -%}
         {%- if section.settings.ours_tag != blank -%}
           <p class="compare__tag">{{ section.settings.ours_tag | escape }}</p>
         {%- endif -%}
@@ -38,7 +40,7 @@
     </div>
 
     <div class="compare__col compare__col--theirs">
-      <div class="compare__head">
+      <div class="compare__head{% if section.settings.theirs_image != blank %} compare__head--full{% endif %}">
         {%- liquid
           assign mask = section.settings.theirs_mask_label
           assign theirs_class = 'compare__pack'
@@ -54,11 +56,13 @@
           height: 191,
           decorative: true,
           class: theirs_class,
-          sizes: '(max-width: 749px) 45vw, 460px',
+          sizes: '(max-width: 749px) 45vw, 480px',
           widths: '240,360,480,720,960'
         -%}
         {%- if mask -%}</span>{%- endif -%}
-        <h2 class="compare__name">{{ section.settings.theirs_name | escape | newline_to_br }}</h2>
+        {%- if section.settings.theirs_name != blank -%}
+          <h2 class="compare__name">{{ section.settings.theirs_name | escape | newline_to_br }}</h2>
+        {%- endif -%}
         {%- if section.settings.theirs_tag != blank -%}
           <p class="compare__tag">{{ section.settings.theirs_tag | escape }}</p>
         {%- endif -%}
@@ -89,8 +93,8 @@
     { "type": "textarea", "id": "theirs_name", "label": "Name", "info": "Line breaks are kept." },
     { "type": "text", "id": "theirs_tag", "label": "Tag" },
     { "type": "header", "content": "Product images" },
-    { "type": "range", "id": "image_height", "label": "Image height (desktop)", "min": 120, "max": 440, "step": 8, "unit": "px", "default": 320, "info": "Images also shrink to fit the column width." },
-    { "type": "range", "id": "image_height_mobile", "label": "Image height (mobile)", "min": 80, "max": 280, "step": 4, "unit": "px", "default": 200 },
+    { "type": "range", "id": "image_height", "label": "Image height (desktop)", "min": 120, "max": 440, "step": 8, "unit": "px", "default": 320, "info": "Only applies to the fallback theme asset. Uploaded images fill the column width." },
+    { "type": "range", "id": "image_height_mobile", "label": "Image height (mobile)", "min": 80, "max": 280, "step": 4, "unit": "px", "default": 200, "info": "Only applies to the fallback theme asset." },
     { "type": "header", "content": "Section" },
     { "type": "text", "id": "anchor_id", "label": "Anchor ID" },
     { "type": "header", "content": "Fade from the section above" },

@@ -577,6 +577,20 @@ html:has(.ff) {
   /* background: #dad1c8; */
 }
 
+/* Uploaded images run edge to edge; height follows the image's aspect ratio */
+.ff .compare__head--full {
+  padding: 0;
+}
+.ff .compare__head--full .compare__pack,
+.ff .compare__head--full .compare__pack img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+.ff .compare__head--full .compare__pack ~ * {
+  padding: 8px 10px;
+}
+
 .ff .compare__name {
   color: var(--navy);
   font-size: 26px;
