@@ -595,9 +595,9 @@
         "ingredient_ikxAaB": {
           "type": "ingredient",
           "settings": {
-            "name": "Coenzyme Q10",
-            "amount": "",
-            "description": "<p>Found in every cell, where it plays a key part in turning food into energy.</p>"
+            "name": "Calcium",
+            "amount": "120 mg",
+            "description": "<p>Provided as calcium carbonate. Calcium is needed for the maintenance of normal bones and contributes to normal muscle function.</p>"
           }
         },
         "ingredient_4pqDqL": {
