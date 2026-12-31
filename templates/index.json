@@ -655,6 +655,14 @@
             "amount": "100 mg",
             "description": "<p>Glycine is an amino acid. Each daily sachet provides 100 mg.</p>"
           }
+        },
+        "ingredient_qcBLdw": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Co Enzyme Q10",
+            "amount": "20 mg",
+            "description": "<p>Also known as CoQ10, our coenzyme Q10 is included in its ubiquinone form. Each daily sachet provides 20 mg.</p>"
+          }
         }
       },
       "block_order": [
@@ -673,7 +681,8 @@
         "ingredient_3K3NGK",
         "ingredient_qVfdkD",
         "ingredient_7FXaYW",
-        "ingredient_yPicMJ"
+        "ingredient_yPicMJ",
+        "ingredient_qcBLdw"
       ],
       "name": "FF ingredient list",
       "settings": {
