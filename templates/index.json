@@ -671,6 +671,30 @@
             "amount": "1 Billion CFU",
             "description": "<p>A lactic acid bacterium used in cultured foods. Each daily sachet provides 1 billion CFU as part of Flow Formula’s blend of five bacterial cultures.</p>"
           }
+        },
+        "ingredient_D4ipEj": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactiplantibacillus plantarum",
+            "amount": "1 Billion CFU",
+            "description": "<p>A bacterial species found in fermented plant foods, including vegetables. Each daily sachet contains 1 billion CFU of this culture, previously known as <em>Lactobacillus plantarum</em>.</p>"
+          }
+        },
+        "ingredient_qyqJXT": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactobacillus rhamnosus",
+            "amount": "1 Billion CFU",
+            "description": "<p>Previously known as <em>Lactobacillus rhamnosus</em>, this is one of the five bacterial species in our formulation. Each daily sachet provides 1 billion CFU.</p>"
+          }
+        },
+        "ingredient_4jBknc": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactobacillus Casei",
+            "amount": "1 Billion CFU",
+            "description": "<p>A lactic acid bacterium associated with food fermentation, previously known as <em>Lactobacillus casei</em>. Our formula includes 1 billion CFU in every daily sachet.</p>"
+          }
         }
       },
       "block_order": [
@@ -691,7 +715,10 @@
         "ingredient_7FXaYW",
         "ingredient_yPicMJ",
         "ingredient_qcBLdw",
-        "ingredient_WPMmh6"
+        "ingredient_WPMmh6",
+        "ingredient_D4ipEj",
+        "ingredient_qyqJXT",
+        "ingredient_4jBknc"
       ],
       "name": "FF ingredient list",
       "settings": {
