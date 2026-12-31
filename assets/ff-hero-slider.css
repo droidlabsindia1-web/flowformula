@@ -52,7 +52,7 @@
   display: block; /* Dawn hides empty links */
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 1;
 }
 .ff .hero-slider__link:focus-visible {
   outline: 3px solid currentColor;
@@ -61,7 +61,8 @@
 /* Bottom padding keeps the text clear of the curved band that overlaps the hero */
 .ff .hero-slider__content {
   position: relative;
-  z-index: 1;
+  z-index: 2;
+  pointer-events: none; /* clicks on the text reach the banner link */
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -104,6 +105,7 @@
   transition: background-color 0.2s ease;
 }
 .ff a.hero-slider__btn {
+  pointer-events: auto;
   color: var(--hs-btn-c, var(--navy)); /* .ff a would inherit the slide's text colour */
 }
 .ff a.hero-slider__btn:focus-visible {
@@ -111,7 +113,6 @@
   outline-offset: 3px;
 }
 @media (hover: hover) {
-  .ff .hero-slider__link:hover + .hero-slider__content .hero-slider__btn,
   .ff a.hero-slider__btn:hover {
     background: #fff;
   }

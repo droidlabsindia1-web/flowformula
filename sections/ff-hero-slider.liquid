@@ -60,7 +60,7 @@
         <div class="hero-slider__shade" aria-hidden="true"></div>
 
         {%- if b.link != blank and b.link_area != 'button' -%}
-          <a class="hero-slider__link" href="{{ b.link }}" aria-label="{{ b.button_label | default: b.heading | default: 'View more' | escape }}" draggable="false"></a>
+          <a class="hero-slider__link" href="{{ b.link }}" {% if b.button_label != blank %}tabindex="-1" aria-hidden="true"{% else %}aria-label="{{ b.heading | default: 'View more' | escape }}"{% endif %} draggable="false"></a>
         {%- endif -%}
 
         <div class="hero-slider__content">
@@ -70,11 +70,10 @@
             {%- if b.text != blank -%}<div class="hero-slider__text">{{ b.text }}</div>{%- endif -%}
           </div>
           {%- if b.button_label != blank -%}
-            {%- if b.link != blank and b.link_area == 'button' -%}
+            {%- if b.link != blank -%}
               <a class="hero-slider__btn" href="{{ b.link }}" draggable="false">{{ b.button_label | escape }}</a>
             {%- else -%}
-              {%- comment -%} The link above covers the whole slide, so this is only its label. {%- endcomment -%}
-              <span class="hero-slider__btn" aria-hidden="true">{{ b.button_label | escape }}</span>
+              <span class="hero-slider__btn">{{ b.button_label | escape }}</span>
             {%- endif -%}
           {%- endif -%}
         </div>
