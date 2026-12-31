@@ -34,7 +34,7 @@
       <ul>
         {%- for link in menu.links -%}
           <li>
-            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{% render 'ff-link-title', title: link.title %}</a>
           </li>
         {%- endfor -%}
         {%- if shop.customer_accounts_enabled -%}

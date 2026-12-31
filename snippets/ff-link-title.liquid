@@ -1,0 +1,27 @@
+{%- comment -%}
+  Menu link title that can hold bold text. In Shopify admin > Content > Menus,
+  name a link e.g. "<b>Shop now</b>" or "Shop <b>now</b>". <strong> works too.
+  Any other HTML is shown as plain text, and an unclosed <b> ends with the title.
+
+  Usage: {% render 'ff-link-title', title: link.title %}
+{%- endcomment -%}
+{%- liquid
+  assign safe = title | escape
+  assign safe = safe | replace: '&lt;strong&gt;', '&lt;b&gt;' | replace: '&lt;/strong&gt;', '&lt;/b&gt;'
+  assign safe = safe | replace: '&lt;B&gt;', '&lt;b&gt;' | replace: '&lt;/B&gt;', '&lt;/b&gt;'
+  assign parts = safe | split: '&lt;b&gt;'
+  for part in parts
+    if forloop.first
+      echo part | remove: '&lt;/b&gt;'
+    else
+      assign bold = part | split: '&lt;/b&gt;' | first
+      assign rest = part | remove_first: bold | remove: '&lt;/b&gt;'
+      if bold != blank
+        echo '<b>'
+        echo bold
+        echo '</b>'
+      endif
+      echo rest
+    endif
+  endfor
+-%}

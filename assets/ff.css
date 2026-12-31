@@ -294,6 +294,10 @@ html:has(.ff) {
   border-bottom: 1px solid transparent;
   transition: color 0.2s ease;
 }
+/* <b> in a menu link title, see snippets/ff-link-title.liquid */
+.ff :is(.primary-nav, .site-footer) a b {
+  font-weight: 800;
+}
 .ff .primary-nav a:hover {
   color: var(--navy);
 }

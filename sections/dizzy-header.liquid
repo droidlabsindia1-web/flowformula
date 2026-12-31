@@ -27,7 +27,7 @@
 
   <nav class="desktop-nav" aria-label="Main navigation">
     {%- for link in menu.links -%}
-      <a href="{{ link.url }}"{% if link.current %} aria-current="page" data-scroll-top{% endif %}>{{ link.title | escape }}</a>
+      <a href="{{ link.url }}"{% if link.current %} aria-current="page" data-scroll-top{% endif %}>{% render 'ff-link-title', title: link.title %}</a>
     {%- endfor -%}
   </nav>
 
@@ -45,7 +45,7 @@
     </button>
     <nav id="mobile-navigation-{{ section.id }}" class="mobile-navigation" aria-label="Mobile navigation" hidden>
       {%- for link in menu.links -%}
-        <a href="{{ link.url }}"{% if link.current %} aria-current="page" data-scroll-top{% endif %}>{{ link.title | escape }}</a>
+        <a href="{{ link.url }}"{% if link.current %} aria-current="page" data-scroll-top{% endif %}>{% render 'ff-link-title', title: link.title %}</a>
       {%- endfor -%}
       {%- if shop.customer_accounts_enabled -%}
         <a href="{{ routes.account_url }}">{{ section.settings.account_label | escape }}</a>

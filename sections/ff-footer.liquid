@@ -44,7 +44,7 @@
           <h2 id="f-shop-{{ section.id }}">{{ shop_menu.title | escape }}</h2>
           <ul>
             {%- for link in shop_menu.links -%}
-              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+              <li><a href="{{ link.url }}">{% render 'ff-link-title', title: link.title %}</a></li>
             {%- endfor -%}
           </ul>
         </nav>
@@ -55,7 +55,7 @@
           <h2 id="f-support-{{ section.id }}">{{ support_menu.title | escape }}</h2>
           <ul>
             {%- for link in support_menu.links -%}
-              <li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>
+              <li><a href="{{ link.url }}">{% render 'ff-link-title', title: link.title %}</a></li>
             {%- endfor -%}
           </ul>
         </nav>
