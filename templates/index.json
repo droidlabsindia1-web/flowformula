@@ -699,13 +699,46 @@
             "image_asset": "",
             "alt": "",
             "crop": 50,
-            "title": "",
-            "text": ""
+            "title": "You’re Thinking About Fertility",
+            "text": "For women considering fertility as part of their wider nutritional priorities. Zinc contributes to normal fertility and reproduction."
+          }
+        },
+        "ingredient_rG9F8E": {
+          "type": "ingredient",
+          "settings": {
+            "image_asset": "",
+            "alt": "",
+            "crop": 50,
+            "title": "Hormonal Health is On Your Mind",
+            "text": "Vitamin B6 contributes to the regulation of hormonal activity, while chromium contributes to the maintenance of normal blood glucose levels."
+          }
+        },
+        "ingredient_yWKtgb": {
+          "type": "ingredient",
+          "settings": {
+            "image_asset": "",
+            "alt": "",
+            "crop": 50,
+            "title": "You Want a Less Complicated Routine",
+            "text": "One pre-portioned daily sachet to mix into water, without measuring out powder or counting tablets. For women who want taking their supplement to feel straightforward."
+          }
+        },
+        "ingredient_xYKHhh": {
+          "type": "ingredient",
+          "settings": {
+            "image_asset": "",
+            "alt": "",
+            "crop": 50,
+            "title": "Your Days Ask a lot of You",
+            "text": "For women fitting work, family, plans and time for themselves into the week. Magnesium contributes to a reduction of tiredness and fatigue, while vitamin B12 contributes to normal energy-yielding metabolism."
           }
         }
       },
       "block_order": [
-        "ingredient_XiG9Cj"
+        "ingredient_XiG9Cj",
+        "ingredient_rG9F8E",
+        "ingredient_yWKtgb",
+        "ingredient_xYKHhh"
       ],
       "name": "FF ingredients",
       "settings": {
