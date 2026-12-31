@@ -579,17 +579,17 @@
         "ingredient_3q3RA7": {
           "type": "ingredient",
           "settings": {
-            "name": "Alpha Lipoic Acid",
-            "amount": "",
-            "description": "<p>An antioxidant made naturally in the body that supports cellular energy production.</p>"
+            "name": "Vitamin B6",
+            "amount": "2.8 mg",
+            "description": "<p>Provided as pyridoxal-5′-phosphate, also known as P5P. Vitamin B6 contributes to the regulation of hormonal activity.</p>"
           }
         },
         "ingredient_VkyDmF": {
           "type": "ingredient",
           "settings": {
-            "name": "Chromium",
-            "amount": "",
-            "description": "<p>Contributes to the maintenance of normal blood glucose levels.</p>"
+            "name": "Vitamin D3",
+            "amount": "25 μg",
+            "description": "<p>Provided as cholecalciferol, a form of vitamin D. Vitamin D contributes to the normal function of the immune system and the maintenance of normal muscle function.</p>"
           }
         },
         "ingredient_ikxAaB": {
