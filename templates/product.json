@@ -1168,11 +1168,11 @@
         "theirs_6"
       ],
       "settings": {
-        "ours_image": "shopify://shop_images/FF_PDP_Page_One_Sachet.jpg",
+        "ours_image": "shopify://shop_images/FF_PDP_Page_Comparison__0001_Us_1.jpg",
         "ours_image_asset": "ff-sachet.webp",
         "ours_name": "",
         "ours_tag": "",
-        "theirs_image": "shopify://shop_images/Flow_Formula_white_milk_frother.png",
+        "theirs_image": "shopify://shop_images/FF_PDP_Page_Comparison__0000_Them_1.jpg",
         "theirs_image_asset": "ff-sachet.webp",
         "theirs_mask_label": true,
         "theirs_name": "",
