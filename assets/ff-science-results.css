@@ -175,7 +175,7 @@
 }
 .ff .science-results__disc { background: var(--sr-chart-base, #ffe1da); }
 .ff .science-results__fill {
-  background: conic-gradient(var(--sr-chart, #fe686e) 0deg, var(--sr-chart, #fe686e) var(--sr-angle, 0deg), transparent var(--sr-angle, 0deg));
+  background: conic-gradient(var(--sr-chart, #f8aa9d) 0deg, var(--sr-chart, #f8aa9d) var(--sr-angle, 0deg), transparent var(--sr-angle, 0deg));
 }
 .ff .science-results__shade {
   background: radial-gradient(circle at 30% 30%, rgba(254, 246, 242, 0.5) 0%, rgba(255, 179, 171, 0.6) 56%, rgba(21, 35, 64, 0.55) 100%);

@@ -47,7 +47,7 @@
   width: 4px;
   height: 7px;
   border-radius: 99px;
-  background: var(--fb-accent, #fe686e);
+  background: var(--fb-accent, #f8aa9d);
 }
 
 /* ---------- Shared pill button ---------- */
@@ -124,15 +124,15 @@
   width: 5px;
   height: 9px;
   border-radius: 99px;
-  background: var(--fb-accent, #fe686e);
+  background: var(--fb-accent, #f8aa9d);
 }
 .ff .ff-blog__pill.is-active {
-  border-color: var(--fb-accent, #fe686e);
-  background: color-mix(in srgb, var(--fb-accent, #fe686e) 14%, transparent);
+  border-color: var(--fb-accent, #f8aa9d);
+  background: color-mix(in srgb, var(--fb-accent, #f8aa9d) 14%, transparent);
 }
 @media (hover: hover) {
   .ff .ff-blog__pill:not(.is-active):hover {
-    border-color: var(--fb-accent, #fe686e);
+    border-color: var(--fb-accent, #f8aa9d);
   }
 }
 
@@ -285,8 +285,8 @@
   text-decoration: none;
 }
 .ff .ff-blog__page.is-active {
-  border-color: var(--fb-accent, #fe686e);
-  background: color-mix(in srgb, var(--fb-accent, #fe686e) 14%, transparent);
+  border-color: var(--fb-accent, #f8aa9d);
+  background: color-mix(in srgb, var(--fb-accent, #f8aa9d) 14%, transparent);
 }
 .ff .ff-blog__page--gap {
   border-color: transparent;
@@ -294,7 +294,7 @@
 }
 @media (hover: hover) {
   .ff a.ff-blog__page:hover {
-    border-color: var(--fb-accent, #fe686e);
+    border-color: var(--fb-accent, #f8aa9d);
   }
 }
 
@@ -403,13 +403,13 @@
 .ff .ff-article__content a {
   color: var(--fb-heading-c, #1A1E37);
   text-decoration: underline;
-  text-decoration-color: var(--fb-accent, #fe686e);
+  text-decoration-color: var(--fb-accent, #f8aa9d);
   text-decoration-thickness: 2px;
   text-underline-offset: 3px;
 }
 @media (hover: hover) {
   .ff .ff-article__content a:hover {
-    color: var(--fb-accent, #fe686e);
+    color: var(--fb-accent, #f8aa9d);
   }
 }
 .ff .ff-article__content :is(ul, ol) {
@@ -426,7 +426,7 @@
   margin-top: 0.45em;
 }
 .ff .ff-article__content li::marker {
-  color: var(--fb-accent, #fe686e);
+  color: var(--fb-accent, #f8aa9d);
 }
 .ff .ff-article__content img {
   display: block;
@@ -531,7 +531,7 @@
 }
 @media (hover: hover) {
   .ff .ff-article__socials a:hover {
-    color: var(--fb-accent, #fe686e);
+    color: var(--fb-accent, #f8aa9d);
   }
 }
 
@@ -575,8 +575,8 @@
     background: var(--fb-card-bg, #fff);
   }
   .ff .ff-article__related-card:hover .ff-article__related-more {
-    border-color: var(--fb-accent, #fe686e);
-    background: color-mix(in srgb, var(--fb-accent, #fe686e) 12%, transparent);
+    border-color: var(--fb-accent, #f8aa9d);
+    background: color-mix(in srgb, var(--fb-accent, #f8aa9d) 12%, transparent);
   }
 }
 .ff .ff-article__related-media {
