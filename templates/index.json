@@ -563,9 +563,9 @@
         "ingredient_hdMxJg": {
           "type": "ingredient",
           "settings": {
-            "name": "Selenium",
-            "amount": "",
-            "description": "<p>Contributes to normal thyroid function and helps protect cells from oxidative stress.</p>"
+            "name": "Biotin",
+            "amount": "100 μg",
+            "description": "<p>Biotin contributes to the maintenance of normal hair and skin. Each daily sachet provides 100 µg</p>"
           }
         },
         "ingredient_zWgPim": {
