@@ -663,6 +663,14 @@
             "amount": "20 mg",
             "description": "<p>Also known as CoQ10, our coenzyme Q10 is included in its ubiquinone form. Each daily sachet provides 20 mg.</p>"
           }
+        },
+        "ingredient_WPMmh6": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactobacillus acidophilus",
+            "amount": "1 Billion CFU",
+            "description": "<p>A lactic acid bacterium used in cultured foods. Each daily sachet provides 1 billion CFU as part of Flow Formula’s blend of five bacterial cultures.</p>"
+          }
         }
       },
       "block_order": [
@@ -682,7 +690,8 @@
         "ingredient_qVfdkD",
         "ingredient_7FXaYW",
         "ingredient_yPicMJ",
-        "ingredient_qcBLdw"
+        "ingredient_qcBLdw",
+        "ingredient_WPMmh6"
       ],
       "name": "FF ingredient list",
       "settings": {
