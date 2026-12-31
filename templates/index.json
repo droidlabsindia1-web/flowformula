@@ -690,6 +690,44 @@
         "ss_padding_bottom_mobile": 40
       }
     },
+    "ff_ingredients_BECrEa": {
+      "type": "ff-ingredients",
+      "blocks": {
+        "ingredient_XiG9Cj": {
+          "type": "ingredient",
+          "settings": {
+            "image_asset": "",
+            "alt": "",
+            "crop": 50,
+            "title": "",
+            "text": ""
+          }
+        }
+      },
+      "block_order": [
+        "ingredient_XiG9Cj"
+      ],
+      "name": "FF ingredients",
+      "settings": {
+        "heading": "For Women Who Want a Simpler Daily Routine.",
+        "lead": "",
+        "anchor_id": "ingredients",
+        "speed": 40,
+        "fade_top": false,
+        "fade_top_color": "#FFB3AB",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 60,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 40,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
+      }
+    },
     "how_it_works": {
       "type": "ff-how-it-works",
       "blocks": {
@@ -1341,6 +1379,7 @@
     "ff_about_video_iDgDWY",
     "benefits",
     "ff_science_quality_kMVdfA",
+    "ff_ingredients_BECrEa",
     "how_it_works",
     "ugc",
     "ff_science_results_3VjyNc",
