@@ -94,10 +94,27 @@
             "text_color_mobile": "#ffffff",
             "overlay_opacity": 35
           }
+        },
+        "slide_wVdAqk": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/FF_Hero_Banner_1600x680__0002_Flow_Formula_Model_17-12-26_-10.jpg",
+            "image_mobile": "shopify://shop_images/FF_Hero_Banner_Mob_1080x1611__0003_Flow_Formula_Model_17-12-26_-9.jpg",
+            "subtitle": "",
+            "heading": "One sachet. Your daily wellness, simplified.",
+            "text": "",
+            "button_label": "Shop now",
+            "link": "",
+            "link_area": "banner",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "overlay_opacity": 35
+          }
         }
       },
       "block_order": [
-        "slide_1"
+        "slide_1",
+        "slide_wVdAqk"
       ],
       "settings": {
         "label": "Featured",
