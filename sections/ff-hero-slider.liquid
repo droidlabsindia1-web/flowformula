@@ -59,7 +59,7 @@
         {%- endif -%}
         <div class="hero-slider__shade" aria-hidden="true"></div>
 
-        {%- if b.link != blank and s.link_area != 'button' -%}
+        {%- if b.link != blank and b.link_area != 'button' -%}
           <a class="hero-slider__link" href="{{ b.link }}" aria-label="{{ b.button_label | default: b.heading | default: 'View more' | escape }}" draggable="false"></a>
         {%- endif -%}
 
@@ -70,7 +70,7 @@
             {%- if b.text != blank -%}<div class="hero-slider__text">{{ b.text }}</div>{%- endif -%}
           </div>
           {%- if b.button_label != blank -%}
-            {%- if b.link != blank and s.link_area == 'button' -%}
+            {%- if b.link != blank and b.link_area == 'button' -%}
               <a class="hero-slider__btn" href="{{ b.link }}" draggable="false">{{ b.button_label | escape }}</a>
             {%- else -%}
               {%- comment -%} The link above covers the whole slide, so this is only its label. {%- endcomment -%}
@@ -110,17 +110,6 @@
       "step": 1,
       "default": 5,
       "unit": "s"
-    },
-    {
-      "type": "select",
-      "id": "link_area",
-      "label": "Clickable area",
-      "options": [
-        { "value": "banner", "label": "Full banner" },
-        { "value": "button", "label": "Button only" }
-      ],
-      "default": "banner",
-      "info": "The button shows either way. Set the link on each slide."
     },
     {
       "type": "header",
@@ -348,8 +337,18 @@
         {
           "type": "url",
           "id": "link",
-          "label": "Link",
-          "info": "Opens from the full banner or only the button, depending on the section's Clickable area setting."
+          "label": "Link"
+        },
+        {
+          "type": "select",
+          "id": "link_area",
+          "label": "Clickable area",
+          "options": [
+            { "value": "banner", "label": "Full banner" },
+            { "value": "button", "label": "Button only" }
+          ],
+          "default": "banner",
+          "info": "The button shows either way."
         },
         {
           "type": "color",

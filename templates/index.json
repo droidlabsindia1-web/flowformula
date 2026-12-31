@@ -89,6 +89,7 @@
             "text": "<p>Women’s health has been overlooked for far too long. Flow Formula brings the daily essentials together in one simple sachet, so feeling like yourself is easy.</p>",
             "button_label": "Shop now",
             "link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
+            "link_area": "banner",
             "text_color": "#ffffff",
             "text_color_mobile": "#ffffff",
             "overlay_opacity": 35
@@ -101,7 +102,6 @@
       "settings": {
         "label": "Featured",
         "autoplay": true,
-        "link_area": "banner",
         "autoplay_speed": 5,
         "height": "78vh",
         "height_mobile": "82svh",
