@@ -695,6 +695,14 @@
             "amount": "1 Billion CFU",
             "description": "<p>A lactic acid bacterium associated with food fermentation, previously known as <em>Lactobacillus casei</em>. Our formula includes 1 billion CFU in every daily sachet.</p>"
           }
+        },
+        "ingredient_Lxbx4f": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Lactobacillus Helveticus",
+            "amount": "1 Billion CFU",
+            "description": "<p>A bacterial species traditionally used as a fermentation culture. Each daily sachet provides 1 billion CFU alongside the four other bacterial cultures in our blend.&nbsp;</p>"
+          }
         }
       },
       "block_order": [
@@ -718,7 +726,8 @@
         "ingredient_WPMmh6",
         "ingredient_D4ipEj",
         "ingredient_qyqJXT",
-        "ingredient_4jBknc"
+        "ingredient_4jBknc",
+        "ingredient_Lxbx4f"
       ],
       "name": "FF ingredient list",
       "settings": {
