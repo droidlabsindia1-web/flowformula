@@ -627,17 +627,25 @@
         "ingredient_3K3NGK": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Threonine",
-            "amount": "",
-            "description": "<p>An essential amino acid used to build proteins in skin, connective tissue and the gut lining.</p>"
+            "name": "BioPerine® Black Pepper Extract",
+            "amount": "5 mg",
+            "description": "<p>BioPerine® is a branded extract of black pepper fruit, <em>Piper nigrum</em>. Each daily sachet contains 5 mg.</p>"
           }
         },
         "ingredient_qVfdkD": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Tryptophan",
-            "amount": "",
-            "description": "<p>An essential amino acid the body uses to make serotonin and melatonin.</p>"
+            "name": "Green Tea Extract",
+            "amount": "50 mg",
+            "description": "<p>A 10:1 extract from <em>Camellia sinensis</em> leaves, equivalent to 500 mg of green tea per sachet. Standardised to contain 47.5 mg of polyphenols, including 22.5 mg of EGCG.</p>"
+          }
+        },
+        "ingredient_7FXaYW": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Turmeric Extract",
+            "amount": "75 mg",
+            "description": "<p>A 20:1 extract from turmeric rhizome, providing the equivalent of 1,500 mg of turmeric per sachet. Standardised to contain 71.25 mg of curcuminoids.</p>"
           }
         }
       },
@@ -655,7 +663,8 @@
         "ingredient_PJQ9wb",
         "ingredient_JkqKGj",
         "ingredient_3K3NGK",
-        "ingredient_qVfdkD"
+        "ingredient_qVfdkD",
+        "ingredient_7FXaYW"
       ],
       "name": "FF ingredient list",
       "settings": {
