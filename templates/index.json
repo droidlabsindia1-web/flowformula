@@ -525,125 +525,6 @@
         "ss_padding_bottom_mobile": 40
       }
     },
-    "ff_comparison_wNeAyP": {
-      "type": "ff-comparison",
-      "blocks": {
-        "ours_8LUaNT": {
-          "type": "ours",
-          "settings": {
-            "text": "One pre-portioned daily sachet"
-          }
-        },
-        "theirs_AgBBU7": {
-          "type": "theirs",
-          "settings": {
-            "text": "Several products, taken separately"
-          }
-        },
-        "ours_GVbeyh": {
-          "type": "ours",
-          "settings": {
-            "text": "4,000 mg Myo-Inositol + 100 mg D-Chiro Inositol"
-          }
-        },
-        "theirs_THkdX4": {
-          "type": "theirs",
-          "settings": {
-            "text": "A separate inositol powder or capsule"
-          }
-        },
-        "ours_i6JqLN": {
-          "type": "ours",
-          "settings": {
-            "text": "10 vitamins and minerals, each dose declared"
-          }
-        },
-        "theirs_PBaBh6": {
-          "type": "theirs",
-          "settings": {
-            "text": "A multivitamin or several single supplements"
-          }
-        },
-        "ours_KCwzLb": {
-          "type": "ours",
-          "settings": {
-            "text": "Turmeric, cinnamon, green tea, black pepper extract"
-          }
-        },
-        "theirs_CwRKAA": {
-          "type": "theirs",
-          "settings": {
-            "text": "Separate botanical capsules or powders"
-          }
-        },
-        "ours_tTgf84": {
-          "type": "ours",
-          "settings": {
-            "text": "20 mg CoQ10 and 100 mg glycine"
-          }
-        },
-        "theirs_AECNe8": {
-          "type": "theirs",
-          "settings": {
-            "text": "Additional capsules or powders"
-          }
-        },
-        "ours_UQHTDj": {
-          "type": "ours",
-          "settings": {
-            "text": "5 Lactobacillus strains, 1 billion CFU each"
-          }
-        },
-        "theirs_YR68Uh": {
-          "type": "theirs",
-          "settings": {
-            "text": "A separate probiotic capsule or powder"
-          }
-        }
-      },
-      "block_order": [
-        "ours_8LUaNT",
-        "theirs_AgBBU7",
-        "ours_GVbeyh",
-        "theirs_THkdX4",
-        "ours_i6JqLN",
-        "theirs_PBaBh6",
-        "ours_KCwzLb",
-        "theirs_CwRKAA",
-        "ours_tTgf84",
-        "theirs_AECNe8",
-        "ours_UQHTDj",
-        "theirs_YR68Uh"
-      ],
-      "name": "FF comparison",
-      "settings": {
-        "ours_image": "shopify://shop_images/FF_PDP_Page_Comparison__0001_Us_1.jpg",
-        "ours_image_asset": "",
-        "ours_name": "",
-        "ours_tag": "",
-        "theirs_image": "shopify://shop_images/FF_PDP_Page_Comparison__0000_Them_1.jpg",
-        "theirs_image_asset": "",
-        "theirs_mask_label": false,
-        "theirs_name": "",
-        "theirs_tag": "",
-        "image_height": 320,
-        "image_height_mobile": 200,
-        "anchor_id": "",
-        "fade_top": false,
-        "fade_top_color": "#FFB3AB",
-        "fade_top_height": 160,
-        "fade_top_height_mobile": 120,
-        "ss_margin_top": 40,
-        "ss_margin_bottom": 40,
-        "ss_margin_top_mobile": 40,
-        "ss_margin_bottom_mobile": 40,
-        "ss_padding_custom": false,
-        "ss_padding_top": 64,
-        "ss_padding_bottom": 64,
-        "ss_padding_top_mobile": 40,
-        "ss_padding_bottom_mobile": 40
-      }
-    },
     "ff_ingredient_list_ArHrYD": {
       "type": "ff-ingredient-list",
       "blocks": {
@@ -914,6 +795,125 @@
         "ss_margin_bottom": 0,
         "ss_margin_top_mobile": 0,
         "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
+      }
+    },
+    "ff_comparison_wNeAyP": {
+      "type": "ff-comparison",
+      "blocks": {
+        "ours_8LUaNT": {
+          "type": "ours",
+          "settings": {
+            "text": "One pre-portioned daily sachet"
+          }
+        },
+        "theirs_AgBBU7": {
+          "type": "theirs",
+          "settings": {
+            "text": "Several products, taken separately"
+          }
+        },
+        "ours_GVbeyh": {
+          "type": "ours",
+          "settings": {
+            "text": "4,000 mg Myo-Inositol + 100 mg D-Chiro Inositol"
+          }
+        },
+        "theirs_THkdX4": {
+          "type": "theirs",
+          "settings": {
+            "text": "A separate inositol powder or capsule"
+          }
+        },
+        "ours_i6JqLN": {
+          "type": "ours",
+          "settings": {
+            "text": "10 vitamins and minerals, each dose declared"
+          }
+        },
+        "theirs_PBaBh6": {
+          "type": "theirs",
+          "settings": {
+            "text": "A multivitamin or several single supplements"
+          }
+        },
+        "ours_KCwzLb": {
+          "type": "ours",
+          "settings": {
+            "text": "Turmeric, cinnamon, green tea, black pepper extract"
+          }
+        },
+        "theirs_CwRKAA": {
+          "type": "theirs",
+          "settings": {
+            "text": "Separate botanical capsules or powders"
+          }
+        },
+        "ours_tTgf84": {
+          "type": "ours",
+          "settings": {
+            "text": "20 mg CoQ10 and 100 mg glycine"
+          }
+        },
+        "theirs_AECNe8": {
+          "type": "theirs",
+          "settings": {
+            "text": "Additional capsules or powders"
+          }
+        },
+        "ours_UQHTDj": {
+          "type": "ours",
+          "settings": {
+            "text": "5 Lactobacillus strains, 1 billion CFU each"
+          }
+        },
+        "theirs_YR68Uh": {
+          "type": "theirs",
+          "settings": {
+            "text": "A separate probiotic capsule or powder"
+          }
+        }
+      },
+      "block_order": [
+        "ours_8LUaNT",
+        "theirs_AgBBU7",
+        "ours_GVbeyh",
+        "theirs_THkdX4",
+        "ours_i6JqLN",
+        "theirs_PBaBh6",
+        "ours_KCwzLb",
+        "theirs_CwRKAA",
+        "ours_tTgf84",
+        "theirs_AECNe8",
+        "ours_UQHTDj",
+        "theirs_YR68Uh"
+      ],
+      "name": "FF comparison",
+      "settings": {
+        "ours_image": "shopify://shop_images/FF_PDP_Page_Comparison__0001_Us_1.jpg",
+        "ours_image_asset": "",
+        "ours_name": "",
+        "ours_tag": "",
+        "theirs_image": "shopify://shop_images/FF_PDP_Page_Comparison__0000_Them_1.jpg",
+        "theirs_image_asset": "",
+        "theirs_mask_label": false,
+        "theirs_name": "",
+        "theirs_tag": "",
+        "image_height": 320,
+        "image_height_mobile": 200,
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#FFB3AB",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 40,
+        "ss_margin_bottom": 40,
+        "ss_margin_top_mobile": 40,
+        "ss_margin_bottom_mobile": 40,
         "ss_padding_custom": false,
         "ss_padding_top": 64,
         "ss_padding_bottom": 64,
@@ -1840,8 +1840,8 @@
     "trust_bar",
     "ff_split_cta_EQeWhi",
     "ff_about_video_iDgDWY",
-    "ff_comparison_wNeAyP",
     "ff_ingredient_list_ArHrYD",
+    "ff_comparison_wNeAyP",
     "benefits",
     "ff_ingredients_BECrEa",
     "ff_science_quality_kMVdfA",
