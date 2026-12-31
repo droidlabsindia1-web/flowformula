@@ -603,17 +603,17 @@
         "ingredient_4pqDqL": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Glutamine",
-            "amount": "",
-            "description": "<p>An amino acid that fuels the cells lining the gut.</p>"
+            "name": "Zinc",
+            "amount": "10 mg",
+            "description": "<p>Provided as zinc bisglycinate. Zinc contributes to normal fertility and reproduction, and to the maintenance of normal skin, hair and nails.</p>"
           }
         },
         "ingredient_PJQ9wb": {
           "type": "ingredient",
           "settings": {
-            "name": "L-Lysine",
-            "amount": "",
-            "description": "<p>An essential amino acid the body uses to build proteins, including collagen.</p>"
+            "name": "Magnesium",
+            "amount": "120 mg",
+            "description": "<p>Provided as magnesium bisglycinate. Magnesium contributes to normal muscle function and a reduction of tiredness and fatigue.</p>"
           }
         },
         "ingredient_JkqKGj": {
