@@ -99,9 +99,9 @@
     box-shadow 0.2s ease,
     opacity 0.2s ease;
 }
-.ff .split-cta--btn-lower .split-cta__btn {
+/* .ff .split-cta--btn-lower .split-cta__btn {
   text-transform: lowercase;
-}
+} */
 .ff .split-cta--btn-full .split-cta__btn {
   display: block;
   width: 100%;
