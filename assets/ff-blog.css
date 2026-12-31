@@ -83,7 +83,7 @@
 .ff .ff-blog__text {
   max-width: 580px;
   margin: 28px auto 0;
-  color: var(--fb-text-c, #3b3b3b);
+  color: var(--fb-text-c, #1A1E37);
   font-size: 18px;
   font-weight: 500;
   line-height: 1.5;
@@ -245,14 +245,14 @@
 }
 .ff .ff-blog__excerpt {
   margin: 0;
-  color: color-mix(in srgb, var(--fb-text-c, #3b3b3b) 85%, transparent);
+  color: color-mix(in srgb, var(--fb-text-c, #1A1E37) 85%, transparent);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.5;
 }
 .ff .ff-blog__empty {
   padding: 48px 0;
-  color: var(--fb-text-c, #3b3b3b);
+  color: var(--fb-text-c, #1A1E37);
   font-size: 18px;
   text-align: center;
 }
@@ -367,7 +367,7 @@
 .ff .ff-article__content {
   max-width: var(--fb-content-w, 740px);
   margin: 56px auto 0;
-  color: color-mix(in srgb, var(--fb-text-c, #3b3b3b) 92%, transparent);
+  color: color-mix(in srgb, var(--fb-text-c, #1A1E37) 92%, transparent);
   font-size: var(--fb-body-fs, 18px);
   font-weight: 500;
   line-height: 1.6;
@@ -611,7 +611,7 @@
   letter-spacing: -0.3px;
 }
 .ff .ff-article__related-excerpt {
-  color: color-mix(in srgb, var(--fb-text-c, #3b3b3b) 80%, transparent);
+  color: color-mix(in srgb, var(--fb-text-c, #1A1E37) 80%, transparent);
   font-size: 15px;
   font-weight: 500;
   line-height: 1.45;
@@ -716,7 +716,7 @@
 }
 .ff .ff-article__bar-note {
   overflow: hidden;
-  color: color-mix(in srgb, var(--fb-text-c, #3b3b3b) 80%, transparent);
+  color: color-mix(in srgb, var(--fb-text-c, #1A1E37) 80%, transparent);
   font-size: 13px;
   font-weight: 500;
   white-space: nowrap;

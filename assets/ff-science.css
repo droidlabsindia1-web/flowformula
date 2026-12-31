@@ -77,7 +77,7 @@
   justify-self: center;
   max-width: var(--sp-text-w, 580px);
   margin-top: 24px;
-  color: var(--sp-text-c, #3b3b3b);
+  color: var(--sp-text-c, #1A1E37);
   font-size: var(--sp-text-fs, 20px);
   font-weight: 500;
   line-height: 1.5;
@@ -154,7 +154,7 @@
   text-wrap: balance;
 }
 .ff .science-ingredients__intro {
-  color: color-mix(in srgb, var(--si-text-c, #3b3b3b) 85%, transparent);
+  color: color-mix(in srgb, var(--si-text-c, #1A1E37) 85%, transparent);
   font-size: var(--si-text-fs, 18px);
   font-weight: 500;
   line-height: 1.45;
@@ -173,7 +173,7 @@
 }
 .ff .science-ingredients__box {
   padding: 24px;
-  border: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--si-text-c, #1A1E37) 12%, transparent);
   border-radius: var(--si-inner-radius, 24px);
   background: var(--si-card-bg, #fff);
 }
@@ -191,7 +191,7 @@
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  color: var(--si-text-c, #3b3b3b);
+  color: var(--si-text-c, #1A1E37);
   font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 600;
@@ -204,16 +204,16 @@
   width: 12px;
   height: 12px;
   margin-bottom: -1px;
-  border-top: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 25%, transparent);
-  border-left: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 25%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--si-text-c, #1A1E37) 25%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--si-text-c, #1A1E37) 25%, transparent);
   border-top-left-radius: 12px;
 }
 .ff .science-ingredients__list {
   margin: 0;
   padding: 10px 0 16px;
   list-style: none;
-  border-left: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 25%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 25%, transparent);
+  border-left: 1px solid color-mix(in srgb, var(--si-text-c, #1A1E37) 25%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--si-text-c, #1A1E37) 25%, transparent);
   border-bottom-left-radius: 16px;
 }
 .ff .science-ingredients__item {
@@ -222,8 +222,8 @@
   gap: 10px;
   margin-left: 20px;
   padding: 7px 0 7px 4px;
-  border-top: 1px solid color-mix(in srgb, var(--si-text-c, #3b3b3b) 25%, transparent);
-  color: color-mix(in srgb, var(--si-text-c, #3b3b3b) 90%, transparent);
+  border-top: 1px solid color-mix(in srgb, var(--si-text-c, #1A1E37) 25%, transparent);
+  color: color-mix(in srgb, var(--si-text-c, #1A1E37) 90%, transparent);
   font-size: var(--si-item-fs, 16px);
   font-weight: 500;
   line-height: 1.4;
@@ -236,7 +236,7 @@
   height: 6px;
   margin-top: calc(0.7em - 3px);
   border-radius: 99px;
-  background: var(--si-text-c, #3b3b3b);
+  background: var(--si-text-c, #1A1E37);
 }
 .ff .science-ingredients__media {
   position: relative;
