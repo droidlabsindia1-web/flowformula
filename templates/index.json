@@ -587,9 +587,9 @@
         "ingredient_VkyDmF": {
           "type": "ingredient",
           "settings": {
-            "name": "Vitamin D3",
-            "amount": "25 μg",
-            "description": "<p>Provided as cholecalciferol, a form of vitamin D. Vitamin D contributes to the normal function of the immune system and the maintenance of normal muscle function.</p>"
+            "name": "Chromium",
+            "amount": "200 μg",
+            "description": "<p>Provided as chromium picolinate. Chromium contributes to the maintenance of normal blood glucose levels and normal macronutrient metabolism.</p>"
           }
         },
         "ingredient_ikxAaB": {
