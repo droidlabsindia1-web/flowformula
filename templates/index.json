@@ -571,9 +571,9 @@
         "ingredient_zWgPim": {
           "type": "ingredient",
           "settings": {
-            "name": "Zinc",
-            "amount": "",
-            "description": "<p>Contributes to normal fertility and reproduction and the maintenance of normal skin and hair.</p>"
+            "name": "Vitamin K2 MK7",
+            "amount": "90 μg",
+            "description": "<p>Provided as menaquinone-7, also known as MK-7. Vitamin K contributes to the maintenance of normal bones.</p>"
           }
         },
         "ingredient_3q3RA7": {
