@@ -525,6 +525,125 @@
         "ss_padding_bottom_mobile": 40
       }
     },
+    "ff_comparison_wNeAyP": {
+      "type": "ff-comparison",
+      "blocks": {
+        "ours_8LUaNT": {
+          "type": "ours",
+          "settings": {
+            "text": "One pre-portioned daily sachet"
+          }
+        },
+        "theirs_AgBBU7": {
+          "type": "theirs",
+          "settings": {
+            "text": "Several products, taken separately"
+          }
+        },
+        "ours_GVbeyh": {
+          "type": "ours",
+          "settings": {
+            "text": "4,000 mg Myo-Inositol + 100 mg D-Chiro Inositol"
+          }
+        },
+        "theirs_THkdX4": {
+          "type": "theirs",
+          "settings": {
+            "text": "A separate inositol powder or capsule"
+          }
+        },
+        "ours_i6JqLN": {
+          "type": "ours",
+          "settings": {
+            "text": "10 vitamins and minerals, each dose declared"
+          }
+        },
+        "theirs_PBaBh6": {
+          "type": "theirs",
+          "settings": {
+            "text": "A multivitamin or several single supplements"
+          }
+        },
+        "ours_KCwzLb": {
+          "type": "ours",
+          "settings": {
+            "text": "Turmeric, cinnamon, green tea, black pepper extract"
+          }
+        },
+        "theirs_CwRKAA": {
+          "type": "theirs",
+          "settings": {
+            "text": "Separate botanical capsules or powders"
+          }
+        },
+        "ours_tTgf84": {
+          "type": "ours",
+          "settings": {
+            "text": "20 mg CoQ10 and 100 mg glycine"
+          }
+        },
+        "theirs_AECNe8": {
+          "type": "theirs",
+          "settings": {
+            "text": "Additional capsules or powders"
+          }
+        },
+        "ours_UQHTDj": {
+          "type": "ours",
+          "settings": {
+            "text": "5 Lactobacillus strains, 1 billion CFU each"
+          }
+        },
+        "theirs_YR68Uh": {
+          "type": "theirs",
+          "settings": {
+            "text": "A separate probiotic capsule or powder"
+          }
+        }
+      },
+      "block_order": [
+        "ours_8LUaNT",
+        "theirs_AgBBU7",
+        "ours_GVbeyh",
+        "theirs_THkdX4",
+        "ours_i6JqLN",
+        "theirs_PBaBh6",
+        "ours_KCwzLb",
+        "theirs_CwRKAA",
+        "ours_tTgf84",
+        "theirs_AECNe8",
+        "ours_UQHTDj",
+        "theirs_YR68Uh"
+      ],
+      "name": "FF comparison",
+      "settings": {
+        "ours_image": "shopify://shop_images/FF_PDP_Page_Comparison__0001_Us_1.jpg",
+        "ours_image_asset": "",
+        "ours_name": "",
+        "ours_tag": "",
+        "theirs_image": "shopify://shop_images/FF_PDP_Page_Comparison__0000_Them_1.jpg",
+        "theirs_image_asset": "",
+        "theirs_mask_label": false,
+        "theirs_name": "",
+        "theirs_tag": "",
+        "image_height": 320,
+        "image_height_mobile": 200,
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#FFB3AB",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 64,
+        "ss_padding_bottom": 64,
+        "ss_padding_top_mobile": 40,
+        "ss_padding_bottom_mobile": 40
+      }
+    },
     "ff_ingredient_list_ArHrYD": {
       "type": "ff-ingredient-list",
       "blocks": {
@@ -774,21 +893,21 @@
         "name_weight": "500",
         "description_size": 14,
         "description_size_mobile": 13,
-        "background": "#FEF6F2",
-        "heading_color": "#1A1E37",
-        "text_color": "#3B3B3B",
-        "label_color": "#FE686E",
-        "name_color": "#1A1E37",
+        "background": "#fef6f2",
+        "heading_color": "#1a1e37",
+        "text_color": "#3b3b3b",
+        "label_color": "#fe686e",
+        "name_color": "#1a1e37",
         "amount_color": "#888888",
-        "description_color": "#3B3B3B",
-        "icon_color": "#1A1E37",
-        "line_color": "#1A1E37",
+        "description_color": "#3b3b3b",
+        "icon_color": "#1a1e37",
+        "line_color": "#1a1e37",
         "panel_background": "",
-        "glow_color": "#FFB1A4",
+        "glow_color": "#ffb1a4",
         "reveal": true,
         "anchor_id": "",
         "fade_top": false,
-        "fade_top_color": "#FFB3AB",
+        "fade_top_color": "#ffb3ab",
         "fade_top_height": 160,
         "fade_top_height_mobile": 120,
         "ss_margin_top": 0,
@@ -879,7 +998,7 @@
         "note_icon": "shopify://shop_images/FF_PDPs_harmonious_benefits.png",
         "note_icon_asset": "ff-icon-drop.webp",
         "note_text": "We created Flow Formula because you shouldn’t have to spend your evenings comparing labels just to know what you’re taking. To us, clarity, consistency and confidence mean knowing what’s in your sachet and why we chose it, having a routine that fits into your day, and being able to decide for yourself if it’s right for you.",
-        "background": "#EAD9CA",
+        "background": "#ead9ca",
         "heading_color": "",
         "accent_color": "",
         "text_color": "",
@@ -1721,6 +1840,7 @@
     "trust_bar",
     "ff_split_cta_EQeWhi",
     "ff_about_video_iDgDWY",
+    "ff_comparison_wNeAyP",
     "ff_ingredient_list_ArHrYD",
     "benefits",
     "ff_ingredients_BECrEa",
