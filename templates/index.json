@@ -101,6 +101,7 @@
       "settings": {
         "label": "Featured",
         "autoplay": true,
+        "link_area": "banner",
         "autoplay_speed": 5,
         "height": "78vh",
         "height_mobile": "82svh",

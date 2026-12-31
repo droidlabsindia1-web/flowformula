@@ -59,7 +59,7 @@
         {%- endif -%}
         <div class="hero-slider__shade" aria-hidden="true"></div>
 
-        {%- if b.link != blank -%}
+        {%- if b.link != blank and s.link_area != 'button' -%}
           <a class="hero-slider__link" href="{{ b.link }}" aria-label="{{ b.button_label | default: b.heading | default: 'View more' | escape }}" draggable="false"></a>
         {%- endif -%}
 
@@ -69,9 +69,13 @@
             {%- if b.heading != blank -%}<{{ heading_tag }} class="hero-slider__title">{{ b.heading | escape | newline_to_br }}</{{ heading_tag }}>{%- endif -%}
             {%- if b.text != blank -%}<div class="hero-slider__text">{{ b.text }}</div>{%- endif -%}
           </div>
-          {%- comment -%} The link above covers the whole slide, so this is only its label. {%- endcomment -%}
           {%- if b.button_label != blank -%}
-            <span class="hero-slider__btn" aria-hidden="true">{{ b.button_label | escape }}</span>
+            {%- if b.link != blank and s.link_area == 'button' -%}
+              <a class="hero-slider__btn" href="{{ b.link }}" draggable="false">{{ b.button_label | escape }}</a>
+            {%- else -%}
+              {%- comment -%} The link above covers the whole slide, so this is only its label. {%- endcomment -%}
+              <span class="hero-slider__btn" aria-hidden="true">{{ b.button_label | escape }}</span>
+            {%- endif -%}
           {%- endif -%}
         </div>
       </div>
@@ -106,6 +110,17 @@
       "step": 1,
       "default": 5,
       "unit": "s"
+    },
+    {
+      "type": "select",
+      "id": "link_area",
+      "label": "Clickable area",
+      "options": [
+        { "value": "banner", "label": "Full banner" },
+        { "value": "button", "label": "Button only" }
+      ],
+      "default": "banner",
+      "info": "The button shows either way. Set the link on each slide."
     },
     {
       "type": "header",
@@ -334,7 +349,7 @@
           "type": "url",
           "id": "link",
           "label": "Link",
-          "info": "The whole slide is clickable."
+          "info": "Opens from the full banner or only the button, depending on the section's Clickable area setting."
         },
         {
           "type": "color",

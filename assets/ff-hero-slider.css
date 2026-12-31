@@ -49,6 +49,7 @@
   opacity: var(--hs-shade);
 }
 .ff .hero-slider__link {
+  display: block; /* Dawn hides empty links */
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -102,8 +103,16 @@
   line-height: 1.2;
   transition: background-color 0.2s ease;
 }
+.ff a.hero-slider__btn {
+  color: var(--hs-btn-c, var(--navy)); /* .ff a would inherit the slide's text colour */
+}
+.ff a.hero-slider__btn:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
 @media (hover: hover) {
-  .ff .hero-slider__link:hover + .hero-slider__content .hero-slider__btn {
+  .ff .hero-slider__link:hover + .hero-slider__content .hero-slider__btn,
+  .ff a.hero-slider__btn:hover {
     background: #fff;
   }
 }
