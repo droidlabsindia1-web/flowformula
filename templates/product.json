@@ -980,7 +980,8 @@
           "settings": {
             "title": "considered formulation",
             "text": "<p>Every ingredient, form and quantity carefully considered in the creation of Flow Formula.</p>",
-            "icon": "sparkle"
+            "icon": "sparkle",
+            "icon_image": "shopify://shop_images/FF_PDPs__Considered_formula.png"
           }
         },
         "feature_health": {
@@ -988,7 +989,8 @@
           "settings": {
             "title": "designed around you",
             "text": "<p>Individually portioned sachets that transition effortlessly from your bedside to your handbag.</p>",
-            "icon": "heart"
+            "icon": "heart",
+            "icon_image": "shopify://shop_images/FF_PDPs__Designed_for_you.png"
           }
         },
         "feature_how": {
@@ -996,7 +998,8 @@
           "settings": {
             "title": "your daily ritual",
             "text": "<p>Simply mix one sachet with water and enjoy once daily. A moment of wellness, entirely yours.</p>",
-            "icon": "clock"
+            "icon": "clock",
+            "icon_image": "shopify://shop_images/FF_PDPs__Your_daily_ritual.png"
           }
         }
       },
@@ -1263,13 +1266,13 @@
         "trust_size": 11,
         "trust_size_mobile": 9,
         "trust_icon_size": 12,
-        "background": "#F4EDE3",
+        "background": "#f4ede3",
         "heading_color": "#1a1e37",
         "text_color": "#1a1e37",
         "trust_color": "#1a1e37",
         "button_background": "#ffffff",
         "button_text_color": "#000000",
-        "button_border_color": "#59C5C5",
+        "button_border_color": "#59c5c5",
         "button_border_width": 3,
         "button_radius": 12,
         "button_lowercase": true,
