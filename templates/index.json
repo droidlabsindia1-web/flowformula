@@ -647,6 +647,14 @@
             "amount": "75 mg",
             "description": "<p>A 20:1 extract from turmeric rhizome, providing the equivalent of 1,500 mg of turmeric per sachet. Standardised to contain 71.25 mg of curcuminoids.</p>"
           }
+        },
+        "ingredient_yPicMJ": {
+          "type": "ingredient",
+          "settings": {
+            "name": "Glycine",
+            "amount": "100 mg",
+            "description": "<p>Glycine is an amino acid. Each daily sachet provides 100 mg.</p>"
+          }
         }
       },
       "block_order": [
@@ -664,7 +672,8 @@
         "ingredient_JkqKGj",
         "ingredient_3K3NGK",
         "ingredient_qVfdkD",
-        "ingredient_7FXaYW"
+        "ingredient_7FXaYW",
+        "ingredient_yPicMJ"
       ],
       "name": "FF ingredient list",
       "settings": {
