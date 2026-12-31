@@ -693,6 +693,14 @@
     "how_it_works": {
       "type": "ff-how-it-works",
       "blocks": {
+        "photo_XkhxV4": {
+          "type": "photo",
+          "settings": {
+            "image": "shopify://shop_images/FF_How_to_Drink__0002_Measure.jpg",
+            "image_asset": "",
+            "alt": ""
+          }
+        },
         "photo_tear": {
           "type": "photo",
           "settings": {
@@ -737,15 +745,24 @@
             "title": "Flow",
             "text": "Ready to drink"
           }
+        },
+        "step_UUBVzd": {
+          "type": "step",
+          "settings": {
+            "title": "",
+            "text": ""
+          }
         }
       },
       "block_order": [
+        "photo_XkhxV4",
         "photo_tear",
         "photo_pour",
         "photo_flow",
         "step_tear",
         "step_pour",
-        "step_flow"
+        "step_flow",
+        "step_UUBVzd"
       ],
       "settings": {
         "heading": "Read. Mix. Repeat.",
