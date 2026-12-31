@@ -902,29 +902,29 @@
         "step_tear": {
           "type": "step",
           "settings": {
-            "title": "Tear",
-            "text": "Grab a glass with 300ml of water and open the Schet"
+            "title": "Pour",
+            "text": "Add 300ml of water to a glass"
           }
         },
         "step_pour": {
           "type": "step",
           "settings": {
-            "title": "Pour",
-            "text": "Pour powder into water and mix it well"
+            "title": "Tear",
+            "text": "Tear sachet & pour contents into the glass"
           }
         },
         "step_flow": {
           "type": "step",
           "settings": {
-            "title": "Flow",
-            "text": "Ready to drink"
+            "title": "Mix",
+            "text": "Stir the drink thoroughly to mix in the formula"
           }
         },
         "step_ByEDjz": {
           "type": "step",
           "settings": {
-            "title": "",
-            "text": ""
+            "title": "Flow",
+            "text": "Enjoy your drink as part of a daily routine!"
           }
         }
       },
