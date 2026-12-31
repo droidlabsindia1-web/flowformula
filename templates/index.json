@@ -104,7 +104,23 @@
             "heading": "One sachet. Your daily wellness, simplified.",
             "text": "",
             "button_label": "Shop now",
-            "link": "",
+            "link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
+            "link_area": "banner",
+            "text_color": "#ffffff",
+            "text_color_mobile": "#ffffff",
+            "overlay_opacity": 35
+          }
+        },
+        "slide_cyTpd8": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/FF_Hero_Banner_1600x680__0001_Flow_Formula_Model_17-12-26_-19.jpg",
+            "image_mobile": "shopify://shop_images/FF_Hero_Banner_Mob_1080x1611__0002_Flow_Formula_Model_17-12-26_-16.jpg",
+            "subtitle": "",
+            "heading": "One sachet. Your daily wellness, simplified.",
+            "text": "",
+            "button_label": "Shop now",
+            "link": "shopify://products/flow-formula-daily-womens-wellness-supplement",
             "link_area": "banner",
             "text_color": "#ffffff",
             "text_color_mobile": "#ffffff",
@@ -114,7 +130,8 @@
       },
       "block_order": [
         "slide_1",
-        "slide_wVdAqk"
+        "slide_wVdAqk",
+        "slide_cyTpd8"
       ],
       "settings": {
         "label": "Featured",
