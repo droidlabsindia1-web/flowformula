@@ -518,6 +518,50 @@ html:has(.ff) {
   padding: 60px 24px 0;
 }
 
+/* As wide as the box, so left-aligned text lines up with its edge */
+.ff .compare__intro {
+  max-width: 1007px;
+  margin: 0 auto var(--compare-intro-gap, 40px);
+}
+.ff .compare__intro--center {
+  text-align: center;
+}
+.ff .compare__title,
+.ff .compare__subtitle {
+  max-width: var(--compare-intro-w, 700px);
+}
+.ff .compare__intro--center > * {
+  margin-inline: auto;
+}
+.ff .compare__title {
+  color: var(--compare-h-c, var(--navy));
+  font-size: var(--compare-h-fs, 50px);
+  font-family: var(--font-title);
+  font-weight: 400;
+  line-height: var(--compare-h-lh, 1.1);
+  letter-spacing: var(--compare-h-ls, var(--tight));
+  text-wrap: balance;
+}
+.ff .compare__title--lower {
+  text-transform: lowercase;
+}
+.ff .compare__subtitle {
+  color: var(--compare-sub-c, var(--text));
+  font-size: var(--compare-sub-fs, 18px);
+  font-weight: 500;
+  line-height: 1.55;
+}
+.ff .compare__title + .compare__subtitle {
+  margin-top: 16px;
+}
+.ff .compare__subtitle > * + * {
+  margin-top: 0.8em;
+}
+.ff .compare__subtitle a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 .ff .compare__box {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1842,6 +1886,15 @@ html:has(.ff) {
   /* Comparison */
   .ff .compare {
     padding: 40px 16px 0;
+  }
+  .ff .compare__intro {
+    margin-bottom: var(--compare-intro-gap-m, 28px);
+  }
+  .ff .compare__title {
+    font-size: var(--compare-h-fs-m, 34px);
+  }
+  .ff .compare__subtitle {
+    font-size: var(--compare-sub-fs-m, 15px);
   }
   .ff .compare__box {
     padding: 10px;
