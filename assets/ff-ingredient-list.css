@@ -91,6 +91,46 @@
   text-underline-offset: 2px;
 }
 
+/* ---------- Button (same shape as .story-banner__btn) ---------- */
+.ff .ingredient-list__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 32px;
+  border: 1px solid color-mix(in srgb, var(--il-btn-border, var(--navy)) var(--il-btn-border-a, 30%), transparent);
+  border-radius: var(--il-btn-radius, 60px);
+  background: color-mix(in srgb, var(--il-btn-bg, var(--navy)) var(--il-btn-bg-a, 5%), transparent);
+  color: var(--il-btn-c, var(--navy));
+  font-size: var(--il-btn-fs, 17px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  transition: background-color 0.25s ease;
+}
+.ff .ingredient-list__text + .ingredient-list__btn {
+  margin-top: 48px;
+}
+.ff .ingredient-list__title + .ingredient-list__btn {
+  margin-top: 32px;
+}
+.ff .ingredient-list--btn-lower .ingredient-list__btn {
+  text-transform: lowercase;
+}
+.ff .ingredient-list__arrow {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+@media (hover: hover) {
+  .ff .ingredient-list__btn:hover {
+    background: color-mix(in srgb, var(--il-btn-bg, var(--navy)) calc(var(--il-btn-bg-a, 5%) + 10%), transparent);
+  }
+  .ff .ingredient-list__btn:hover .ingredient-list__arrow {
+    transform: translateX(3px);
+  }
+}
+
 /* ---------- Panel ---------- */
 .ff .ingredient-list__panel {
   position: relative;
@@ -335,6 +375,13 @@
   .ff .ingredient-list__text {
     margin-top: 16px;
     font-size: var(--il-text-fs-m, 15px);
+  }
+  .ff .ingredient-list__btn {
+    padding: 16px 26px;
+    font-size: var(--il-btn-fs-m, 15px);
+  }
+  .ff .ingredient-list__text + .ingredient-list__btn {
+    margin-top: 32px;
   }
   .ff .ingredient-list--framed .ingredient-list__panel {
     padding-bottom: 24px;
