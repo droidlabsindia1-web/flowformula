@@ -94,14 +94,14 @@
           data-label-one="{{ 'sections.header.cart_count.one' | t: count: '[count]' }}"
           data-label-other="{{ 'sections.header.cart_count.other' | t: count: '[count]' }}"
         >
-          {%- render 'ff-icon', icon: 'cart', size: 24 -%}
+          <img src="{{ 'FF_PDPs__Shopping_Bag.png' | file_url }}&width=96" alt="" width="24" height="24">
           <span class="cart-count" aria-hidden="true" data-ff-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>
             {{- cart.item_count | at_most: 99 -}}
           </span>
         </a>
         {%- if shop.customer_accounts_enabled -%}
           <a class="icon-btn icon-btn--desktop" href="{{ routes.account_url }}" aria-label="{{ 'customer.account_fallback' | t }}">
-            {%- render 'ff-icon', icon: 'profile', size: 24 -%}
+            <img src="{{ 'FF_PDPs__My_Account.png' | file_url }}&width=96" alt="" width="24" height="24">
           </a>
         {%- endif -%}
       </div>
