@@ -1,0 +1,535 @@
+/* ==========================================================================
+   Flow Formula — Cost comparison (sections/ff-cost-comparison.liquid)
+   What the ingredients cost separately, beside an offer card with a welcome
+   kit, then proof badges. Layout from im8health.com ("cost-comparison").
+
+   Every look setting arrives as a --cc-* variable on .cost-cmp.
+   Breakpoint: <=820 stacks the two cards and switches to mobile sizes.
+   ========================================================================== */
+
+.ff .cost-cmp {
+  position: relative;
+  padding: 48px 24px;
+  background: radial-gradient(82% 74% at 82% 8%, var(--cc-glow), transparent 85%), var(--cc-bg);
+  color: var(--cc-text);
+  font-family: var(--cc-font);
+  font-weight: 400;
+  line-height: 1.5;
+}
+.ff .cost-cmp__fade {
+  display: block; /* Dawn hides empty divs */
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--cc-fade-h);
+  background: linear-gradient(to bottom, var(--cc-fade-from), var(--cc-fade-to));
+  pointer-events: none;
+}
+.ff .cost-cmp__inner {
+  position: relative;
+  max-width: var(--cc-container);
+  margin: 0 auto;
+}
+
+/* ---------- Heading ---------- */
+.ff .cost-cmp__head {
+  max-width: var(--cc-head-w);
+  margin: 0 auto 44px;
+  text-align: center;
+}
+.ff .cost-cmp--head-left .cost-cmp__head {
+  margin-left: 0;
+  text-align: left;
+}
+.ff .cost-cmp__title {
+  color: var(--cc-heading);
+  font-family: var(--cc-font-head);
+  font-size: var(--cc-h-fs);
+  font-weight: 400;
+  line-height: var(--cc-h-lh);
+  letter-spacing: var(--cc-h-ls);
+  text-wrap: balance;
+}
+.ff .cost-cmp__subtitle {
+  margin-top: 12px;
+  font-size: 16px;
+}
+
+/* ---------- Two cards ---------- */
+.ff .cost-cmp__grid {
+  display: grid;
+  grid-template-columns: minmax(0, calc(100% - var(--cc-offer-w))) minmax(0, var(--cc-offer-w));
+  margin: 0 calc(var(--cc-gap) / -2);
+}
+.ff .cost-cmp__grid > * {
+  margin: 0 calc(var(--cc-gap) / 2);
+  min-width: 0;
+}
+.ff .cost-cmp--offer-left .cost-cmp__grid {
+  grid-template-columns: minmax(0, var(--cc-offer-w)) minmax(0, calc(100% - var(--cc-offer-w)));
+}
+.ff .cost-cmp--offer-left .cost-cmp__offer {
+  order: -1;
+}
+.ff .cost-cmp__grid--single {
+  grid-template-columns: minmax(0, 620px);
+  justify-content: center;
+}
+
+/* ---------- Separate products ---------- */
+.ff .cost-cmp__list-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px;
+  border: 1px solid var(--cc-line);
+  border-radius: var(--cc-list-radius);
+  background: var(--cc-list-bg);
+}
+.ff .cost-cmp__list-title {
+  color: var(--cc-accent);
+  font-size: var(--cc-label-fs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.ff .cost-cmp__list {
+  display: grid;
+  flex: 1;
+  align-content: space-between;
+}
+.ff .cost-cmp__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--cc-line);
+}
+.ff .cost-cmp__row:first-child {
+  border-top: 1px solid var(--cc-line);
+}
+.ff .cost-cmp__icon {
+  flex: 0 0 auto;
+  width: var(--cc-icon);
+  height: var(--cc-icon);
+  object-fit: contain;
+}
+.ff .cost-cmp__name {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--cc-row-fs);
+  line-height: 1.3;
+}
+.ff .cost-cmp__price {
+  margin-right: 14px;
+  color: var(--cc-row-price);
+  font-size: var(--cc-row-price-fs);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ff .cost-cmp--strike .cost-cmp__price {
+  text-decoration: line-through 2px var(--cc-accent);
+}
+
+/* ---------- Offer card ---------- */
+.ff .cost-cmp__offer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 32px 28px;
+  border-radius: var(--cc-offer-radius);
+  background: var(--cc-offer-bg);
+  color: var(--cc-offer-text);
+  text-align: center;
+}
+.ff .cost-cmp--shadow .cost-cmp__offer {
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.55);
+}
+.ff .cost-cmp__eyebrow {
+  color: var(--cc-highlight);
+  font-size: var(--cc-label-fs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.ff .cost-cmp__offer-title {
+  color: var(--cc-offer-heading);
+  font-family: var(--cc-font-head);
+  font-size: var(--cc-offer-h-fs);
+  font-weight: 400;
+  line-height: 1.15;
+}
+.ff .cost-cmp__rotate {
+  display: block;
+  width: 100%;
+  color: var(--cc-rotate);
+  font-style: italic;
+}
+.ff .cost-cmp__rotate[disabled] {
+  cursor: default;
+}
+.ff .cost-cmp__rotate-text {
+  display: block;
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease;
+}
+.ff .cost-cmp__rotate-text.is-out {
+  opacity: 0;
+  transform: translateY(0.13em);
+}
+
+.ff .cost-cmp__compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ff .cost-cmp__compare--single {
+  grid-template-columns: 1fr;
+}
+.ff .cost-cmp__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 10px;
+  color: var(--cc-offer-muted);
+  font-size: 12px;
+}
+.ff .cost-cmp__tile + .cost-cmp__tile {
+  border-left: 1px solid var(--cc-offer-line);
+}
+.ff .cost-cmp__tile-label {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ff .cost-cmp__tile-price {
+  color: var(--cc-offer-heading);
+  font-family: var(--cc-font-head);
+  font-size: var(--cc-price-fs);
+  font-weight: 400;
+  line-height: 1.18;
+}
+.ff s.cost-cmp__tile-price {
+  color: var(--cc-offer-muted);
+  opacity: 0.72;
+  text-decoration: line-through 2px;
+}
+
+.ff .cost-cmp__save {
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ff .cost-cmp__save b {
+  color: var(--cc-highlight);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+/* ---------- Welcome kit ---------- */
+.ff .cost-cmp__kit-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--cc-offer-heading);
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+}
+.ff .cost-cmp__kit-price {
+  color: var(--cc-highlight);
+  white-space: nowrap;
+}
+.ff .cost-cmp__kit-price s {
+  margin-right: 4px;
+  color: var(--cc-offer-muted);
+  font-weight: 400;
+}
+.ff .cost-cmp__gifts {
+  display: grid;
+  grid-template-columns: repeat(var(--cc-gift-cols), minmax(0, 1fr));
+  gap: 10px;
+}
+.ff .cost-cmp__gift {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--cc-gift-fs);
+  line-height: 1.3;
+}
+.ff .cost-cmp__gift-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: var(--cc-gift-radius);
+  background: var(--cc-gift-bg);
+  object-fit: cover;
+}
+.ff .cost-cmp--gift-contain .cost-cmp__gift-img {
+  padding: 9%;
+  object-fit: contain;
+}
+.ff svg.cost-cmp__gift-img {
+  fill: var(--cc-offer-muted);
+  opacity: 0.6;
+}
+.ff .cost-cmp__gift b {
+  margin-top: auto;
+  color: var(--cc-offer-muted);
+  font-weight: 600;
+}
+
+.ff .cost-cmp__total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 2px;
+  border: solid var(--cc-offer-line);
+  border-width: 1px 0;
+  color: var(--cc-offer-muted);
+  font-size: 14px;
+}
+.ff .cost-cmp__total s {
+  margin-right: 6px;
+  opacity: 0.7;
+}
+.ff .cost-cmp__total b {
+  color: var(--cc-offer-heading);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ---------- Button ---------- */
+.ff .cost-cmp__btn {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  padding: 18px 20px;
+  border-radius: var(--cc-btn-radius);
+  background: var(--cc-btn-bg);
+  color: var(--cc-btn-text);
+  font-size: var(--cc-btn-fs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: background 0.25s ease;
+}
+.ff .cost-cmp--btn-upper .cost-cmp__btn {
+  text-transform: uppercase;
+}
+.ff .cost-cmp--btn-shine .cost-cmp__btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  transform: skew(-18deg);
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .ff .cost-cmp__btn:hover {
+    background: var(--cc-btn-hover);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ff .cost-cmp--btn-shine .cost-cmp__btn:hover::after {
+    animation: ff-cost-shine 0.8s ease-out;
+  }
+}
+@keyframes ff-cost-shine {
+  to {
+    left: 120%;
+  }
+}
+.ff .cost-cmp a:focus-visible,
+.ff .cost-cmp button:focus-visible {
+  outline: 2px solid var(--cc-accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Proof badges ---------- */
+.ff .cost-cmp__badges {
+  display: grid;
+  grid-template-columns: repeat(var(--cc-badge-cols), minmax(0, 1fr));
+  gap: 10px;
+  max-width: var(--cc-badges-w);
+  margin: 24px auto 0;
+}
+.ff .cost-cmp__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 76px;
+  height: 100%;
+  padding: 10px 6px;
+  border-radius: var(--cc-badge-radius);
+  background: var(--cc-badge-bg);
+  color: var(--cc-badge-text);
+  font-size: var(--cc-badge-fs);
+  line-height: 1.25;
+  text-align: center;
+}
+.ff .cost-cmp__badge-img {
+  width: auto;
+  height: var(--cc-badge-img);
+  object-fit: contain;
+}
+.ff .cost-cmp__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 32px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+}
+.ff .cost-cmp__mark svg {
+  flex: 0 0 auto;
+  width: auto;
+  height: 24px;
+  color: var(--cc-badge-icon);
+}
+.ff .cost-cmp__mark--laurel {
+  font-family: var(--cc-font-head);
+  font-weight: 400;
+}
+.ff .cost-cmp__mark--laurel svg {
+  height: 32px;
+  color: inherit;
+}
+.ff .cost-cmp__mark--laurel svg:last-child {
+  transform: scaleX(-1);
+}
+.ff .cost-cmp__mark--stars {
+  gap: 2px;
+}
+.ff .cost-cmp__mark--stars svg {
+  height: 18px;
+}
+
+.ff .cost-cmp__assure {
+  margin-top: 12px;
+  color: var(--cc-assure);
+  font-size: 13px;
+  text-align: center;
+}
+.ff .cost-cmp__note {
+  max-width: 760px;
+  margin: 28px auto 0;
+  color: var(--cc-note);
+  font-size: var(--cc-note-fs);
+  text-align: center;
+}
+.ff .cost-cmp :is(.cost-cmp__note, .cost-cmp__assure, .cost-cmp__subtitle) a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Fade in (attribute set by ff-cost-comparison.js) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .ff .cost-cmp[data-reveal] .cost-cmp__grid > * {
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+  }
+  .ff .cost-cmp[data-reveal="pending"] .cost-cmp__grid > * {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 820px) {
+  .ff .cost-cmp {
+    padding: 32px 16px;
+  }
+  .ff .cost-cmp__fade {
+    height: var(--cc-fade-h-m);
+  }
+  .ff .cost-cmp__head {
+    margin-bottom: 28px;
+  }
+  .ff .cost-cmp__title {
+    font-size: var(--cc-h-fs-m);
+  }
+  .ff .cost-cmp__subtitle {
+    font-size: 15px;
+  }
+  .ff .cost-cmp .cost-cmp__grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--cc-gap-m);
+    margin: 0;
+  }
+  .ff .cost-cmp__grid > * {
+    margin: 0;
+  }
+  .ff .cost-cmp .cost-cmp__offer {
+    order: 0;
+  }
+  .ff .cost-cmp--offer-first-m .cost-cmp__offer {
+    order: -1;
+  }
+  .ff .cost-cmp__list-card {
+    padding: 18px 14px;
+    border-radius: min(var(--cc-list-radius), 22px);
+  }
+  .ff .cost-cmp__row {
+    gap: 10px;
+  }
+  .ff .cost-cmp__price {
+    margin-right: 0;
+  }
+  .ff .cost-cmp__name {
+    font-size: var(--cc-row-fs-m);
+  }
+  .ff .cost-cmp__offer {
+    padding: 24px 18px;
+  }
+  .ff .cost-cmp__offer-title {
+    font-size: var(--cc-offer-h-fs-m);
+  }
+  .ff .cost-cmp__tile-label {
+    font-size: 10px;
+  }
+  .ff .cost-cmp__tile-price {
+    font-size: var(--cc-price-fs-m);
+  }
+  .ff .cost-cmp__kit-head {
+    font-size: 13px;
+  }
+  .ff .cost-cmp__gifts {
+    grid-template-columns: repeat(var(--cc-gift-cols-m), minmax(0, 1fr));
+    gap: 6px;
+  }
+  .ff .cost-cmp__gift {
+    font-size: var(--cc-gift-fs-m);
+  }
+  .ff .cost-cmp__badges {
+    grid-template-columns: repeat(var(--cc-badge-cols-m), minmax(0, 1fr));
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .ff .cost-cmp__badge {
+    font-size: min(var(--cc-badge-fs), 10px);
+  }
+  .ff .cost-cmp__mark {
+    gap: 3px;
+    font-size: 13px;
+  }
+  .ff .cost-cmp__mark svg {
+    height: 18px;
+  }
+  .ff .cost-cmp__mark--laurel svg {
+    height: 30px;
+  }
+  .ff .cost-cmp__mark--stars svg {
+    height: 14px;
+  }
+}

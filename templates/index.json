@@ -1829,6 +1829,145 @@
         "ss_padding_top_mobile": 40,
         "ss_padding_bottom_mobile": 40
       }
+    },
+    "cost_comparison": {
+      "type": "ff-cost-comparison",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "name": "Myo-inositol and D-chiro inositol",
+            "price": "35"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "name": "Multivitamin and minerals",
+            "price": "50"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "name": "Turmeric extract",
+            "price": "20"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "name": "Cinnamon extract",
+            "price": "40"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "name": "Green tea extract",
+            "price": "30"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "name": "Live cultures (5 strains)",
+            "price": "40"
+          }
+        },
+        "item_7": {
+          "type": "item",
+          "settings": {
+            "name": "CoQ10",
+            "price": "30"
+          }
+        },
+        "item_8": {
+          "type": "item",
+          "settings": {
+            "name": "Glycine",
+            "price": "25"
+          }
+        },
+        "item_9": {
+          "type": "item",
+          "settings": {
+            "name": "Black pepper extract",
+            "price": "20"
+          }
+        },
+        "gift_1": {
+          "type": "gift",
+          "settings": {
+            "name": "Gift name 1",
+            "value": "25"
+          }
+        },
+        "gift_2": {
+          "type": "gift",
+          "settings": {
+            "name": "Gift name 2",
+            "value": "18"
+          }
+        },
+        "gift_3": {
+          "type": "gift",
+          "settings": {
+            "name": "Gift name 3",
+            "value": "45"
+          }
+        },
+        "gift_4": {
+          "type": "gift",
+          "settings": {
+            "name": "Gift name 4",
+            "value": "35"
+          }
+        },
+        "badge_1": {
+          "type": "badge",
+          "settings": {
+            "mark": "shield",
+            "mark_text": "Guaranteed",
+            "caption": "30-day money-back guarantee"
+          }
+        },
+        "badge_2": {
+          "type": "badge",
+          "settings": {
+            "mark": "laurel",
+            "mark_text": "Lab\nTested",
+            "caption": "Third-party lab tested"
+          }
+        },
+        "badge_3": {
+          "type": "badge",
+          "settings": {
+            "mark": "star",
+            "mark_text": "18 in 1",
+            "caption": "Key ingredients per sachet"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6",
+        "item_7",
+        "item_8",
+        "item_9",
+        "gift_1",
+        "gift_2",
+        "gift_3",
+        "gift_4",
+        "badge_1",
+        "badge_2",
+        "badge_3"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -1851,6 +1990,7 @@
     "comparison",
     "reviews",
     "faq",
-    "story_banner"
+    "story_banner",
+    "cost_comparison"
   ]
 }

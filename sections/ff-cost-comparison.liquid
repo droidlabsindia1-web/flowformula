@@ -1,0 +1,592 @@
+{%- render 'section-spacing', section: section -%}
+{%- render 'ff-assets' -%}
+{%- if section.settings.font == 'inter' -%}
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&display=swap" rel="stylesheet">
+{%- endif -%}
+{{ 'ff-cost-comparison.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'ff-cost-comparison.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign s = section.settings
+  assign items = section.blocks | where: 'type', 'item'
+  assign gifts = section.blocks | where: 'type', 'gift'
+  assign badges = section.blocks | where: 'type', 'badge'
+
+  # ---- Sums: every total follows from the block prices and the offer price
+  assign items_total = 0
+  for block in items
+    assign amount = block.settings.price | remove: ',' | remove: '£' | remove: '$' | remove: '€' | strip | plus: 0
+    assign items_total = items_total | plus: amount
+  endfor
+  assign kit_total = 0
+  for block in gifts
+    assign amount = block.settings.value | remove: ',' | remove: '£' | remove: '$' | remove: '€' | strip | plus: 0
+    assign kit_total = kit_total | plus: amount
+  endfor
+  assign offer_price = s.offer_price | remove: ',' | remove: '£' | remove: '$' | remove: '€' | strip | plus: 0
+  if s.separate_total != blank
+    assign items_total = s.separate_total | remove: ',' | remove: '£' | remove: '$' | remove: '€' | strip | plus: 0
+  endif
+  assign saving = items_total | minus: offer_price
+  assign full_value = offer_price | plus: kit_total
+
+  case s.font
+    when 'inter'
+      assign font_body = '"Inter", system-ui, -apple-system, "Segoe UI", sans-serif'
+    when 'fraunces'
+      assign font_body = 'var(--font-serif)'
+    when 'poppins'
+      assign font_body = 'var(--font-poppins)'
+    else
+      assign font_body = 'var(--font-sans)'
+  endcase
+  case s.heading_font
+    when 'fraunces'
+      assign font_head = 'var(--font-serif)'
+    when 'body'
+      assign font_head = font_body
+    else
+      assign font_head = 'var(--font-title)'
+  endcase
+
+  assign badge_cols = badges.size | at_least: 1 | at_most: 4
+  assign badge_cols_m = badge_cols
+  if badge_cols == 4
+    assign badge_cols_m = 2
+  endif
+  assign glow_alpha = s.glow_strength | divided_by: 100.0
+  assign glow = s.glow_color | color_modify: 'alpha', glow_alpha
+
+  # ---- Every look setting becomes a CSS variable on the section
+  capture style
+    echo '--cc-font: ' | append: font_body | append: ';'
+    echo '--cc-font-head: ' | append: font_head | append: ';'
+    echo '--cc-bg: ' | append: s.background | append: ';'
+    echo '--cc-glow: ' | append: glow | append: ';'
+    echo '--cc-heading: ' | append: s.heading_color | append: ';'
+    echo '--cc-text: ' | append: s.text_color | append: ';'
+    echo '--cc-accent: ' | append: s.accent_color | append: ';'
+    echo '--cc-list-bg: ' | append: s.list_background | append: ';'
+    echo '--cc-line: ' | append: s.list_line | append: ';'
+    echo '--cc-row-price: ' | append: s.list_price_color | append: ';'
+    echo '--cc-offer-bg: ' | append: s.offer_background | append: ';'
+    echo '--cc-offer-heading: ' | append: s.offer_heading_color | append: ';'
+    echo '--cc-offer-text: ' | append: s.offer_text_color | append: ';'
+    echo '--cc-offer-muted: ' | append: s.offer_muted_color | append: ';'
+    echo '--cc-offer-line: ' | append: s.offer_line | append: ';'
+    echo '--cc-highlight: ' | append: s.highlight_color | append: ';'
+    echo '--cc-rotate: ' | append: s.rotate_color | append: ';'
+    echo '--cc-gift-bg: ' | append: s.gift_background | append: ';'
+    echo '--cc-btn-bg: ' | append: s.button_background | append: ';'
+    echo '--cc-btn-hover: ' | append: s.button_background_hover | append: ';'
+    echo '--cc-btn-text: ' | append: s.button_text_color | append: ';'
+    echo '--cc-btn-radius: ' | append: s.button_radius | append: 'px;'
+    echo '--cc-btn-fs: ' | append: s.button_size | append: 'px;'
+    echo '--cc-badge-bg: ' | append: s.badge_background | append: ';'
+    echo '--cc-badge-text: ' | append: s.badge_text_color | append: ';'
+    echo '--cc-badge-icon: ' | append: s.badge_icon_color | append: ';'
+    echo '--cc-badge-radius: ' | append: s.badge_radius | append: 'px;'
+    echo '--cc-badge-img: ' | append: s.badge_image_height | append: 'px;'
+    echo '--cc-badge-fs: ' | append: s.badge_size | append: 'px;'
+    echo '--cc-badges-w: ' | append: s.badges_width | append: 'px;'
+    echo '--cc-badge-cols: ' | append: badge_cols | append: ';'
+    echo '--cc-badge-cols-m: ' | append: badge_cols_m | append: ';'
+    echo '--cc-assure: ' | append: s.assurance_color | append: ';'
+    echo '--cc-note: ' | append: s.note_color | append: ';'
+    echo '--cc-note-fs: ' | append: s.note_size | append: 'px;'
+    echo '--cc-container: ' | append: s.container_width | append: 'px;'
+    echo '--cc-head-w: ' | append: s.heading_width | append: 'px;'
+    echo '--cc-offer-w: ' | append: s.offer_width | append: '%;'
+    echo '--cc-gap: ' | append: s.column_gap | append: 'px;'
+    echo '--cc-gap-m: ' | append: s.column_gap_mobile | append: 'px;'
+    echo '--cc-list-radius: ' | append: s.list_radius | append: 'px;'
+    echo '--cc-offer-radius: ' | append: s.offer_radius | append: 'px;'
+    echo '--cc-h-fs: ' | append: s.heading_size | append: 'px;'
+    echo '--cc-h-fs-m: ' | append: s.heading_size_mobile | append: 'px;'
+    echo '--cc-h-lh: ' | append: s.heading_line_height | append: ';'
+    echo '--cc-h-ls: ' | append: s.heading_letter_spacing | append: 'px;'
+    echo '--cc-label-fs: ' | append: s.label_size | append: 'px;'
+    echo '--cc-row-fs: ' | append: s.row_size | append: 'px;'
+    echo '--cc-row-fs-m: ' | append: s.row_size_mobile | append: 'px;'
+    echo '--cc-row-price-fs: ' | append: s.row_price_size | append: 'px;'
+    echo '--cc-icon: ' | append: s.icon_size | append: 'px;'
+    echo '--cc-offer-h-fs: ' | append: s.offer_heading_size | append: 'px;'
+    echo '--cc-offer-h-fs-m: ' | append: s.offer_heading_size_mobile | append: 'px;'
+    echo '--cc-price-fs: ' | append: s.price_size | append: 'px;'
+    echo '--cc-price-fs-m: ' | append: s.price_size_mobile | append: 'px;'
+    echo '--cc-gift-cols: ' | append: s.gift_columns | append: ';'
+    echo '--cc-gift-cols-m: ' | append: s.gift_columns_mobile | append: ';'
+    echo '--cc-gift-radius: ' | append: s.gift_radius | append: 'px;'
+    echo '--cc-gift-fs: ' | append: s.gift_size | append: 'px;'
+    echo '--cc-gift-fs-m: ' | append: s.gift_size_mobile | append: 'px;'
+    if s.fade_top
+      assign fade_to = s.fade_top_color | color_modify: 'alpha', 0
+      echo '--cc-fade-from: ' | append: s.fade_top_color | append: ';'
+      echo '--cc-fade-to: ' | append: fade_to | append: ';'
+      echo '--cc-fade-h: ' | append: s.fade_top_height | append: 'px;'
+      echo '--cc-fade-h-m: ' | append: s.fade_top_height_mobile | append: 'px;'
+    endif
+  endcapture
+
+  assign classes = 'cost-cmp'
+  if s.heading_align == 'left'
+    assign classes = classes | append: ' cost-cmp--head-left'
+  endif
+  if s.offer_position == 'left'
+    assign classes = classes | append: ' cost-cmp--offer-left'
+  endif
+  if s.offer_first_mobile
+    assign classes = classes | append: ' cost-cmp--offer-first-m'
+  endif
+  if s.strike_prices
+    assign classes = classes | append: ' cost-cmp--strike'
+  endif
+  if s.offer_shadow
+    assign classes = classes | append: ' cost-cmp--shadow'
+  endif
+  if s.gift_fit == 'contain'
+    assign classes = classes | append: ' cost-cmp--gift-contain'
+  endif
+  if s.button_uppercase
+    assign classes = classes | append: ' cost-cmp--btn-upper'
+  endif
+  if s.button_shine
+    assign classes = classes | append: ' cost-cmp--btn-shine'
+  endif
+
+  # One rotating line per row of the textarea
+  assign rotate_raw = s.rotating_lines | newline_to_br | strip_newlines | split: '<br />'
+  assign rotate_joined = ''
+  for line in rotate_raw
+    assign clean = line | strip
+    if clean != blank
+      assign rotate_joined = rotate_joined | append: '|||' | append: clean
+    endif
+  endfor
+  assign rotate_words = rotate_joined | remove_first: '|||' | split: '|||'
+-%}
+
+<section
+  class="{{ classes }}"
+  {% if s.anchor_id != blank %}id="{{ s.anchor_id | handleize }}"{% endif %}
+  style="{{ style | strip_newlines | escape }}"
+  {% if s.heading != blank %}aria-labelledby="cost-cmp-title-{{ section.id }}"{% endif %}
+  {% if s.reveal %}data-cost-reveal{% endif %}
+  data-ff-cost-comparison
+>
+  {%- if s.fade_top -%}<div class="cost-cmp__fade" aria-hidden="true"></div>{%- endif -%}
+  <div class="cost-cmp__inner">
+    {%- if s.heading != blank or s.subheading != blank -%}
+      <div class="cost-cmp__head">
+        {%- if s.heading != blank -%}
+          <h2 class="cost-cmp__title" id="cost-cmp-title-{{ section.id }}">{{ s.heading }}</h2>
+        {%- endif -%}
+        {%- if s.subheading != blank -%}
+          <p class="cost-cmp__subtitle">{{ s.subheading }}</p>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="cost-cmp__grid{% if items.size == 0 %} cost-cmp__grid--single{% endif %}">
+      {%- if items.size > 0 -%}
+        <div class="cost-cmp__list-card">
+          {%- if s.list_title != blank -%}
+            <p class="cost-cmp__list-title">{{ s.list_title | escape }}</p>
+          {%- endif -%}
+          <ul class="cost-cmp__list" role="list">
+            {%- for block in items -%}
+              <li class="cost-cmp__row" {{ block.shopify_attributes }}>
+                {%- if block.settings.icon != blank -%}
+                  {{- block.settings.icon | image_url: width: 120 | image_tag: class: 'cost-cmp__icon', loading: 'lazy', alt: '', widths: '60,120', sizes: '40px' -}}
+                {%- elsif s.icon_style != 'none' -%}
+                  <svg class="cost-cmp__icon" viewBox="0 0 22 22" aria-hidden="true" focusable="false">
+                    <circle cx="11" cy="11" r="11" fill="{{ s.accent_color }}"/>
+                    <g fill="none" stroke="{{ s.icon_color }}" stroke-width="2">
+                      {%- case s.icon_style -%}
+                        {%- when 'check' -%}<path d="m7 11 3 3 5.4-5.4"/>
+                        {%- when 'plus' -%}<path d="M11 6.5v9M6.5 11h9"/>
+                        {%- when 'cross' -%}<path d="m7.8 7.8 6.4 6.4m0-6.4-6.4 6.4"/>
+                      {%- endcase -%}
+                    </g>
+                  </svg>
+                {%- endif -%}
+                <span class="cost-cmp__name">{{ block.settings.name | escape }}</span>
+                {%- if block.settings.price != blank -%}
+                  {%- assign amount = block.settings.price | remove: ',' | remove: '£' | remove: '$' | remove: '€' | strip | plus: 0 -%}
+                  {%- if s.strike_prices -%}
+                    <s class="cost-cmp__price">{% render 'ff-cost-amount', amount: amount, prefix: s.separate_currency %}</s>
+                  {%- else -%}
+                    <span class="cost-cmp__price">{% render 'ff-cost-amount', amount: amount, prefix: s.separate_currency %}</span>
+                  {%- endif -%}
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+
+      <div class="cost-cmp__offer">
+        {%- if s.offer_eyebrow != blank -%}
+          <p class="cost-cmp__eyebrow">{{ s.offer_eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- if s.offer_heading != blank or rotate_words.size > 0 -%}
+          <h3 class="cost-cmp__offer-title">
+            {{ s.offer_heading }}
+            {%- if rotate_words.size > 1 -%}
+              <span class="visually-hidden">{{ rotate_words | join: ' ' | escape }}</span>
+              <button
+                type="button"
+                class="cost-cmp__rotate"
+                data-cost-rotate
+                data-words="{{ rotate_words | json | escape }}"
+                data-interval="{{ s.rotate_speed }}"
+                data-label-pause="Pause rotating text"
+                data-label-play="Resume rotating text"
+                aria-label="Pause rotating text"
+              ><span class="cost-cmp__rotate-text" data-cost-rotate-text aria-hidden="true">{{ rotate_words.first | escape }}</span></button>
+            {%- elsif rotate_words.size == 1 -%}
+              <span class="cost-cmp__rotate">{{ rotate_words.first | escape }}</span>
+            {%- endif -%}
+          </h3>
+        {%- endif -%}
+
+        {%- if s.show_compare and offer_price > 0 -%}
+          <div class="cost-cmp__compare{% if items_total == 0 %} cost-cmp__compare--single{% endif %}">
+            {%- if items_total > 0 -%}
+              <div class="cost-cmp__tile">
+                <span class="cost-cmp__tile-label">{{ s.separate_label | escape }}</span>
+                <s class="cost-cmp__tile-price">{% render 'ff-cost-amount', amount: items_total, prefix: s.separate_currency %}</s>
+                <span>{{ s.separate_note | escape }}</span>
+              </div>
+            {%- endif -%}
+            <div class="cost-cmp__tile">
+              <span class="cost-cmp__tile-label">{{ s.offer_label | escape }}</span>
+              <span class="cost-cmp__tile-price">{% render 'ff-cost-amount', amount: offer_price, prefix: s.offer_currency %}</span>
+              <span>{{ s.offer_note | escape }}</span>
+            </div>
+          </div>
+        {%- endif -%}
+
+        {%- if s.saving_text != blank and saving > 0 and offer_price > 0 -%}
+          {%- capture saving_html -%}<b>{% render 'ff-cost-amount', amount: saving, prefix: s.offer_currency %}</b>{%- endcapture -%}
+          <p class="cost-cmp__save">{{ s.saving_text | escape | replace: '[amount]', saving_html }}</p>
+        {%- endif -%}
+
+        {%- if gifts.size > 0 -%}
+          <div class="cost-cmp__kit">
+            {%- if s.kit_heading != blank or s.kit_price_label != blank -%}
+              <p class="cost-cmp__kit-head">
+                <span>{{ s.kit_heading | escape }}</span>
+                <span class="cost-cmp__kit-price">
+                  {%- if kit_total > 0 -%}<s>{% render 'ff-cost-amount', amount: kit_total, prefix: s.offer_currency %}</s>{%- endif %}
+                  {{ s.kit_price_label | escape -}}
+                </span>
+              </p>
+            {%- endif -%}
+            <ul class="cost-cmp__gifts" role="list">
+              {%- for block in gifts -%}
+                <li class="cost-cmp__gift" {{ block.shopify_attributes }}>
+                  {%- if block.settings.image != blank -%}
+                    {%- render 'dizzy-image',
+                      image: block.settings.image,
+                      alt: block.settings.name,
+                      class: 'cost-cmp__gift-img',
+                      sizes: '(max-width: 820px) 45vw, 240px',
+                      widths: '160,240,360,480'
+                    -%}
+                  {%- else -%}
+                    {%- assign placeholder = 'product-' | append: forloop.index -%}
+                    {%- if forloop.index > 6 -%}{%- assign placeholder = 'product-1' -%}{%- endif -%}
+                    {{ placeholder | placeholder_svg_tag: 'cost-cmp__gift-img' }}
+                  {%- endif -%}
+                  <span>{{ block.settings.name | escape }}</span>
+                  {%- if block.settings.value != blank -%}
+                    {%- assign amount = block.settings.value | remove: ',' | remove: '£' | remove: '$' | remove: '€' | strip | plus: 0 -%}
+                    <b>{% render 'ff-cost-amount', amount: amount, prefix: s.offer_currency %} {{ s.gift_value_label | escape }}</b>
+                  {%- endif -%}
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if s.show_total and offer_price > 0 -%}
+          {%- capture pay_html -%}{% render 'ff-cost-amount', amount: offer_price, prefix: s.offer_currency %}{%- endcapture -%}
+          <div class="cost-cmp__total">
+            <span>{{ s.total_label | escape }}</span>
+            <span>
+              {%- if kit_total > 0 -%}<s>{% render 'ff-cost-amount', amount: full_value, prefix: s.offer_currency %}</s>{%- endif %}
+              <b>{{ s.pay_text | escape | replace: '[price]', pay_html }}</b>
+            </span>
+          </div>
+        {%- endif -%}
+
+        {%- if s.button_label != blank -%}
+          <a
+            class="cost-cmp__btn"
+            href="{{ s.button_link | default: routes.all_products_collection_url }}"
+            {% if s.button_link == blank %}data-cost-scroll-to-buy{% endif %}
+          >
+            {{- s.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if badges.size > 0 -%}
+      <ul class="cost-cmp__badges" role="list">
+        {%- for block in badges -%}
+          {%- liquid
+            assign b = block.settings
+            assign tag = 'div'
+            if b.link != blank
+              assign tag = 'a'
+            endif
+          -%}
+          <li {{ block.shopify_attributes }}>
+            <{{ tag }} class="cost-cmp__badge"{% if b.link != blank %} href="{{ b.link }}"{% if b.new_tab %} target="_blank" rel="noopener"{% endif %}{% endif %}>
+              {%- if b.image != blank -%}
+                {%- render 'dizzy-image',
+                  image: b.image,
+                  alt: b.mark_text,
+                  class: 'cost-cmp__badge-img',
+                  sizes: '200px',
+                  widths: '200,400'
+                -%}
+              {%- elsif b.mark != 'none' -%}
+                <span class="cost-cmp__mark cost-cmp__mark--{{ b.mark }}">
+                  {%- case b.mark -%}
+                    {%- when 'star' -%}
+                      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5 14.6 9h8l-6.4 4.8 2.4 7.7L12 16.8l-6.6 4.7 2.4-7.700L1.4 9h8Z"/></svg>
+                      {{ b.mark_text | escape }}
+                    {%- when 'stars' -%}
+                      {%- for i in (1..5) -%}
+                        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5 14.6 9h8l-6.4 4.8 2.4 7.7L12 16.8l-6.6 4.7 2.4-7.700L1.4 9h8Z"/></svg>
+                      {%- endfor -%}
+                      <span class="visually-hidden">{{ b.mark_text | escape }}</span>
+                    {%- when 'shield' -%}
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 1.5 3.5 4.800v6.700c0 5.2 3.6 9.7 8.5 11.2 4.9-1.5 8.5-6 8.5-11.200V4.800Z"/><path fill="none" stroke="{{ s.badge_background }}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m8 12 3 3 5.2-5.6"/></svg>
+                      {{ b.mark_text | escape }}
+                    {%- when 'laurel' -%}
+                      {%- capture laurel -%}
+                        <svg viewBox="0 0 16 32" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" d="M14 30C5 26 2.5 16 6.5 4"/><g fill="currentColor"><ellipse cx="8.4" cy="3.4" rx="1.5" ry="3.2" transform="rotate(28 8.4 3.4)"/><ellipse cx="3.3" cy="8" rx="1.5" ry="3.2" transform="rotate(-22 3.3 8)"/><ellipse cx="8" cy="10.5" rx="1.5" ry="3" transform="rotate(38 8 10.5)"/><ellipse cx="2.2" cy="15" rx="1.5" ry="3.2" transform="rotate(-36 2.2 15)"/><ellipse cx="8" cy="17.5" rx="1.5" ry="3" transform="rotate(24 8 17.5)"/><ellipse cx="3.4" cy="22" rx="1.5" ry="3.2" transform="rotate(-52 3.4 22)"/><ellipse cx="10.3" cy="23.5" rx="1.5" ry="3" transform="rotate(6 10.3 23.5)"/><ellipse cx="7.8" cy="28.3" rx="1.5" ry="3.2" transform="rotate(-72 7.8 28.3)"/></g></svg>
+                      {%- endcapture -%}
+                      {{ laurel }}<span>{{ b.mark_text | escape | newline_to_br }}</span>{{ laurel }}
+                    {%- else -%}
+                      {{ b.mark_text | escape }}
+                  {%- endcase -%}
+                </span>
+              {%- endif -%}
+              {%- if b.caption != blank -%}<span>{{ b.caption | escape }}</span>{%- endif -%}
+            </{{ tag }}>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if s.assurance != blank -%}
+      <p class="cost-cmp__assure">{{ s.assurance }}</p>
+    {%- endif -%}
+    {%- if s.note != blank -%}
+      <div class="cost-cmp__note">{{ s.note }}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FF cost comparison",
+  "class": "ff",
+  "settings": [
+    {"type": "header", "content": "Heading"},
+    {"type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Why buy multiple supplements when Flow Formula combines 18 key ingredients in one daily sachet?"},
+    {"type": "inline_richtext", "id": "subheading", "label": "Subheading"},
+    {"type": "select", "id": "heading_align", "label": "Alignment", "options": [{"value": "center", "label": "Center"}, {"value": "left", "label": "Left"}], "default": "center"},
+    {"type": "header", "content": "Separate products card"},
+    {"type": "paragraph", "content": "Add one \"Separate product\" block per row. Remove them all to hide this card."},
+    {"type": "text", "id": "list_title", "label": "Title", "default": "If you bought them separately · 30-day supply"},
+    {"type": "text", "id": "separate_currency", "label": "Currency symbol", "info": "Shown before each separate price, e.g. £ or USD $.", "default": "£"},
+    {"type": "checkbox", "id": "strike_prices", "label": "Cross out prices", "default": true},
+    {"type": "select", "id": "icon_style", "label": "Row icon", "options": [{"value": "check", "label": "Check"}, {"value": "plus", "label": "Plus"}, {"value": "cross", "label": "Cross"}, {"value": "none", "label": "None"}], "default": "check"},
+    {"type": "header", "content": "Offer card"},
+    {"type": "text", "id": "offer_eyebrow", "label": "Small heading", "default": "Your special New Year offer"},
+    {"type": "inline_richtext", "id": "offer_heading", "label": "Headline", "default": "New year, new you."},
+    {"type": "textarea", "id": "rotating_lines", "label": "Rotating lines", "info": "One per line, shown in turn under the headline. A single line stays still.", "default": "One simple sachet.\nFewer bottles.\nEasier mornings.\nMore time for you."},
+    {"type": "range", "id": "rotate_speed", "label": "Seconds per line", "min": 1, "max": 8, "step": 0.2, "unit": "s", "default": 1.8},
+    {"type": "header", "content": "Prices"},
+    {"type": "paragraph", "content": "Totals and savings are worked out from the block prices and your price below."},
+    {"type": "checkbox", "id": "show_compare", "label": "Show price comparison", "default": true},
+    {"type": "text", "id": "offer_price", "label": "Your price", "info": "Numbers only, e.g. 89 or 89.99. Update it whenever the product price changes.", "default": "89"},
+    {"type": "text", "id": "offer_currency", "label": "Currency symbol", "default": "£"},
+    {"type": "text", "id": "offer_label", "label": "Your product label", "default": "Flow Formula"},
+    {"type": "text", "id": "offer_note", "label": "Text under your price", "default": "per month"},
+    {"type": "text", "id": "separate_label", "label": "Separate products label", "default": "Separate supplements"},
+    {"type": "text", "id": "separate_note", "label": "Text under the separate total", "default": "per month, est."},
+    {"type": "text", "id": "separate_total", "label": "Separate total", "info": "Optional. Replaces the sum of the separate prices."},
+    {"type": "text", "id": "saving_text", "label": "Savings text", "info": "[amount] becomes the saving. Hidden when there is none.", "default": "You save [amount] compared with buying separately"},
+    {"type": "header", "content": "Welcome kit"},
+    {"type": "paragraph", "content": "Add one \"Kit gift\" block per gift. Remove them all to hide the kit."},
+    {"type": "text", "id": "kit_heading", "label": "Title", "default": "Included in your FREE welcome kit"},
+    {"type": "text", "id": "kit_price_label", "label": "Price label", "default": "FREE"},
+    {"type": "text", "id": "gift_value_label", "label": "Text after each gift value", "default": "value"},
+    {"type": "range", "id": "gift_columns", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4},
+    {"type": "select", "id": "gift_columns_mobile", "label": "Columns on mobile", "options": [{"value": "2", "label": "2"}, {"value": "3", "label": "3"}, {"value": "4", "label": "4"}], "default": "4"},
+    {"type": "select", "id": "gift_fit", "label": "Image fit", "options": [{"value": "cover", "label": "Fill the tile"}, {"value": "contain", "label": "Show whole image"}], "default": "cover"},
+    {"type": "range", "id": "gift_radius", "label": "Image corner radius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 10},
+    {"type": "header", "content": "Total and button"},
+    {"type": "checkbox", "id": "show_total", "label": "Show total row", "default": true},
+    {"type": "text", "id": "total_label", "label": "Total label", "default": "Total value"},
+    {"type": "text", "id": "pay_text", "label": "Total text", "info": "[price] becomes your price.", "default": "You pay [price]"},
+    {"type": "text", "id": "button_label", "label": "Button label", "default": "Claim my 2027 offer"},
+    {"type": "url", "id": "button_link", "label": "Button link", "info": "Leave empty to scroll to the add to cart form on product pages, or open all products elsewhere."},
+    {"type": "checkbox", "id": "button_uppercase", "label": "Uppercase button label", "default": true},
+    {"type": "checkbox", "id": "button_shine", "label": "Button shine on hover", "default": true},
+    {"type": "range", "id": "button_radius", "label": "Button corner radius", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 60},
+    {"type": "header", "content": "Below the cards"},
+    {"type": "inline_richtext", "id": "assurance", "label": "Guarantee line", "default": "30-day money-back guarantee on your first order · Free shipping on every order"},
+    {"type": "richtext", "id": "note", "label": "Small print", "default": "<p>Illustrative retail estimates for 30-day supplies, not an equivalent-dose comparison. Welcome kit included with the first order only.</p>"},
+    {"type": "range", "id": "badges_width", "label": "Badges maximum width", "min": 300, "max": 1200, "step": 10, "unit": "px", "default": 720},
+    {"type": "range", "id": "badge_image_height", "label": "Badge image height", "min": 16, "max": 80, "step": 1, "unit": "px", "default": 32},
+    {"type": "range", "id": "badge_radius", "label": "Badge corner radius", "min": 0, "max": 40, "step": 1, "unit": "px", "default": 12},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "container_width", "label": "Maximum width", "min": 800, "max": 1600, "step": 10, "unit": "px", "default": 1120},
+    {"type": "range", "id": "heading_width", "label": "Heading maximum width", "min": 400, "max": 1200, "step": 10, "unit": "px", "default": 760},
+    {"type": "range", "id": "offer_width", "label": "Offer card width", "info": "Share of the row on desktop.", "min": 35, "max": 65, "step": 1, "unit": "%", "default": 50},
+    {"type": "select", "id": "offer_position", "label": "Offer card position on desktop", "options": [{"value": "right", "label": "Right"}, {"value": "left", "label": "Left"}], "default": "right"},
+    {"type": "checkbox", "id": "offer_first_mobile", "label": "Show offer card first on mobile", "default": false},
+    {"type": "range", "id": "column_gap", "label": "Space between cards on desktop", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 28},
+    {"type": "range", "id": "column_gap_mobile", "label": "Space between cards on mobile", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 20},
+    {"type": "range", "id": "list_radius", "label": "Separate products corner radius", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 28},
+    {"type": "range", "id": "offer_radius", "label": "Offer card corner radius", "min": 0, "max": 60, "step": 2, "unit": "px", "default": 24},
+    {"type": "checkbox", "id": "offer_shadow", "label": "Offer card shadow", "default": true},
+    {"type": "header", "content": "Typography"},
+    {"type": "select", "id": "heading_font", "label": "Heading font", "options": [{"value": "title", "label": "The Seasons (brand)"}, {"value": "fraunces", "label": "Fraunces"}, {"value": "body", "label": "Same as text"}], "default": "title"},
+    {"type": "select", "id": "font", "label": "Text font", "options": [{"value": "baloo", "label": "Baloo 2 (theme)"}, {"value": "inter", "label": "Inter"}, {"value": "fraunces", "label": "Fraunces"}, {"value": "poppins", "label": "Poppins"}], "default": "baloo"},
+    {"type": "range", "id": "heading_size", "label": "Heading size on desktop", "min": 20, "max": 72, "step": 1, "unit": "px", "default": 34},
+    {"type": "range", "id": "heading_size_mobile", "label": "Heading size on mobile", "min": 16, "max": 48, "step": 1, "unit": "px", "default": 30},
+    {"type": "range", "id": "heading_line_height", "label": "Heading line height", "min": 0.8, "max": 1.6, "step": 0.1, "default": 1.2},
+    {"type": "range", "id": "heading_letter_spacing", "label": "Heading letter spacing", "min": -3, "max": 3, "step": 0.1, "unit": "px", "default": 0},
+    {"type": "range", "id": "label_size", "label": "Small headings size", "min": 9, "max": 20, "step": 1, "unit": "px", "default": 12},
+    {"type": "range", "id": "row_size", "label": "Row text size on desktop", "min": 11, "max": 24, "step": 1, "unit": "px", "default": 15},
+    {"type": "range", "id": "row_size_mobile", "label": "Row text size on mobile", "min": 11, "max": 22, "step": 1, "unit": "px", "default": 14},
+    {"type": "range", "id": "row_price_size", "label": "Row price size", "min": 11, "max": 26, "step": 1, "unit": "px", "default": 16},
+    {"type": "range", "id": "icon_size", "label": "Row icon size", "min": 12, "max": 40, "step": 1, "unit": "px", "default": 22},
+    {"type": "range", "id": "offer_heading_size", "label": "Offer headline size on desktop", "min": 18, "max": 56, "step": 1, "unit": "px", "default": 28},
+    {"type": "range", "id": "offer_heading_size_mobile", "label": "Offer headline size on mobile", "min": 16, "max": 44, "step": 1, "unit": "px", "default": 24},
+    {"type": "range", "id": "price_size", "label": "Large price size on desktop", "min": 18, "max": 64, "step": 1, "unit": "px", "default": 32},
+    {"type": "range", "id": "price_size_mobile", "label": "Large price size on mobile", "min": 16, "max": 48, "step": 1, "unit": "px", "default": 23},
+    {"type": "range", "id": "gift_size", "label": "Gift text size on desktop", "min": 9, "max": 18, "step": 1, "unit": "px", "default": 12},
+    {"type": "range", "id": "gift_size_mobile", "label": "Gift text size on mobile", "min": 8, "max": 18, "step": 1, "unit": "px", "default": 10},
+    {"type": "range", "id": "button_size", "label": "Button text size", "min": 11, "max": 24, "step": 1, "unit": "px", "default": 15},
+    {"type": "range", "id": "badge_size", "label": "Badge text size", "min": 9, "max": 18, "step": 1, "unit": "px", "default": 11},
+    {"type": "range", "id": "note_size", "label": "Small print size", "min": 9, "max": 18, "step": 1, "unit": "px", "default": 12},
+    {"type": "header", "content": "Colors"},
+    {"type": "color_background", "id": "background", "label": "Background", "default": "linear-gradient(155deg, rgba(87, 5, 15, 1), rgba(69, 1, 12, 1) 52%, rgba(46, 3, 10, 1) 100%)"},
+    {"type": "color", "id": "glow_color", "label": "Background glow", "default": "#8D2434"},
+    {"type": "range", "id": "glow_strength", "label": "Background glow strength", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 26},
+    {"type": "color", "id": "heading_color", "label": "Heading", "default": "#FBF3EA"},
+    {"type": "color", "id": "text_color", "label": "Text", "default": "#FBF3EA"},
+    {"type": "color", "id": "accent_color", "label": "Accent", "default": "#F3CF8F", "info": "Card title, row icons and the line through prices."},
+    {"type": "color", "id": "icon_color", "label": "Row icon symbol", "default": "#50000B"},
+    {"type": "color", "id": "assurance_color", "label": "Guarantee line", "default": "#F3D9CC"},
+    {"type": "color", "id": "note_color", "label": "Small print", "default": "rgba(251, 243, 234, 0.6)"},
+    {"type": "header", "content": "Separate products colors"},
+    {"type": "color", "id": "list_background", "label": "Background", "default": "rgba(251, 243, 234, 0.05)"},
+    {"type": "color", "id": "list_line", "label": "Border and lines", "default": "rgba(251, 243, 234, 0.14)"},
+    {"type": "color", "id": "list_price_color", "label": "Prices", "default": "rgba(251, 243, 234, 0.75)"},
+    {"type": "header", "content": "Offer card colors"},
+    {"type": "color_background", "id": "offer_background", "label": "Background", "default": "linear-gradient(160deg, rgba(255, 250, 243, 1), rgba(251, 239, 227, 1) 100%)"},
+    {"type": "color", "id": "offer_heading_color", "label": "Headline and your price", "default": "#50000B"},
+    {"type": "color", "id": "offer_text_color", "label": "Text", "default": "#4F2720"},
+    {"type": "color", "id": "offer_muted_color", "label": "Secondary text", "default": "#7A5650"},
+    {"type": "color", "id": "offer_line", "label": "Lines", "default": "#E5D3C0"},
+    {"type": "color", "id": "highlight_color", "label": "Highlights", "default": "#A40011"},
+    {"type": "color", "id": "rotate_color", "label": "Rotating lines", "default": "#916017"},
+    {"type": "color_background", "id": "gift_background", "label": "Gift image background", "default": "linear-gradient(160deg, rgba(246, 223, 201, 1), rgba(243, 207, 182, 1) 100%)"},
+    {"type": "color", "id": "button_background", "label": "Button background", "default": "#A40011"},
+    {"type": "color", "id": "button_background_hover", "label": "Button background on hover", "default": "#7F000D"},
+    {"type": "color", "id": "button_text_color", "label": "Button text", "default": "#FFFFFF"},
+    {"type": "header", "content": "Badge colors"},
+    {"type": "color", "id": "badge_background", "label": "Background", "default": "#FBF3EA"},
+    {"type": "color", "id": "badge_text_color", "label": "Text", "default": "#4F2720"},
+    {"type": "color", "id": "badge_icon_color", "label": "Icon", "default": "#A40011"},
+    {"type": "header", "content": "Section"},
+    {"type": "checkbox", "id": "reveal", "label": "Fade in on scroll", "default": true},
+    {"type": "text", "id": "anchor_id", "label": "Anchor ID", "info": "Lets menu links jump here, e.g. #compare-cost."},
+    {"type": "header", "content": "Fade from the section above"},
+    {"type": "checkbox", "id": "fade_top", "label": "Fade in from the section above", "info": "Blends the top of this section into the colour of the section above.", "default": false},
+    {"type": "color", "id": "fade_top_color", "label": "Colour of the section above", "default": "#FFB3AB"},
+    {"type": "range", "id": "fade_top_height", "label": "Fade length on desktop", "min": 40, "max": 400, "step": 10, "unit": "px", "default": 160},
+    {"type": "range", "id": "fade_top_height_mobile", "label": "Fade length on mobile", "min": 20, "max": 300, "step": 10, "unit": "px", "default": 120},
+    {"type": "header", "content": "Section spacing"},
+    {"type": "paragraph", "content": "Margin is space outside the section. Padding is space inside it."},
+    {"type": "range", "id": "ss_margin_top", "label": "Margin top on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0},
+    {"type": "range", "id": "ss_margin_bottom", "label": "Margin bottom on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 0},
+    {"type": "range", "id": "ss_margin_top_mobile", "label": "Margin top on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 0},
+    {"type": "range", "id": "ss_margin_bottom_mobile", "label": "Margin bottom on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 0},
+    {"type": "checkbox", "id": "ss_padding_custom", "label": "Custom padding", "info": "Replaces the section's own top and bottom padding.", "default": false},
+    {"type": "range", "id": "ss_padding_top", "label": "Padding top on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 48, "visible_if": "{{ section.settings.ss_padding_custom }}"},
+    {"type": "range", "id": "ss_padding_bottom", "label": "Padding bottom on desktop", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 48, "visible_if": "{{ section.settings.ss_padding_custom }}"},
+    {"type": "range", "id": "ss_padding_top_mobile", "label": "Padding top on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 32, "visible_if": "{{ section.settings.ss_padding_custom }}"},
+    {"type": "range", "id": "ss_padding_bottom_mobile", "label": "Padding bottom on mobile", "min": 0, "max": 160, "step": 2, "unit": "px", "default": 32, "visible_if": "{{ section.settings.ss_padding_custom }}"}
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Separate product",
+      "settings": [
+        {"type": "text", "id": "name", "label": "Name", "default": "Multivitamin"},
+        {"type": "text", "id": "price", "label": "Price", "info": "Numbers only, e.g. 35 or 39.99.", "default": "20"},
+        {"type": "image_picker", "id": "icon", "label": "Custom icon", "info": "Replaces the row icon."}
+      ]
+    },
+    {
+      "type": "gift",
+      "name": "Kit gift",
+      "limit": 10,
+      "settings": [
+        {"type": "image_picker", "id": "image", "label": "Image", "info": "Square, at least 480 × 480px."},
+        {"type": "text", "id": "name", "label": "Name", "default": "Gift name"},
+        {"type": "text", "id": "value", "label": "Value", "info": "Numbers only. Added to the kit total.", "default": "25"}
+      ]
+    },
+    {
+      "type": "badge",
+      "name": "Proof badge",
+      "limit": 8,
+      "settings": [
+        {"type": "image_picker", "id": "image", "label": "Logo or badge image", "info": "Replaces the built-in badge below."},
+        {"type": "select", "id": "mark", "label": "Built-in badge", "options": [{"value": "star", "label": "Star and text"}, {"value": "stars", "label": "Five stars"}, {"value": "laurel", "label": "Laurel and text"}, {"value": "shield", "label": "Shield and text"}, {"value": "text", "label": "Text only"}, {"value": "none", "label": "None"}], "default": "shield"},
+        {"type": "textarea", "id": "mark_text", "label": "Badge text", "info": "Also used as the image description.", "default": "Guaranteed"},
+        {"type": "text", "id": "caption", "label": "Caption", "default": "30-day money-back guarantee"},
+        {"type": "url", "id": "link", "label": "Link"},
+        {"type": "checkbox", "id": "new_tab", "label": "Open link in a new tab", "default": true}
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FF cost comparison",
+      "blocks": [
+        {"type": "item", "settings": {"name": "Myo-inositol and D-chiro inositol", "price": "35"}},
+        {"type": "item", "settings": {"name": "Multivitamin and minerals", "price": "50"}},
+        {"type": "item", "settings": {"name": "Turmeric extract", "price": "20"}},
+        {"type": "item", "settings": {"name": "Cinnamon extract", "price": "40"}},
+        {"type": "item", "settings": {"name": "Green tea extract", "price": "30"}},
+        {"type": "item", "settings": {"name": "Live cultures (5 strains)", "price": "40"}},
+        {"type": "item", "settings": {"name": "CoQ10", "price": "30"}},
+        {"type": "item", "settings": {"name": "Glycine", "price": "25"}},
+        {"type": "item", "settings": {"name": "Black pepper extract", "price": "20"}},
+        {"type": "gift", "settings": {"name": "Gift name 1", "value": "25"}},
+        {"type": "gift", "settings": {"name": "Gift name 2", "value": "18"}},
+        {"type": "gift", "settings": {"name": "Gift name 3", "value": "45"}},
+        {"type": "gift", "settings": {"name": "Gift name 4", "value": "35"}},
+        {"type": "badge", "settings": {"mark": "shield", "mark_text": "Guaranteed", "caption": "30-day money-back guarantee"}},
+        {"type": "badge", "settings": {"mark": "laurel", "mark_text": "Lab\nTested", "caption": "Third-party lab tested"}},
+        {"type": "badge", "settings": {"mark": "star", "mark_text": "18 in 1", "caption": "Key ingredients per sachet"}}
+      ]
+    }
+  ]
+}
+{% endschema %}

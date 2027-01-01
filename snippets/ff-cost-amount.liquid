@@ -1,0 +1,25 @@
+{%- comment -%}
+  Prints an amount with a currency symbol: whole amounts without decimals
+  (£35), anything else with two (£39.99), thousands separated (£1,290).
+
+  Accepts:
+  - amount: {Number}
+  - prefix / suffix: {String} e.g. '£' or 'USD $'
+
+  Usage: {%- render 'ff-cost-amount', amount: 35, prefix: '£' -%}
+{%- endcomment -%}
+{%- liquid
+  assign cents = amount | times: 100 | round
+  assign whole = cents | divided_by: 100
+  assign rest = cents | modulo: 100
+  assign thousands = whole | divided_by: 1000
+  if thousands > 0
+    assign tail = whole | modulo: 1000 | prepend: '000' | slice: -3, 3
+    assign whole = thousands | append: ',' | append: tail
+  endif
+  if rest > 0
+    assign rest = rest | prepend: '00' | slice: -2, 2
+    assign whole = whole | append: '.' | append: rest
+  endif
+-%}
+{{- prefix | escape }}{{ whole }}{{ suffix | escape -}}
