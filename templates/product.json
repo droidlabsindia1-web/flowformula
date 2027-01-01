@@ -1413,6 +1413,264 @@
         "ss_padding_bottom_mobile": 40
       }
     },
+    "ff_cost_comparison_BTCtFM": {
+      "type": "ff-cost-comparison",
+      "blocks": {
+        "item_aFRVKT": {
+          "type": "item",
+          "settings": {
+            "name": "Myo-inositol and D-chiro inositol",
+            "price": "35"
+          }
+        },
+        "item_GmwwHC": {
+          "type": "item",
+          "settings": {
+            "name": "Multivitamin and minerals",
+            "price": "50"
+          }
+        },
+        "item_EzVNtR": {
+          "type": "item",
+          "settings": {
+            "name": "Turmeric extract",
+            "price": "20"
+          }
+        },
+        "item_knimGD": {
+          "type": "item",
+          "settings": {
+            "name": "Cinnamon extract",
+            "price": "40"
+          }
+        },
+        "item_4GWyEp": {
+          "type": "item",
+          "settings": {
+            "name": "Green tea extract",
+            "price": "30"
+          }
+        },
+        "item_r6WWY8": {
+          "type": "item",
+          "settings": {
+            "name": "Live cultures (5 strains)",
+            "price": "40"
+          }
+        },
+        "item_wNN8TF": {
+          "type": "item",
+          "settings": {
+            "name": "CoQ10",
+            "price": "30"
+          }
+        },
+        "item_jBpqW6": {
+          "type": "item",
+          "settings": {
+            "name": "Glycine",
+            "price": "25"
+          }
+        },
+        "item_rJkyzm": {
+          "type": "item",
+          "settings": {
+            "name": "Black pepper extract",
+            "price": "20"
+          }
+        },
+        "gift_MJgnBf": {
+          "type": "gift",
+          "settings": {
+            "name": "Gift name 1",
+            "value": "25"
+          }
+        },
+        "gift_gL8KXD": {
+          "type": "gift",
+          "settings": {
+            "name": "Gift name 2",
+            "value": "18"
+          }
+        },
+        "gift_rKRr43": {
+          "type": "gift",
+          "settings": {
+            "name": "Gift name 3",
+            "value": "45"
+          }
+        },
+        "gift_gJTgAF": {
+          "type": "gift",
+          "settings": {
+            "name": "Gift name 4",
+            "value": "35"
+          }
+        },
+        "badge_gpJhEe": {
+          "type": "badge",
+          "settings": {
+            "mark": "shield",
+            "mark_text": "Guaranteed",
+            "caption": "30-day money-back guarantee",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "badge_EQ8bEd": {
+          "type": "badge",
+          "settings": {
+            "mark": "laurel",
+            "mark_text": "Lab\nTested",
+            "caption": "Third-party lab tested",
+            "link": "",
+            "new_tab": true
+          }
+        },
+        "badge_gef6BU": {
+          "type": "badge",
+          "settings": {
+            "mark": "star",
+            "mark_text": "18 in 1",
+            "caption": "Key ingredients per sachet",
+            "link": "",
+            "new_tab": true
+          }
+        }
+      },
+      "block_order": [
+        "item_aFRVKT",
+        "item_GmwwHC",
+        "item_EzVNtR",
+        "item_knimGD",
+        "item_4GWyEp",
+        "item_r6WWY8",
+        "item_wNN8TF",
+        "item_jBpqW6",
+        "item_rJkyzm",
+        "gift_MJgnBf",
+        "gift_gL8KXD",
+        "gift_rKRr43",
+        "gift_gJTgAF",
+        "badge_gpJhEe",
+        "badge_EQ8bEd",
+        "badge_gef6BU"
+      ],
+      "name": "FF cost comparison",
+      "settings": {
+        "heading": "Why buy multiple supplements when Flow Formula combines 18 key ingredients in one daily sachet?",
+        "subheading": "",
+        "heading_align": "center",
+        "list_title": "If you bought them separately · 30-day supply",
+        "separate_currency": "£",
+        "strike_prices": true,
+        "icon_style": "check",
+        "offer_eyebrow": "Your special New Year offer",
+        "offer_heading": "New year, new you.",
+        "rotating_lines": "One simple sachet.\nFewer bottles.\nEasier mornings.\nMore time for you.",
+        "rotate_speed": 1.8,
+        "show_compare": true,
+        "offer_price": "89",
+        "offer_currency": "£",
+        "offer_label": "Flow Formula",
+        "offer_note": "per month",
+        "separate_label": "Separate supplements",
+        "separate_note": "per month, est.",
+        "separate_total": "",
+        "saving_text": "You save [amount] compared with buying separately",
+        "kit_heading": "Included in your FREE welcome kit",
+        "kit_price_label": "FREE",
+        "gift_value_label": "value",
+        "gift_columns": 4,
+        "gift_columns_mobile": "4",
+        "gift_fit": "cover",
+        "gift_radius": 10,
+        "show_total": true,
+        "total_label": "Total value",
+        "pay_text": "You pay [price]",
+        "button_label": "Claim my 2027 offer",
+        "button_link": "",
+        "button_uppercase": true,
+        "button_shine": true,
+        "button_radius": 60,
+        "assurance": "30-day money-back guarantee on your first order · Free shipping on every order",
+        "note": "<p>Illustrative retail estimates for 30-day supplies, not an equivalent-dose comparison. Welcome kit included with the first order only.</p>",
+        "badges_width": 720,
+        "badge_image_height": 32,
+        "badge_radius": 12,
+        "container_width": 1120,
+        "heading_width": 760,
+        "offer_width": 50,
+        "offer_position": "right",
+        "offer_first_mobile": false,
+        "column_gap": 28,
+        "column_gap_mobile": 20,
+        "list_radius": 28,
+        "offer_radius": 24,
+        "offer_shadow": true,
+        "heading_font": "title",
+        "font": "baloo",
+        "heading_size": 34,
+        "heading_size_mobile": 30,
+        "heading_line_height": 1.2,
+        "heading_letter_spacing": 0,
+        "label_size": 12,
+        "row_size": 15,
+        "row_size_mobile": 14,
+        "row_price_size": 16,
+        "icon_size": 22,
+        "offer_heading_size": 28,
+        "offer_heading_size_mobile": 24,
+        "price_size": 32,
+        "price_size_mobile": 23,
+        "gift_size": 12,
+        "gift_size_mobile": 10,
+        "button_size": 15,
+        "badge_size": 11,
+        "note_size": 12,
+        "background": "linear-gradient(155deg, rgba(36, 42, 77, 1), rgba(26, 30, 55, 1) 52%, rgba(18, 21, 40, 1) 100%)",
+        "glow_color": "#FFB3AB",
+        "glow_strength": 18,
+        "heading_color": "#FFFFFF",
+        "text_color": "#F4EDE3",
+        "accent_color": "#FFB3AB",
+        "icon_color": "#1A1E37",
+        "assurance_color": "#F4EDE3",
+        "note_color": "rgba(244, 237, 227, 0.65)",
+        "list_background": "rgba(255, 255, 255, 0.05)",
+        "list_line": "rgba(255, 179, 171, 0.22)",
+        "list_price_color": "rgba(244, 237, 227, 0.75)",
+        "offer_background": "linear-gradient(160deg, rgba(254, 246, 242, 1), rgba(244, 237, 227, 1) 100%)",
+        "offer_heading_color": "#1A1E37",
+        "offer_text_color": "#1A1E37",
+        "offer_muted_color": "#5B5F75",
+        "offer_line": "#EAD9CA",
+        "highlight_color": "#C23B45",
+        "rotate_color": "#C23B45",
+        "gift_background": "linear-gradient(160deg, rgba(254, 238, 237, 1), rgba(255, 179, 171, 1) 100%)",
+        "button_background": "#59C5C5",
+        "button_background_hover": "#FFB3AB",
+        "button_text_color": "#1A1E37",
+        "badge_background": "#F4EDE3",
+        "badge_text_color": "#1A1E37",
+        "badge_icon_color": "#1A1E37",
+        "reveal": true,
+        "anchor_id": "",
+        "fade_top": false,
+        "fade_top_color": "#FFB3AB",
+        "fade_top_height": 160,
+        "fade_top_height_mobile": 120,
+        "ss_margin_top": 0,
+        "ss_margin_bottom": 0,
+        "ss_margin_top_mobile": 0,
+        "ss_margin_bottom_mobile": 0,
+        "ss_padding_custom": false,
+        "ss_padding_top": 48,
+        "ss_padding_bottom": 48,
+        "ss_padding_top_mobile": 32,
+        "ss_padding_bottom_mobile": 32
+      }
+    },
     "ugc": {
       "type": "ff-ugc",
       "blocks": {
@@ -1589,6 +1847,7 @@
     "comparison",
     "split_cta",
     "reviews",
+    "ff_cost_comparison_BTCtFM",
     "ugc",
     "faq"
   ]
